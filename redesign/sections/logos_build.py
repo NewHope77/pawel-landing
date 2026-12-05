@@ -26,6 +26,8 @@ B = {
  'Make': ('make.png', 'img'), 'n8n': ('n8n.svg', 'svg'), 'Zapier': ('zapier.si.svg', 'mono', {'c': '#FF4F00'}),
  'OpenAI': ('openai.svg', 'svg', {'recolor': {'black': 'currentColor', '#000': 'currentColor', '#000000': 'currentColor'}}), 'Claude': ('claude.svg', 'svg'), 'ElevenLabs': ('elevenlabs.si.svg', 'mono', {'c': ''}),
  'Supabase': ('supabase.svg', 'svg'), 'Cloudflare': ('cloudflare.svg', 'svg'), 'Airtable': ('airtable.svg', 'svg', {'vb': '0 0 178 148'}),
+    'Blender': ('blender.svg', 'svg'), 'Three.js': ('threejs.svg', 'svg', {'recolor': {'#000': 'currentColor'}}), 'WebGL': ('webgl.svg', 'svg'),
+    'AutoCAD': ('autocad.svg', 'svg'), 'Remotion': ('remotion.svg', 'svg'),
  'Calendly': ('calendly.svg', 'svg'),
  'Viber': ('viber.si.svg', 'mono', {'c': '#7360F2'}), 'SMSAPI': ('smsapi.png', 'img'), 'Twilio': ('twilio.svg', 'svg'),
  'Microsoft Teams': ('microsoft-teams.svg', 'svg'), 'Aircall': ('aircall.png', 'img'), 'LinkedIn': ('linkedin.svg', 'svg'),
