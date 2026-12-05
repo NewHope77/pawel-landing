@@ -52,6 +52,13 @@ I = {
     'mic': '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
     'cc': '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M16.5 10.2a2.2 2.2 0 1 0 0 3.6"/>',
     'type': '<path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/>',
+    'cube': '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    'layers': '<path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/>',
+    'rotate': '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/>',
+    'map': '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+    'route': '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+    'mount': '<path d="m3 19 6.5-11 4 6.5 2.5-4L21 19z"/>',
+    'ar': '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M12 7.5 8 9.75v4.5L12 16.5l4-2.25v-4.5z"/>',
     'wand': '<path d="m4 20 11-11M14 4v2M18.5 5.5 17 7M20 10h-2M11 3.5l.6 1.4M4.5 9.5l1.4.6"/><path d="m13.5 7.5 3 3"/>',
 }
 
@@ -457,16 +464,18 @@ STAGE['vid'] = dict(
 
 
 # ================================================================== okna szczegółów
-def win(slug, tab, h, lead, demo, steps, gains, example, tags, price):
+def win(slug, tab, h, lead, demo, steps, gains, example, tags, price, more=None, nocennik=False):
     pr = f'<span class="dt-price">od <b>{price}</b> netto</span>' if price else '<span class="dt-price">Wycena po krótkiej rozmowie</span>'
+    mo = ('<div class="dt-grid">' + ''.join(f'<div class="dt-card"><h4 class="dt-k">{t}</h4><ul class="dt-list">{"".join("<li>" + x + "</li>" for x in L)}</ul></div>' for t, L in more) + '</div>\n') if more else ''
+    cen = '' if nocennik else '<a class="btn btn-line" href="pricing/">Zobacz cennik</a>'
     return (f'<template id="dt-sol-{slug}">\n <span class="dt-crumb-src" hidden>Rozwiązania · {tab}</span>\n'
             f' <h2 class="dt-h">{h}</h2>\n <p class="dt-lead">{lead}</p>\n'
             f' <div class="dt-stage"><div class="sol-dtw" aria-hidden="true"><div class="sol-dts">{demo}</div></div></div>\n'
             f' <div class="dt-grid"><div class="dt-card"><h4 class="dt-k">Jak to działa</h4><ol class="dt-steps">{"".join("<li>" + s + "</li>" for s in steps)}</ol></div>'
             f'<div class="dt-card"><h4 class="dt-k">Co zyskujesz</h4><ul class="dt-list">{"".join("<li>" + g + "</li>" for g in gains)}</ul></div></div>\n'
             f' <div class="dt-card sol-dt-ex"><h4 class="dt-k">Przykład wdrożenia</h4><p>{example}</p></div>\n'
-            f' <div class="dt-tags">{"".join("<span>" + t + "</span>" for t in tags)}</div>\n'
-            f' <div class="dt-foot">{pr}<div class="sol-dt-cta"><a class="btn btn-line" href="pricing/">Zobacz cennik</a>'
+            f' {mo}<div class="dt-tags">{"".join("<span>" + t + "</span>" for t in tags)}</div>\n'
+            f' <div class="dt-foot">{pr}<div class="sol-dt-cta">{cen}'
             f'<a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy projekt <span class="arr">→</span></a></div></div>\n</template>')
 
 
@@ -924,6 +933,219 @@ c7 = [
 TABS.append(('7', 'Treści i marketing AI', 'Wideo, grafika i teksty na dużą skalę', video(STAGE['vid']), c7, T7, ''))
 
 
+# ---------- 8 · projektowanie 3D
+# Sceny w czystym CSS 3D (bez bibliotek): bryły z płaskich ścian, ruch tylko przez transform.
+# Osie CSS: x w prawo, y w dół (podłoga y=0, w górę ujemnie), z do widza; 1em w .s3-obj = 100 mm modelu.
+import math
+
+
+def cub(x, y, z, w, h, d):
+    """prostopadłościan: środek (x, y, z), wymiary w × h × d (em)"""
+    r = lambda v: f'{round(v, 3):g}'
+    F = [('f', w, h, f'translateZ({r(d / 2)}em)'), ('k', w, h, f'rotateY(180deg) translateZ({r(d / 2)}em)'),
+         ('r', d, h, f'rotateY(90deg) translateZ({r(w / 2)}em)'), ('l', d, h, f'rotateY(-90deg) translateZ({r(w / 2)}em)'),
+         ('t', w, d, f'rotateX(90deg) translateZ({r(h / 2)}em)'), ('u', w, d, f'rotateX(-90deg) translateZ({r(h / 2)}em)')]
+    return ''.join(f'<i class="s3-{c}" style="width:{r(fw)}em;height:{r(fh)}em;margin:-{r(fh / 2)}em 0 0 -{r(fw / 2)}em;'
+                   f'transform:translate3d({r(x)}em,{r(y)}em,{r(z)}em) {tr}"></i>' for c, fw, fh, tr in F)
+
+
+CHAIR = [(0, -4.5, 0, 4.6, .45, 4.4),                                          # siedzisko 460 × 440
+         (-1.95, -2.15, 1.85, .4, 4.3, .4), (1.95, -2.15, 1.85, .4, 4.3, .4),  # przednie nogi
+         (-1.95, -4.6, -1.85, .4, 9.2, .4), (1.95, -4.6, -1.85, .4, 9.2, .4),  # tylne nogi z oparciem
+         (0, -7.75, -1.85, 3.5, 1.9, .3),                                      # oparcie
+         (-1.95, -1.3, 0, .25, .25, 3.3), (1.95, -1.3, 0, .25, .25, 3.3)]      # łączniki
+
+
+def chair():
+    return ''.join(cub(*p) for p in CHAIR)
+
+
+GZ = ('<svg class="s3-gz" viewBox="0 0 44 44" aria-hidden="true"><path class="x" d="M15 29h19"/><path class="y" d="M15 29V9"/><path class="z" d="m15 29-9 9"/>'
+      '<text x="36" y="32">X</text><text x="12" y="7">Y</text><text x="0" y="43">Z</text></svg>')
+PIN = '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31S2 19.5 2 12a10 10 0 0 1 20 0c0 7.5-10 19-10 19z"/><circle cx="12" cy="12" r="4"/></svg>'
+
+
+def vp(inner, cls='', hud=''):
+    return f'<div class="s3-vp{cls}"><div class="s3-cam"><i class="s3-floor"></i>{inner}</div>{GZ}{hud}</div>'
+
+
+def m3d(d):
+    """edytor modelu: siatka → bryła → render → eksport"""
+    seg = (f'<span class="sol-seg"><span class="on" data-e="4">{ic("layers")}<span>{d["modes"][0]}</span></span>'
+           f'<span data-cur="3" data-tap="4" data-o="4" data-e="6">{ic("cube")}<span>{d["modes"][1]}</span></span>'
+           f'<span data-cur="5" data-tap="6" data-o="6">{ic("spark")}<span>{d["modes"][2]}</span></span></span>')
+    tb = (f'<div class="sol-tb">{seg}<span class="sol-sp"></span><span class="s3-poly">{d["poly"]}</span>'
+          f'<span class="sol-btn is-pri" data-cur="7" data-tap="8"><span class="sol-sw"><span class="sol-xo" data-e="9">{d["btn"][0]}</span><span class="sol-x" data-s="9">{d["btn"][1]}</span></span></span>'
+          f'<span class="sol-prog sol-x" data-s="8" data-e="9"><i></i></span></div>')
+    ly = (f'<div class="sol-ly"><b class="sol-ly-t">{d["ly_t"]}</b>'
+          + ''.join(f'<span class="sol-ly-r{" sol-on" if k == 0 else ""}">{ic(i)}<span>{t}</span></span>' for k, (i, t) in enumerate(d['objs'])) + '</div>')
+    pr = (f'<div class="s3-pr"><b class="sol-ly-t">{d["pr_t"]}</b>'
+          + ''.join(f'<span class="s3-row"><span class="s3-k">{k}</span>{fv(v, s, "64%")}</span>' for k, v, s in d['props']) + '</div>')
+    obj = (f'<i class="s3-sh"></i><div class="s3-spin"><div class="s3-obj">{chair()}</div>'
+           f'<div class="s3-obj s3-bbx">{cub(0, -4.6, 0, 4.6, 9.2, 4.4)}</div></div>')
+    main = f'<div class="sol-main s3-m s3-ed">{tb}<div class="s3-wb">{ly}{vp(obj, "", "<span class=\"s3-hud\">" + d["hud"] + "</span>")}{pr}</div></div>'
+    body = app(d['crumbs'], 'cube', main) + toast(d['toast'][0], d['toast'][1], d['toast'][2], 10)
+    return scene('3d', '300 1100 1900 2400 3300 3800 4800 5300 6300 6900', body)
+
+
+def cfg3d(d):
+    """konfigurator na stronie sklepu: obracany model, zmiana wykończenia, koszyk"""
+    tb = (f'<div class="sol-tb sol-wtb"><span class="sol-url">{ic("globe")}<span>{d["url"]}</span></span><span class="sol-sp"></span>'
+          f'<span class="sol-btn sol-btn-pv">{ic("phone")}<span>{d["pv"]}</span></span></div>')
+    att = ['class="s3-swc on" data-e="3"', 'class="s3-swc" data-cur="2" data-tap="3" data-o="3" data-e="5"', 'class="s3-swc" data-cur="4" data-tap="5" data-o="5"']
+    sws = ''.join(f'<span {att[k]} style="--c:{c}"></span>' for k, (n, c) in enumerate(d['sw']))
+    names = (f'<span class="sol-sw s3-swn"><span class="sol-xo" data-e="3">{d["sw"][0][0]}</span>'
+             f'<span class="sol-x" data-s="3" data-e="5">{d["sw"][1][0]}</span><span class="sol-x" data-s="5">{d["sw"][2][0]}</span></span>')
+    chips = ''.join(f'<span class="s3-chip">{ic(i)}<span>{t}</span></span>' for i, t in d['chips'])
+    viewer = vp(f'<i class="s3-sh s3-on"></i><div class="s3-spin"><div class="s3-obj s3-solid">{chair()}</div></div>', ' s3-cfg', f'<span class="s3-chips">{chips}</span>')
+    info = (f'<div class="s3-info sol-x" data-s="1"><span class="s3-kick">{d["kick"]}</span><b class="s3-name">{d["name"]}</b><span class="s3-price">{d["price"]}</span>'
+            f'<span class="s3-swl"><span>{d["sw_l"]}</span>{names}</span><span class="s3-sws">{sws}</span>'
+            f'<span class="sol-btn is-pri s3-buy" data-cur="6" data-tap="7"><span class="sol-sw"><span class="sol-xo" data-e="7">{d["btn"][0]}</span><span class="sol-x" data-s="7">{d["btn"][1]}</span></span></span>'
+            f'<span class="s3-note">{d["note"]}</span></div>')
+    main = f'<div class="sol-main s3-m">{tb}<div class="s3-shop">{viewer}{info}</div></div>'
+    body = app(d['crumbs'], 'web', main) + toast(d['toast'][0], d['toast'][1], d['toast'][2], 8)
+    return scene('3d', '400 1200 1700 2600 3100 4000 4500 5400', body)
+
+
+# plan 20 × 12 (m): pomieszczenia, ściany poziome (x1, x2, y) i pionowe (x, y1, y2) z przejściami
+PLAN_ROOMS = [(0, 0, 8, 7), (8, 0, 6, 7), (14, 0, 6, 7), (0, 7, 12, 5), (12, 7, 4, 5), (16, 7, 4, 5)]
+PLAN_H = [(0, 20, 0), (0, 3, 12), (5.5, 20, 12), (0, 5, 7), (6.5, 10, 7), (11.5, 15.5, 7), (17, 20, 7)]
+PLAN_V = [(0, 0, 12), (20, 0, 12), (8, 0, 7), (14, 0, 7), (12, 7, 8.5), (12, 10, 12), (16, 7, 10), (16, 11.2, 12)]
+WALL = 2.2
+
+
+def plan3d(d):
+    """rzut 2D → przestrzeń 3D: ściany rosną, wybór sali, droga od wejścia"""
+    rooms = ''.join(f'<i class="s3-rm{" s3-hl" if k == d["hl"] else ""}" style="left:{x}em;top:{y}em;width:{w}em;height:{h}em"><b>{d["rooms"][k][0]}</b><small>{d["rooms"][k][1]}</small></i>'
+                    for k, (x, y, w, h) in enumerate(PLAN_ROOMS))
+    walls, n = '', 0
+    for x1, x2, y in PLAN_H:
+        walls += f'<i class="s3-w" style="left:{x1}em;top:{y - WALL:g}em;width:{x2 - x1:g}em;height:{WALL}em;--d:{n * 40}ms"></i>'; n += 1
+    for x, y1, y2 in PLAN_V:
+        walls += f'<i class="s3-w s3-wv" style="left:{x - WALL:g}em;top:{y1}em;width:{WALL}em;height:{y2 - y1:g}em;--d:{n * 40}ms"></i>'; n += 1
+    route = f'<svg class="s3-route" viewBox="0 0 20 12" aria-hidden="true"><path pathLength="100" d="{d["route"]}"/></svg>'
+    pin = f'<span class="s3-pin" style="left:{d["pin"][0]}em;top:{d["pin"][1]}em">{PIN}</span>'
+    plan = f'<div class="s3-plw"><div class="s3-plan">{rooms}{route}{walls}{pin}</div></div>'
+    card = (f'<div class="s3-card sol-x" data-s="5"><b>{d["card"][0]}</b><span>{d["card"][1]}</span>'
+            f'<span class="sol-btn" data-cur="6" data-tap="7">{ic("route")}<span>{d["card"][2]}</span></span></div>')
+    seg = (f'<span class="sol-seg"><span class="on" data-e="3">{ic("map")}<span>{d["modes"][0]}</span></span>'
+           f'<span data-cur="2" data-tap="3" data-o="3">{ic("cube")}<span>{d["modes"][1]}</span></span></span>')
+    tb = f'<div class="sol-tb">{seg}<span class="sol-sp"></span><span class="s3-poly">{ic("layers", "sol-i s3-pi")}{d["level"]}</span></div>'
+    ly = (f'<div class="sol-ly"><b class="sol-ly-t">{d["ly_t"]}</b>'
+          + ''.join(f'<span class="sol-ly-r"{" data-cur=\"4\" data-tap=\"5\" data-o=\"5\"" if k == d["hl"] else ""}>{ic("pin")}<span>{d["rooms"][k][0]}</span></span>'
+                    for k in d['list']) + '</div>')
+    main = f'<div class="sol-main s3-m">{tb}<div class="s3-wb s3-2c">{ly}<div class="s3-vp s3-pl">{plan}{card}{GZ}</div></div></div>'
+    body = app(d['crumbs'], 'map', main) + toast(d['toast'][0], d['toast'][1], d['toast'][2], 8)
+    return scene('3d', '300 900 1400 2800 3300 4200 4700 6000', body)
+
+
+def _hgt(x, z):
+    """ukształtowanie terenu (umowne), x 0–1 w poprzek, z -1–1 w głąb"""
+    return max(.15, 5.2 * math.exp(-((x - .56) ** 2 / .045 + (z + .15) ** 2 / .32)) + 2.7 * math.exp(-((x - .2) ** 2 / .018 + (z - .35) ** 2 / .22))
+               + 1.8 * math.exp(-((x - .86) ** 2 / .02 + (z - .1) ** 2 / .5)) + .3 * math.sin(9 * x + 2 * z) + .2 * math.sin(17 * x - 5 * z + 1) + .55)
+
+
+def terrain3d(d):
+    """teren z prawdziwego ukształtowania (tu umowny), trasa i przelot kamery"""
+    rows, route = 13, {j: .56 - (j - 6) * .045 + .02 * math.sin(j * 1.7) for j in range(6, 13)}
+    pfs = ''
+    for j in range(rows):
+        z = -1 + 2 * j / (rows - 1)
+        pts = [f'{i * 4:g},{70 - _hgt(i / 40, z) * 10:.1f}' for i in range(41)]
+        svg = f'<path class="a" d="M0,70 L{" L".join(pts)} L160,70Z"/><polyline class="l" points="{" ".join(pts)}"/>'
+        if j in route:
+            cx, cy = route[j] * 160, 70 - _hgt(route[j], z) * 10
+            svg += f'<circle class="s3-rd" style="--k:{j - 6}" cx="{cx:.1f}" cy="{cy:.1f}" r="2.6"/>'
+            if j == 6:
+                svg += f'<path class="s3-flag" d="M{cx:.1f},{cy - 2:.1f}v-11l8,3-8,3"/>'
+        pfs += f'<span class="s3-pf" style="transform:translateZ({z * 6:.2f}em)"><svg viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true">{svg}</svg></span>'
+    prof = [70 - _hgt(route[j], -1 + 2 * j / (rows - 1)) * 10 for j in range(6, 13)]
+    lo, hi = min(prof), max(prof)
+    cp = [f'{k * 100 / 6:.1f},{4 + (v - lo) / (hi - lo) * 30:.1f}' for k, v in enumerate(prof)]
+    chart = (f'<span class="s3-cht"><b class="sol-ly-t">{d["chart"]}</b><svg class="s3-ch" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'
+             f'<path class="a" d="M0,40 L{" L".join(cp)} L100,40Z"/><polyline class="l" points="{" ".join(cp)}"/><line class="s3-mk" x1="0" y1="0" x2="0" y2="40"/></svg></span>')
+    seg = (f'<span class="sol-seg"><span class="on" data-e="3">{ic("mount")}<span>{d["modes"][0]}</span></span>'
+           f'<span data-cur="2" data-tap="3" data-o="3" data-e="5">{ic("route")}<span>{d["modes"][1]}</span></span>'
+           f'<span data-cur="4" data-tap="5" data-o="5">{ic("play")}<span>{d["modes"][2]}</span></span></span>')
+    tb = f'<div class="sol-tb">{seg}<span class="sol-sp"></span><span class="s3-poly">{d["src"]}</span></div>'
+    pr = (f'<div class="s3-pr"><b class="sol-ly-t">{d["pr_t"]}</b>'
+          + ''.join(f'<span class="s3-row"><span class="s3-k">{k}</span>{fv(v, 3, "60%")}</span>' for k, v in d['props']) + chart + '</div>')
+    view = vp(f'<div class="s3-ter">{pfs}</div>', ' s3-tv')
+    main = f'<div class="sol-main s3-m">{tb}<div class="s3-wb s3-2r">{view}{pr}</div></div>'
+    body = app(d['crumbs'], 'map', main) + toast(d['toast'][0], d['toast'][1], d['toast'][2], 6)
+    return scene('3d', '300 1000 1500 2700 3200 5200', body)
+
+
+T8 = 'Projektowanie 3D'
+M3D = dict(crumbs=['Projekty 3D', 'Krzesło Lina'], modes=['Siatka', 'Bryła', 'Render'], poly='12 480 wielokątów', btn=('Eksportuj GLB', 'Wyeksportowano'),
+           ly_t='Obiekty', objs=[('cube', 'Siedzisko'), ('cube', 'Nogi i łączniki'), ('cube', 'Oparcie'), ('layers', 'Wymiary')],
+           pr_t='Właściwości', props=[('Szerokość', '460 mm', 2), ('Głębokość', '440 mm', 2), ('Wysokość', '920 mm', 2), ('Materiał', 'Dąb olejowany', 6)],
+           hud='Perspektywa · krzeslo-lina.glb', toast=('cube', 'Model gotowy', 'krzeslo-lina.glb · z materiałami i wymiarami'))
+c8 = [
+    dict(slug='modele-3d', icon='<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>', t='Modele 3D',
+         p='Produkty i przedmioty odwzorowane w 3D co do milimetra.', ex='model krzesła z wymiarów producenta, gotowy do sklepu i renderów.',
+         h='Modele <em>3D</em>',
+         lead='Odwzorowujemy produkty, przedmioty i detale w 3D na podstawie prawdziwych wymiarów: rysunków, zdjęć albo pomiarów. Jeden model służy potem wszędzie: na stronie, w sklepie, w renderach, filmach i materiałach dla handlowców.',
+         steps=['Zbieramy wymiary, rysunki techniczne, zdjęcia i próbki materiałów.', 'Budujemy model: najpierw siatkę, potem bryłę zgodną z wymiarami.',
+                'Nakładamy materiały, kolory i światło, a detale sprawdzamy ze zdjęciami.', 'Przekazujemy pliki w potrzebnych formatach: GLB, USDZ, OBJ i rendery PNG.'],
+         gains=['Produkt pokazany dokładnie, bez sesji zdjęciowej.', 'Każdy kolor i wariant bez fotografowania od nowa.',
+                'Jeden model do strony, sklepu, reklam i druku.', 'Model zostaje u Ciebie na kolejne materiały.'],
+         example='Producent mebli: model krzesła wykonany z wymiarów i zdjęć, w trzech wykończeniach drewna. Z jednego modelu powstają rendery do katalogu, zdjęcia do sklepu na białym tle i obracany podgląd 3D na stronie.',
+         more=[('Co dostajesz', ['Model 3D w formacie GLB lub USDZ, gotowy do strony i AR.', 'Rendery w wysokiej rozdzielczości: na białym tle i w aranżacjach.', 'Pliki źródłowe do dalszych zmian.']),
+               ('Czego potrzebujemy', ['Wymiary albo rysunek techniczny.', 'Zdjęcia produktu z kilku stron.', 'Próbki lub zdjęcia materiałów i kolorów.'])],
+         tags=['Blender', 'glTF', 'USDZ', 'Three.js'], price=None, nocennik=True,
+         demo=m3d(dict(M3D, props=[('Szerokość', '460 mm', 2), ('Głębokość', '440 mm', 2), ('Wysokość', '920 mm', 2), ('Materiał', 'Orzech, olej', 6)])),),
+    dict(slug='strony-3d', icon='<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path d="m12 11.5-3.5 2v3.5l3.5 2 3.5-2v-3.5z"/>', t='Strony i aplikacje 3D',
+         p='Obracany podgląd, konfigurator i AR prosto w przeglądarce.', ex='konfigurator krzesła: kolor zmienia się na żywo, bez przeładowania.',
+         h='Strony i aplikacje <em>3D</em>',
+         lead='Model 3D, który klient obraca palcem na telefonie, przybliża i ogląda w wybranym kolorze. Budujemy konfiguratory produktów, interaktywne prezentacje i podgląd w rozszerzonej rzeczywistości (AR). Działają w przeglądarce, bez instalowania aplikacji.',
+         steps=['Ustalamy, co klient ma zobaczyć i wybrać: kolory, warianty, wymiary.', 'Optymalizujemy model, żeby szybko wczytywał się na telefonie.',
+                'Budujemy podgląd 3D lub konfigurator i łączymy go z koszykiem albo formularzem.', 'Dodajemy AR, testujemy na telefonach i komputerach, publikujemy.'],
+         gains=['Klient widzi produkt z każdej strony, zanim kupi.', 'Mniej pytań o kolory, wymiary i warianty.',
+                'Prezentacja, która wyróżnia stronę na tle konkurencji.', 'Działa w przeglądarce, na telefonie i komputerze.'],
+         example='Sklep z meblami: na karcie produktu obracany model krzesła z wyborem trzech wykończeń. Wybrany wariant trafia od razu do koszyka, a na telefonie przycisk AR pokazuje krzesło w pokoju klienta.',
+         more=[('Co dostajesz', ['Podgląd 3D lub konfigurator osadzony na Twojej stronie.', 'Wersję AR na telefony z Androidem i iPhone’y.', 'Połączenie z koszykiem, formularzem lub CRM.']),
+               ('Czego potrzebujemy', ['Model 3D albo materiały do jego wykonania.', 'Listę wariantów i cen.', 'Dostęp do strony lub sklepu.'])],
+         tags=['Three.js', 'WebGL', 'model-viewer', 'WooCommerce', 'Shopify'], price=None, nocennik=True,
+         demo=cfg3d(dict(crumbs=['Strony', 'sklep.twojafirma.pl'], url='sklep.twojafirma.pl/krzeslo-lina', pv='Telefon', kick='Kolekcja Lina', name='Krzesło Lina', price='1 290 zł',
+                         sw_l='Wykończenie:', sw=[('Dąb', '#c99a6b'), ('Orzech', '#7b4f31'), ('Czarny', '#2f2a27')],
+                         chips=[('rotate', 'Obróć 360°'), ('ar', 'Zobacz u siebie (AR)')], btn=('Dodaj do koszyka', 'Dodano do koszyka'),
+                         note='Dostawa 5–7 dni · zwrot do 14 dni', toast=('cart', 'Dodano do koszyka', 'Krzesło Lina · wykończenie czarne')))),
+    dict(slug='plany-3d', icon='<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>', t='Plany i przestrzenie',
+         p='Budynki, sale i obiekty w 3D, z wyborem miejsca i drogą.', ex='interaktywny plan obiektu z salami i dojściem od wejścia.',
+         h='Plany <em>i przestrzenie</em>',
+         lead='Zamieniamy rzuty, plany i pomiary w przestrzeń 3D, po której można się poruszać: biuro, halę, centrum konferencyjne, kampus albo stadion. Gość wybiera salę lub miejsce, widzi widok z niego i drogę od wejścia.',
+         steps=['Zbieramy rzuty budynku (PDF, DWG lub zdjęcia planów) i listę pomieszczeń.', 'Budujemy model: ściany, piętra, sale i najważniejsze punkty.',
+                'Dodajemy opisy, wybór miejsc, widoki i trasy od wejścia.', 'Publikujemy na stronie i aktualizujemy przy zmianach w obiekcie.'],
+         gains=['Goście szybciej znajdują salę, stoisko lub miejsce.', 'Wybór miejsca na podstawie prawdziwego widoku.',
+                'Mniej pytań o dojście i organizację w dniu wydarzenia.', 'Jeden plan do strony, aplikacji i ekranów na miejscu.'],
+         example='Międzynarodowe forum: interaktywna mapa 3D budynków, w których odbywa się wydarzenie. Uczestnik wybiera salę z programu i od razu widzi, w którym budynku się znajduje.',
+         more=[('Co dostajesz', ['Interaktywny plan 3D na stronie lub w aplikacji.', 'Opisy sal, miejsc i punktów oraz wybór na planie.', 'Wersję do wyświetlania na ekranach w obiekcie.']),
+               ('Czego potrzebujemy', ['Rzuty pięter lub plan obiektu.', 'Listę sal i miejsc z opisami.', 'Zdjęcia wnętrz, jeśli mają być widoki z miejsc.'])],
+         tags=['Three.js', 'Blender', 'WebGL', 'AutoCAD'], price=None, nocennik=True,
+         demo=plan3d(dict(crumbs=['Plany 3D', 'Centrum konferencyjne'], modes=['2D', '3D'], level='Piętro 1', ly_t='Sale', hl=1, list=[0, 1, 2, 4],
+                          rooms=[('Sala A', '56 m²'), ('Sala B', '42 m²'), ('Biuro', '42 m²'), ('Foyer', '60 m²'), ('Kuchnia', '20 m²'), ('WC', '20 m²')],
+                          route='M4.25 11.8V9.6H10.75V3.6', pin=(11, 3.4), card=('Sala B', '42 m² · 24 miejsca · Piętro 1', 'Pokaż drogę'),
+                          toast=('route', 'Droga wyznaczona', 'Wejście → Sala B · około 1 minuty')))),
+    dict(slug='projekty-3d', icon='<path d="m3 19 6.5-11 4 6.5 2.5-4L21 19z"/>', t='Projekty na zamówienie',
+         p='Teren, trasy, symulacje i szkolenia w 3D.', ex='trasa narciarska odwzorowana na prawdziwym ukształtowaniu terenu.',
+         h='Projekty 3D <em>na zamówienie</em>',
+         lead='Gdy gotowe rozwiązanie nie wystarcza, budujemy projekt od podstaw: trasę na prawdziwym ukształtowaniu terenu, wirtualny spacer, symulator albo interaktywne szkolenie. Łączymy model 3D z danymi, animacją i logiką aplikacji.',
+         steps=['Rozmawiamy o celu: kto będzie z tego korzystać i co ma zobaczyć lub zrobić.', 'Zbieramy dane: ukształtowanie terenu, plany, zdjęcia i scenariusze.',
+                'Budujemy prototyp i sprawdzamy go z Tobą na telefonie i komputerze.', 'Dopracowujemy, publikujemy i przekazujemy pliki oraz dostępy.'],
+         gains=['Projekt dopasowany do Twojego celu, a nie do szablonu.', 'Prawdziwe dane zamiast poglądowej grafiki.',
+                'Wersja na stronę, do aplikacji i film z jednego modelu.', 'Prototyp do sprawdzenia, zanim powstanie całość.'],
+         example='Ośrodek narciarski: trasa odwzorowana na danych wysokościowych terenu, z profilem zjazdu, nachyleniem i przelotem kamery wzdłuż trasy. Ten sam model służy na stronie i w filmie promocyjnym.',
+         more=[('Co dostajesz', ['Działający prototyp, a potem gotowy projekt.', 'Wersję na stronę lub do aplikacji i film z przelotem kamery.', 'Pliki źródłowe i dostępy.']),
+               ('Czego potrzebujemy', ['Opis celu i odbiorców.', 'Dane, plany lub zdjęcia miejsca.', 'Osobę do kontaktu po Twojej stronie.'])],
+         tags=['Three.js', 'Blender', 'WebGL', 'Remotion'], price=None, nocennik=True,
+         demo=terrain3d(dict(crumbs=['Projekty 3D', 'Trasa czerwona nr 3'], modes=['Teren', 'Trasa', 'Przelot'], src='Dane wysokościowe · siatka 1 m',
+                             pr_t='Trasa', props=[('Długość', '2,4 km'), ('Przewyższenie', '520 m'), ('Nachylenie maks.', '32%'), ('Czas zjazdu', 'ok. 3 min')],
+                             chart='Profil zjazdu', toast=('play', 'Przelot kamery gotowy', 'Film 4K i wersja 3D na stronę')))),
+]
+TABS.append(('8', T8, 'Modele, strony 3D i plany przestrzeni', m3d(M3D), c8, T8, ' sol-c4'))
+
+
 # ================================================================== składanie sekcji
 def build():
     tabs, screens, panels, tpls = [], [], [], []
@@ -937,13 +1159,13 @@ def build():
             lis += (f'\n      <li class="sol-card" data-detail="dt-sol-{c["slug"]}"><span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{c["icon"]}</svg></span>'
                     f'<h3>{c["t"]}</h3><p>{c["p"]}</p><p class="sol-ex"><b>Przykład:</b> {c["ex"]}</p>'
                     f'<button class="dt-more" type="button" data-detail="dt-sol-{c["slug"]}">Szczegóły</button></li>')
-            tpls.append(win(c['slug'], crumb, c['h'], c['lead'], c['demo'], c['steps'], c['gains'], c['example'], c['tags'], c['price']))
+            tpls.append(win(c['slug'], crumb, c['h'], c['lead'], c['demo'], c['steps'], c['gains'], c['example'], c['tags'], c['price'], c.get('more'), c.get('nocennik', False)))
         panels.append(f'    <div class="sol-panel" role="tabpanel" id="sol-p{n}" aria-labelledby="sol-t{n}" tabindex="0"{"" if k == 0 else " hidden"}>\n'
                       f'     <ul class="sol-cards{extra}">{lis}\n     </ul>\n    </div>')
     html = f'''<section class="sol" id="rozwiazania">
  {sprite()}
  <div class="wrap">
-  <div class="sec-head center" data-reveal><span class="eyebrow">Rozwiązania</span><h2 class="h2">Wszystko, co w Twojej firmie może <em>działać samo</em></h2><p class="lead">Projektujemy i wdrażamy asystentów AI, automatyzacje, integracje, aplikacje i strony — dla każdej branży i każdego procesu.</p></div>
+  <div class="sec-head center" data-reveal><span class="eyebrow">Rozwiązania</span><h2 class="h2">Wszystko, co w Twojej firmie może <em>działać samo</em></h2><p class="lead">Projektujemy i wdrażamy asystentów AI, automatyzacje, integracje, aplikacje, strony i projekty 3D — dla każdej branży i każdego procesu.</p></div>
 
   <div class="sol-ui" data-reveal style="--i:1">
    <div class="sol-tabs" role="tablist" aria-label="Rozwiązania" aria-orientation="vertical">

@@ -710,3 +710,131 @@
   .sol-sub i:nth-child(2)::before{opacity:1}
   .sol-ph{transform:translateX(38%)}
 }
+
+/* ===== 8 · Projektowanie 3D: sceny w czystym CSS 3D (bez bibliotek), ruch tylko przez transform i opacity ===== */
+.sol,.sol-dtw{--s3-wire:var(--sol-acc);--s3-grid:color-mix(in srgb,var(--ink) 11%,transparent)}
+.s3-m{display:flex;flex-direction:column}
+.s3-wb{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.s3-pr{display:none;flex-direction:column;gap:.15em;padding:.85em .8em;border-left:1px solid var(--line-2);background:var(--paper);min-width:0}
+.s3-row{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:center;gap:.5em;min-height:2.1em;font-size:.72em;color:var(--muted)}
+.s3-row .sol-f-v{justify-self:end}
+.s3-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s3-poly{display:none;align-items:center;gap:.4em;font:500 .66em var(--sol-mf);color:var(--muted);white-space:nowrap}
+.s3-pi{width:1.25em;height:1.25em}
+@container (min-width:600px){
+  .s3-wb{grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,10.6em)}
+  .s3-wb.s3-2c{grid-template-columns:minmax(0,9em) minmax(0,1fr)}
+  .s3-wb.s3-2r{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
+  .s3-pr{display:flex}
+  .s3-poly{display:inline-flex}
+}
+/* viewport: perspektywa, kamera, podłoga z siatką */
+.s3-vp{position:relative;min-width:0;min-height:0;overflow:hidden;perspective:46em;perspective-origin:50% 32%;
+  background:radial-gradient(75% 65% at 50% 42%,var(--paper),var(--sol-soft))}
+.s3-cam{position:absolute;left:50%;top:84%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-13deg);transition:transform 1.8s var(--ease)}
+.s3-floor{position:absolute;left:-15em;top:-15em;width:30em;height:30em;transform:rotateX(90deg);
+  background-image:linear-gradient(var(--s3-grid) 1px,transparent 1px),linear-gradient(90deg,var(--s3-grid) 1px,transparent 1px);background-size:2em 2em;background-position:center;
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+.s3-gz{position:absolute;left:.6em;bottom:.5em;width:2.6em;height:2.6em;pointer-events:none}
+.s3-gz path{stroke-width:2.2;stroke-linecap:round}
+.s3-gz .x{stroke:hsl(358 75% 59%)}.s3-gz .y{stroke:hsl(151 55% 42%)}.s3-gz .z{stroke:hsl(226 70% 55%)}
+.s3-gz text{font:600 8px var(--sol-mf);fill:var(--muted)}
+.s3-hud{position:absolute;left:.7em;top:.6em;font:500 .62em var(--sol-mf);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 1.4em)}
+/* bryła: obrót wokół osi Y, ściany z cieniowaniem według kierunku */
+.s3-spin{position:absolute;transform-style:preserve-3d;transform:rotateY(-32deg);animation:s3Spin 18s linear infinite}
+@keyframes s3Spin{from{transform:rotateY(-32deg)}to{transform:rotateY(328deg)}}
+.s3-obj{position:absolute;transform-style:preserve-3d;font-size:1.05em;--wd:hsl(34 8% 70%)}
+.s3-obj i{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid var(--s3-wire);background:transparent;transition:background-color .6s ease,border-color .6s ease}
+.s3-obj .s3-t{--s3-c:color-mix(in srgb,var(--wd) 76%,#fff)}
+.s3-obj .s3-f,.s3-obj .s3-k{--s3-c:var(--wd)}
+.s3-obj .s3-r,.s3-obj .s3-l{--s3-c:color-mix(in srgb,var(--wd) 78%,#000)}
+.s3-obj .s3-u{--s3-c:color-mix(in srgb,var(--wd) 58%,#000)}
+.sol-s4 .s3-ed .s3-obj:not(.s3-bbx) i,.s3-solid i{background-color:var(--s3-c);border-color:color-mix(in srgb,var(--s3-c) 82%,#000);backface-visibility:hidden}
+.sol-s6 .s3-ed .s3-obj:not(.s3-bbx),.s3-solid{--wd:hsl(30 47% 60%)}
+.sol-s6 .s3-ed .s3-obj:not(.s3-bbx) i,.s3-solid i{background-image:repeating-linear-gradient(90deg,hsl(25 70% 14% / .08) 0 .05em,transparent .05em .24em)}
+.s3-bbx i{border:1px dashed var(--s3-wire)!important;background:none!important;opacity:0;transition:opacity .5s ease}
+.sol-s2 .s3-bbx i{opacity:.75}
+.sol-s6 .s3-bbx i{opacity:0}
+.s3-sh{position:absolute;left:-5em;top:-5em;width:10em;height:10em;transform:rotateX(90deg) translateZ(.02em);background:radial-gradient(closest-side,rgba(0,0,0,.3),transparent);opacity:0;transition:opacity .8s ease}
+.sol-s4 .s3-sh,.s3-sh.s3-on{opacity:1}
+/* konfigurator na stronie */
+.s3-shop{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.s3-cfg .s3-cam{top:82%}
+.s3-cfg .s3-obj{font-size:.9em}
+.sol-s3 .s3-cfg .s3-obj{--wd:hsl(24 43% 34%)}
+.sol-s5 .s3-cfg .s3-obj{--wd:hsl(22 9% 17%)}
+.s3-chips{position:absolute;right:.6em;top:.6em;display:flex;flex-direction:column;align-items:flex-end;gap:.35em}
+.s3-chip{display:inline-flex;align-items:center;gap:.4em;height:2em;padding:0 .7em;border-radius:99em;font-size:.64em;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+.s3-chip svg{width:1.2em;height:1.2em}
+.s3-info{display:flex;flex-direction:column;gap:.35em;padding:.7em .9em .9em;border-top:1px solid var(--line-2);background:var(--paper);min-width:0}
+.s3-kick{font:500 .6em var(--sol-mf);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s3-name{font-size:1em;font-weight:600;color:var(--ink);line-height:1.15}
+.s3-price{font-size:.86em;font-weight:600;color:var(--ink)}
+.s3-swl{display:flex;align-items:center;gap:.35em;font-size:.7em;color:var(--muted)}
+.s3-swn{color:var(--ink);font-weight:500}
+.s3-sws{display:flex;gap:.55em;padding:.15em 0 .2em}
+.s3-swc{width:1.45em;height:1.45em;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s ease}
+.s3-swc.on,.s3-swc.sol-on{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.s3-swc.on.sol-gone,.s3-swc.sol-on.sol-gone{box-shadow:0 0 0 1px var(--line)}
+.s3-buy{align-self:flex-start}
+.s3-note{font-size:.62em;color:var(--muted)}
+@container (min-width:600px){
+  .s3-shop{grid-template-rows:none;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .s3-info{justify-content:center;gap:.5em;padding:1.1em 1.3em;border-top:0;border-left:1px solid var(--line-2)}
+  .s3-name{font-size:1.25em}
+  .s3-cfg .s3-obj{font-size:1.55em}
+}
+/* plan: rzut 2D, który przechyla się do 3D, a ściany rosną */
+.s3-pl{perspective:52em;perspective-origin:50% 20%}
+.s3-plw{position:absolute;left:50%;top:52%;transform-style:preserve-3d;font-size:.64em;transform:rotateX(0deg) scale(.86);transition:transform 1.5s var(--ease)}
+.s3-plan{position:absolute;width:20em;height:12em;margin:-6em 0 0 -10em;transform-style:preserve-3d;transform:rotateZ(0deg);transition:transform 1.5s var(--ease)}
+.sol-s3 .s3-plw{transform:rotateX(56deg) scale(1)}
+.sol-s3 .s3-plan{transform:rotateZ(-28deg)}
+.s3-rm{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;
+  background:color-mix(in srgb,var(--paper) 90%,var(--ink));border:1px solid var(--line-2);transition:background-color .5s ease,border-color .5s ease}
+.s3-rm b{font-size:.5em;font-weight:600;color:var(--ink);white-space:nowrap}
+.s3-rm small{font:500 .38em var(--sol-mf);color:var(--muted);white-space:nowrap}
+.sol-s5 .s3-rm.s3-hl{background:color-mix(in srgb,var(--a2) 22%,var(--paper));border-color:var(--a2)}
+.s3-w{position:absolute;box-sizing:border-box;background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);
+  transform-origin:50% 100%;transform:rotateX(-90deg) scaleY(.04);transition:transform 1s var(--ease) var(--d,0ms)}
+.s3-wv{transform-origin:100% 50%;transform:rotateY(90deg) scaleX(.04)}
+.sol-s3 .s3-w{transform:rotateX(-90deg)}
+.sol-s3 .s3-wv{transform:rotateY(90deg)}
+.s3-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(.03em)}
+.s3-route path{fill:none;stroke:var(--a2);stroke-width:.22;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.5s ease}
+.sol-s7 .s3-route path{stroke-dashoffset:0}
+.s3-pin{position:absolute;width:1.3em;height:1.7em;margin:-1.7em 0 0 -.65em;transform-origin:50% 100%;transform:rotateZ(28deg) rotateX(-90deg) scale(0);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.sol-s5 .s3-pin{transform:rotateZ(28deg) rotateX(-90deg) scale(1)}
+.s3-pin svg{display:block;width:100%;height:100%;fill:var(--a2);stroke:var(--paper);stroke-width:1.5}
+.s3-pin circle{fill:var(--paper);stroke:none}
+.s3-card{position:absolute;right:.7em;top:.7em;z-index:3;display:flex;flex-direction:column;gap:.3em;max-width:13em;padding:.65em .75em;border-radius:.8em;background:var(--paper);border:1px solid var(--line);box-shadow:0 1em 2em -1em rgba(0,0,0,.4)}
+.s3-card b{font-size:.86em;color:var(--ink)}
+.s3-card>span:not(.sol-btn){font-size:.64em;color:var(--muted)}
+.s3-card .sol-btn{align-self:flex-start;margin-top:.2em}
+/* teren: warstwice jako pionowe profile w głąb, trasa i przelot kamery */
+.s3-tv .s3-cam{top:66%;transform:rotateX(-18deg)}
+.sol-s5 .s3-tv .s3-cam{transform:rotateX(-9deg) translate3d(0,-.6em,3.2em)}
+.s3-ter{position:absolute;transform-style:preserve-3d;font-size:.82em;transform:rotateY(-24deg);animation:s3Sway 11s ease-in-out infinite alternate}
+@keyframes s3Sway{from{transform:rotateY(-24deg)}to{transform:rotateY(18deg)}}
+.s3-pf{position:absolute;width:16em;height:7em;margin:-7em 0 0 -8em}
+.s3-pf svg{display:block;width:100%;height:100%;overflow:visible}
+.s3-pf .a{fill:color-mix(in srgb,var(--paper) 96%,var(--ink))}
+.s3-pf .l{fill:none;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.s3-rd{fill:var(--a2);opacity:0;transition:opacity .35s ease calc(var(--k) * 130ms)}
+.s3-flag{fill:var(--a2);stroke:var(--a2);stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .35s ease}
+.sol-s3 .s3-rd,.sol-s3 .s3-flag{opacity:1}
+.s3-cht{display:flex;flex-direction:column;gap:.3em;margin-top:.5em}
+.s3-ch{width:100%;height:3.4em;overflow:visible}
+.s3-ch .a{fill:color-mix(in srgb,var(--a2) 14%,transparent)}
+.s3-ch .l{fill:none;stroke:var(--a2);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.s3-mk{stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
+.sol-s5 .s3-mk{opacity:1;animation:s3Ride 3.4s ease-in-out forwards}
+@keyframes s3Ride{to{transform:translateX(100px)}}
+/* telefon: mniej treści obok modelu; od 600 px pełne rozmiary */
+@container (max-width:599px){.s3-ed .sol-seg>span>span{display:none}.s3-kick,.s3-note,.s3-chip+.s3-chip{display:none}.s3-info{gap:.25em;padding:.55em .8em .7em}}
+@container (min-width:600px){.s3-obj{font-size:1.7em}.s3-plw{font-size:1.05em}.s3-ter{font-size:1.32em}.s3-ed .s3-cam{top:79%}}
+/* pauza poza ekranem i dla „ogranicz ruch” */
+.sol-sc:not(.is-on) .s3-spin,.sol-sc:not(.is-on) .s3-ter,.sol-ui.is-off .s3-spin,.sol-ui.is-off .s3-ter{animation-play-state:paused}
+/* nieaktywna scena 3D w zakładkach nie jest w ogóle rysowana (brak warstw GPU) */
+.sol-screen>.sol-sc:not(.is-on) .s3-cam,.sol-screen>.sol-sc:not(.is-on) .s3-plw{display:none}
+@media (prefers-reduced-motion:reduce){.s3-spin,.s3-ter{animation:none}.s3-cam,.s3-plw,.s3-plan,.s3-w{transition:none}}
