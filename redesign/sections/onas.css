@@ -1,0 +1,41 @@
+/* o nas: the story + a live status board of our own automations (no photo) */
+.on-sec{position:relative;isolation:isolate;background:var(--bg-2);overflow:hidden}
+.on-sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(42% 46% at 88% 40%,color-mix(in srgb,var(--a3) 20%,transparent),transparent 70%),radial-gradient(30% 34% at 6% 100%,color-mix(in srgb,var(--a2) 9%,transparent),transparent 70%)}
+.on-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,80px);align-items:center}
+.on-txt>p{margin-top:20px;font-size:clamp(16px,1.25vw,17.5px);line-height:1.62;color:var(--text);max-width:560px}
+.on-txt>p.on-lead{margin-top:28px;font-size:clamp(17px,1.4vw,19.5px);color:var(--ink)}
+.on-founder{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--ink)!important}
+.on-founder::before{content:"";width:22px;height:1.5px;border-radius:2px;background:var(--a2)}
+.on-txt .h2{font-size:clamp(36px,4.6vw,60px)}
+.on-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px;max-width:580px}
+.on-facts div{padding:16px 16px 14px;border-radius:var(--r);background:linear-gradient(180deg,var(--glass-hl),transparent 40%),var(--glass);border:1px solid var(--glass-bd);box-shadow:inset 0 1px 0 var(--glass-hl)}
+.on-facts dt{font-size:clamp(19px,1.8vw,24px);font-weight:400;letter-spacing:-.02em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.on-facts dd{margin:8px 0 0;font-size:14px;line-height:1.35;color:var(--muted)}
+.on-viz{position:relative;padding:clamp(10px,1.4vw,16px);border-radius:var(--r-xl);
+  background:linear-gradient(180deg,var(--glass-hl),transparent 22%),var(--glass);border:1px solid var(--glass-bd);box-shadow:inset 0 1px 0 var(--glass-hl),var(--sh-l)}
+.on-board{min-height:430px}
+.on-svc .ap-tr{--cols:28px minmax(0,1fr) 62px;min-height:46px}
+.on-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ap-sub);border:1px solid var(--ap-line);color:var(--ink)}
+.on-ic svg{width:15px;height:15px}
+.on-nm{display:grid;min-width:0}
+.on-nm b{font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on-nm small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.on-st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:var(--ink);white-space:nowrap}
+.on-st .live-dot{width:7px;height:7px}
+.on-svc .ap-tr:nth-child(3) .live-dot::after{animation-delay:-.5s}.on-svc .ap-tr:nth-child(4) .live-dot::after{animation-delay:-1s}.on-svc .ap-tr:nth-child(5) .live-dot::after{animation-delay:-1.5s}
+.on-logh{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.on-now{display:inline-flex;align-items:center;gap:6px}
+.on-now::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a2)}
+.on-log{list-style:none;display:grid;gap:6px}
+.on-log li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:var(--ap-sub);border:1px solid var(--ap-line)}
+.on-log time{font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;color:var(--muted)}
+.on-dot{width:7px;height:7px;border-radius:50%;background:var(--a2)}
+.on-log li:nth-child(2) .on-dot{background:var(--a1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a1) 55%,var(--ink))}
+.on-log li:nth-child(3) .on-dot{background:var(--a3)}
+.on-log li span{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-run .on-log li[data-s]{transform:translateX(-8px)}
+.ap-run.ap-k1 .on-log li[data-s="1"],.ap-run.ap-k2 .on-log li[data-s="2"],.ap-run.ap-k3 .on-log li[data-s="3"],.ap-run.ap-k4 .on-log li[data-s="4"]{transform:none}
+@media(max-width:980px){.on-grid{grid-template-columns:minmax(0,1fr)}.on-viz{max-width:680px}}
+@media(max-width:560px){.on-txt .h2{font-size:clamp(36px,4.6vw,60px)}
+.on-facts{grid-template-columns:minmax(0,1fr)}.on-facts div{display:flex;align-items:baseline;gap:14px;padding:12px 16px}.on-facts dd{margin:0}.on-board{min-height:0}.on-viz{border-radius:var(--r-l);padding:8px}.on-log li span{white-space:normal}}

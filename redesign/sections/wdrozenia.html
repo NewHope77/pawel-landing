@@ -1,0 +1,522 @@
+<section class="cs-sec" id="wdrozenia">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><span class="eyebrow">Wdrożenia</span><h2 class="h2">Systemy, które <em>już pracują.</em></h2><p class="lead">Kilka automatyzacji, które zbudowaliśmy i utrzymujemy. Każdą opisujemy tak, jak działa naprawdę: problem, rozwiązanie, efekt. Bez nazw i danych klientów.</p></div>
+
+    <div class="cs-grid">
+
+      <!-- 01 · sklep: panel zamówień + bot w Telegramie -->
+      <article class="cs-card cs-lg cs-c1" data-reveal style="--i:0" data-detail="dt-cs-sklep">
+        <div class="cs-top"><span class="cs-tag">E-commerce · produkty cyfrowe</span><span class="cs-n">01</span></div>
+        <div class="cs-scene cs-s1" data-cs="s1" aria-hidden="true">
+          <div class="cs-app cs-a1">
+            <div class="cs-bar"><span class="cs-logo"></span><span class="cs-crumb">Sklep <i>/</i> <b>Zamówienia</b></span><span class="cs-br"><span class="cs-auto"><span class="cs-sw"></span>Auto</span></span></div>
+            <div class="cs-tabs"><span class="is-on">Wszystkie</span><span>Opłacone</span><span>Wysłane</span></div>
+            <div class="cs-th"><span>Nr</span><span class="cs-cl">Klient</span><span class="cs-pr">Produkt</span><span class="cs-num">Kwota</span><span>Status</span></div>
+            <div class="cs-tb"><div class="cs-tbi">
+              <div class="cs-tr cs-nrow"><code>#1042</code><span class="cs-cl"><span class="cs-avi">AK</span><span class="cs-em">a•••@gmail.com</span></span><span class="cs-pr">Pakiet Pro</span><span class="cs-num">149,00 zł</span><span class="cs-stx"><span class="cs-pill cs-p0">Oczekuje</span><span class="cs-pill is-ac cs-p1">Opłacone</span><span class="cs-pill is-ok cs-p2">Wysłane</span></span></div>
+              <div class="cs-tr"><code>#1041</code><span class="cs-cl"><span class="cs-avi">MW</span><span class="cs-em">m•••@wp.pl</span></span><span class="cs-pr">Pakiet Standard</span><span class="cs-num">89,00 zł</span><span class="cs-stx"><span class="cs-pill is-ok">Wysłane</span></span></div>
+              <div class="cs-tr"><code>#1040</code><span class="cs-cl"><span class="cs-avi">JN</span><span class="cs-em">j•••@onet.pl</span></span><span class="cs-pr">Pakiet Pro</span><span class="cs-num">149,00 zł</span><span class="cs-stx"><span class="cs-pill is-ok">Wysłane</span></span></div>
+              <div class="cs-tr"><code>#1039</code><span class="cs-cl"><span class="cs-avi">KZ</span><span class="cs-em">k•••@gmail.com</span></span><span class="cs-pr">Pakiet Standard</span><span class="cs-num">89,00 zł</span><span class="cs-stx"><span class="cs-pill is-ok">Wysłane</span></span></div>
+            </div></div>
+          </div>
+          <div class="cs-phone">
+            <div class="cs-sb"><code>02:14</code><i></i></div>
+            <div class="cs-tgh"><span class="cs-avi is-ink">BS</span><span class="cs-who"><b>Bot sklepu</b><small>bot</small></span></div>
+            <div class="cs-tgf">
+              <div class="cs-tgm"><b>Zamówienie #1041</b>Wysłane do klienta<small>01:52</small></div>
+              <div class="cs-tgm cs-tnew"><b>Zamówienie #1042</b>Opłacone, produkt i PDF wysłane<small>02:14</small></div>
+              <div class="cs-tgk"><span>Auto: wł.</span><span>Wyłącz</span></div>
+            </div>
+          </div>
+          <div class="cs-toast"><span class="cs-ti"><svg viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z"/></svg></span><span class="cs-tt"><small>Telegram · teraz</small><b>Zamówienie #1042 zrealizowane</b></span></div>
+        </div>
+        <h3>Sklep, który sam realizuje zamówienia</h3>
+        <p class="cs-sum">Od zaksięgowanej płatności do wysyłki produktu — automatycznie, o każdej porze.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-sklep" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Każde zamówienie wymagało ręcznego sprawdzenia płatności i wysłania produktu klientowi.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>System co chwilę sprawdza zamówienia i po zaksięgowaniu płatności sam wysyła produkt z instrukcją PDF. Zespół dostaje powiadomienie w Telegramie, a tryb automatyczny włącza się i wyłącza przyciskiem w bocie.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Zamówienia realizowane 24/7 — także w nocy i w weekendy — bez ręcznego kopiowania.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>Python</li><li>API sklepu</li><li>Gmail</li><li>Telegram</li><li>Serwer VPS</li></ul>
+      </article>
+
+      <!-- 02 · obsługa klienta: czat z asystentem -->
+      <article class="cs-card cs-c2" data-reveal style="--i:1" data-detail="dt-cs-asystent">
+        <div class="cs-top"><span class="cs-tag">Obsługa klienta</span><span class="cs-n">02</span></div>
+        <div class="cs-scene cs-s2" data-cs="s2" aria-hidden="true">
+          <div class="cs-app cs-chat">
+            <div class="cs-bar"><span class="cs-avi is-ink">AI</span><span class="cs-who"><b>Asystent wsparcia</b><small><i></i>online</small></span><span class="cs-br"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg></span></div>
+            <div class="cs-feed"><div class="cs-fin">
+              <div class="cs-m cs-min">Dzień dobry, w czym możemy pomóc?<small>10:22</small></div>
+              <div class="cs-m cs-mout cs-shotm">
+                <div class="cs-shot">
+                  <div class="cs-wt"><i></i><i></i><i></i></div>
+                  <div class="cs-wb"><span class="cs-warn"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.01"/></svg></span><span class="cs-wl"><b>Nie udało się aktywować</b><i></i><i></i></span></div>
+                  <div class="cs-wf"><i></i><i></i></div>
+                  <span class="cs-scan"></span>
+                </div>
+                <small>10:24 ✓✓</small>
+                <span class="cs-sys"><svg viewBox="0 0 24 24"><path d="M11 3.5c.6 4.6 2.2 6.2 6.8 6.8-4.6.6-6.2 2.2-6.8 6.8-.6-4.6-2.2-6.2-6.8-6.8 4.6-.6 6.2-2.2 6.8-6.8z"/></svg><span>Rozpoznano: <b>błąd aktywacji</b></span></span>
+              </div>
+              <div class="cs-brow">
+                <span class="cs-typing"><i></i><i></i><i></i></span>
+                <div class="cs-m cs-min cs-msg"><b>Instrukcja dla tego błędu:</b><ol><li>Zamknij program</li><li>Zaloguj się na konto</li><li>Aktywuj ponownie</li></ol><small>10:24</small></div>
+              </div>
+            </div></div>
+            <div class="cs-inp"><svg viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg><span>Wiadomość</span><span class="cs-send"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <h3>Asystent, który rozumie zrzuty ekranu</h3>
+        <p class="cs-sum">Typowe pytania obsługuje AI, nietypowe trafiają do zespołu.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-asystent" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Klienci wysyłali zdjęcia i zrzuty błędów, a zespół w kółko odpisywał te same instrukcje.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>AI rozpoznaje błąd na zrzucie ekranu i od razu odsyła właściwą instrukcję. Nietypowe przypadki trafiają do człowieka.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Typowe zgłoszenia obsłużone od razu, bez czekania na zespół.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>AI (rozpoznawanie obrazu)</li><li>Telegram</li><li>Python</li></ul>
+      </article>
+
+      <!-- 03 · dokumenty: generator umów -->
+      <article class="cs-card cs-c3" data-reveal style="--i:2" data-detail="dt-cs-umowy">
+        <div class="cs-top"><span class="cs-tag">Dokumenty</span><span class="cs-n">03</span></div>
+        <div class="cs-scene cs-s3" data-cs="s3" aria-hidden="true">
+          <div class="cs-app cs-gen">
+            <div class="cs-bar"><span class="cs-logo"></span><span class="cs-crumb">Umowy <i>/</i> <b>Nowa umowa</b></span></div>
+            <div class="cs-gb">
+              <div class="cs-form">
+                <div class="cs-fld cs-f1"><small>Produkt</small><span class="cs-in"><span class="cs-val">Pakiet Pro</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></div>
+                <div class="cs-fld cs-f2"><small>Ilość</small><span class="cs-in"><span class="cs-val">3 szt.</span></span></div>
+                <div class="cs-fld cs-f3"><small>Cena</small><span class="cs-in"><span class="cs-val">450 zł</span></span></div>
+                <span class="cs-btn">Generuj<span class="cs-cur"><svg viewBox="0 0 24 24"><path d="M4.5 2.5v15.6l4.1-3.9 2.7 6.2 2.7-1.2-2.7-6h5.7z"/></svg></span></span>
+              </div>
+              <div class="cs-canvas">
+                <div class="cs-sheet">
+                  <span class="cs-dx cs-dt" style="--k:0">Umowa nr 12/2026</span>
+                  <span class="cs-dx cs-parties" style="--k:1"><span><small>Sprzedawca</small><i></i><i></i></span><span><small>Kupujący</small><i></i><i></i></span></span>
+                  <span class="cs-dx cs-drow" style="--k:2"><span>Pakiet Pro × 3</span><b>1&nbsp;350 zł</b></span>
+                  <span class="cs-dx cs-dw" style="--k:3">słownie: tysiąc trzysta pięćdziesiąt złotych</span>
+                  <span class="cs-dx cs-sig" style="--k:4"><i><svg viewBox="0 0 60 20"><path pathLength="100" d="M3 14c5-9 8-10 9-6s-2 8 2 6 6-11 10-9-3 10 2 9 8-6 11-7 4 3 8 2 6-3 10-3"/></svg></i><i><svg viewBox="0 0 60 20"><path pathLength="100" d="M4 12c3-6 7-8 8-4s-4 7 1 6 5-7 9-6-1 6 3 6 7-5 10-5 3 4 7 3 6-2 11-3"/></svg></i></span>
+                </div>
+                <span class="cs-files"><span class="cs-fc">DOCX</span><span class="cs-fc is-ac">PDF</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Umowy gotowe w kilka sekund</h3>
+        <p class="cs-sum">Trzy pola zamiast ręcznego poprawiania poprzedniej umowy.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-umowy" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Każda umowa była ręcznie poprawianą kopią poprzedniej.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>Generator: wybierasz produkt, ilość i cenę, a system składa umowę z danymi stron, kwotą słownie i miejscem na podpisy — w DOCX i PDF.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Gotowy dokument w kilka sekund, bez błędów w kwotach.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>Python</li><li>DOCX</li><li>PDF</li></ul>
+      </article>
+
+      <!-- 04 · archiwum: poczta → AI → baza w Notion -->
+      <article class="cs-card cs-lg cs-c4" data-reveal style="--i:3" data-detail="dt-cs-archiwum">
+        <div class="cs-top"><span class="cs-tag">Archiwum</span><span class="cs-n">04</span></div>
+        <div class="cs-scene cs-s4" data-cs="s4" aria-hidden="true">
+          <div class="cs-app cs-arc">
+            <div class="cs-bar"><span class="cs-logo"></span><span class="cs-crumb">Archiwum <i>/</i> <b>Dokumenty</b></span><span class="cs-br"><span class="cs-srch"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg>Szukaj</span><code class="cs-cnt">500+</code></span></div>
+            <div class="cs-ab">
+              <div class="cs-inbox">
+                <small class="cs-ik">Poczta · 2 skrzynki</small>
+                <div class="cs-ml cs-ml1"><span class="cs-avi">S1</span><span class="cs-mt"><b>Faktura 03/2026</b><small><svg viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg>pdf</small></span></div>
+                <div class="cs-ml cs-ml2"><span class="cs-avi">S2</span><span class="cs-mt"><b>Umowa serwisowa</b><small><svg viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg>docx</small></span></div>
+                <div class="cs-ml cs-ml3"><span class="cs-avi">S1</span><span class="cs-mt"><b>Skan pisma</b><small><svg viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg>jpg</small></span></div>
+              </div>
+              <div class="cs-dbt">
+                <div class="cs-th"><span>Nazwa</span><span>Rodzaj</span><span>Rok</span><span class="cs-src">Źródło</span></div>
+                <div class="cs-tb"><div class="cs-tbi">
+                  <div class="cs-tr cs-r3"><span class="cs-fn"><code>JPG</code><span>skan_pisma.jpg</span></span><span class="cs-kind"><span class="cs-aip">Analiza</span><span class="cs-pill">Skan</span></span><code class="cs-yr">2024</code><span class="cs-src">Skrzynka 1</span></div>
+                  <div class="cs-tr cs-r2"><span class="cs-fn"><code>DOCX</code><span>umowa_serwisowa.docx</span></span><span class="cs-kind"><span class="cs-aip">Analiza</span><span class="cs-pill">Umowa</span></span><code class="cs-yr">2025</code><span class="cs-src">Skrzynka 2</span></div>
+                  <div class="cs-tr cs-r1"><span class="cs-fn"><code>PDF</code><span>faktura_03_2026.pdf</span></span><span class="cs-kind"><span class="cs-aip">Analiza</span><span class="cs-pill is-ac">Faktura</span></span><code class="cs-yr">2026</code><span class="cs-src">Skrzynka 1</span></div>
+                  <div class="cs-tr"><span class="cs-fn"><code>PDF</code><span>faktura_02_2026.pdf</span></span><span class="cs-kind"><span class="cs-pill is-ac">Faktura</span></span><code class="cs-yr">2026</code><span class="cs-src">Skrzynka 2</span></div>
+                  <div class="cs-tr"><span class="cs-fn"><code>PDF</code><span>pismo_urzad.pdf</span></span><span class="cs-kind"><span class="cs-pill">Pismo</span></span><code class="cs-yr">2025</code><span class="cs-src">Skrzynka 1</span></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Poczta firmowa uporządkowana przez AI</h3>
+        <p class="cs-sum">Załączniki z dwóch skrzynek same trafiają do jednej, przeszukiwalnej bazy.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-archiwum" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Ważne dokumenty ginęły w załącznikach dwóch skrzynek pocztowych.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>System pobiera załączniki z poczty, AI rozpoznaje rodzaj dokumentu i jego temat, a pliki trafiają do bazy w Notion — posortowane według lat i kategorii.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Ponad 500 dokumentów w jednej bazie z wyszukiwaniem.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>Gmail API</li><li>AI</li><li>Notion</li></ul>
+      </article>
+
+      <!-- 05 · treści: edytor wideo (karta ciemna) -->
+      <article class="cs-card cs-dark cs-c5" data-reveal style="--i:4" data-detail="dt-cs-wideo">
+        <div class="cs-top"><span class="cs-tag">Treści</span><span class="cs-n">05</span></div>
+        <div class="cs-scene cs-s5" data-cs="s5" aria-hidden="true">
+          <div class="cs-app cs-ed">
+            <div class="cs-bar"><span class="cs-logo"></span><span class="cs-crumb">Projekty <i>/</i> <b>Instrukcja</b></span><span class="cs-br"><span class="cs-fmt"><span class="cs-fi"></span><span class="cs-o1">16:9</span><span class="cs-o2">9:16</span></span></span></div>
+            <div class="cs-eb">
+              <div class="cs-pv">
+                <div class="cs-stage">
+                  <div class="cs-frame cs-wide">
+                    <span class="cs-vcard"><i></i><i></i><span class="cs-vbtn"></span></span>
+                    <span class="cs-vcur"><svg viewBox="0 0 24 24"><path d="M4.5 2.5v15.6l4.1-3.9 2.7 6.2 2.7-1.2-2.7-6h5.7z"/></svg></span>
+                    <p class="cs-sub"><b>Otwórz</b> <b>ustawienia</b> <b>i</b> <b>kliknij</b> <b>„Zapisz”</b></p>
+                  </div>
+                  <div class="cs-frame cs-tall">
+                    <span class="cs-vcard"><i></i><i></i><span class="cs-vbtn"></span></span>
+                    <span class="cs-vcur"><svg viewBox="0 0 24 24"><path d="M4.5 2.5v15.6l4.1-3.9 2.7 6.2 2.7-1.2-2.7-6h5.7z"/></svg></span>
+                    <p class="cs-sub"><b>Otwórz</b> <b>ustawienia</b> <b>i</b> <b>kliknij</b> <b>„Zapisz”</b></p>
+                  </div>
+                </div>
+                <div class="cs-insp">
+                  <span class="cs-kv"><span>Format</span><code>MP4</code></span>
+                  <span class="cs-kv"><span>Lektor</span><code>AI</code></span>
+                  <span class="cs-rnd"><span class="cs-rbar"><i></i></span><span class="cs-rtx"><span class="cs-r0">Renderowanie…</span><span class="cs-r1">Gotowe ✓</span></span></span>
+                </div>
+              </div>
+              <div class="cs-tl">
+                <div class="cs-ruler"><code>00:00</code><code>00:05</code><code>00:10</code><code>00:15</code></div>
+                <div class="cs-trk"><small>Scena</small><span class="cs-clips cs-scn"><i></i><i></i><i></i></span></div>
+                <div class="cs-trk"><small>Lektor</small><span class="cs-wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i></span></div>
+                <div class="cs-trk"><small>Napisy</small><span class="cs-clips cs-subs"><i></i><i></i><i></i><i></i></span></div>
+                <span class="cs-head"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h3>Filmy instruktażowe bez kamery i studia</h3>
+        <p class="cs-sum">Scenariusz na wejściu — gotowy film z lektorem i napisami na wyjściu.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-wideo" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Nagranie każdej instrukcji wideo wymagało czasu, sprzętu i lektora.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>Z krótkiego scenariusza system buduje animowaną scenę, dodaje lektora AI i napisy podświetlane słowo po słowie, a potem renderuje MP4 w formatach 9:16 i 16:9.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Kolejne filmy powstają z gotowego szablonu, bez nagrań.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>Remotion</li><li>ElevenLabs</li><li>Playwright</li></ul>
+      </article>
+
+      <!-- 06 · aplikacja: panel w przeglądarce + PWA na telefonie -->
+      <article class="cs-card cs-c6" data-reveal style="--i:5" data-detail="dt-cs-pwa">
+        <div class="cs-top"><span class="cs-tag">Aplikacja</span><span class="cs-n">06</span></div>
+        <div class="cs-scene cs-s6" data-cs="s6" aria-hidden="true">
+          <div class="cs-app cs-web">
+            <div class="cs-bar"><span class="cs-dots"><i></i><i></i><i></i></span><span class="cs-crumb">Zespół <i>/</i> <b>Plan</b></span></div>
+            <div class="cs-wbd">
+              <span class="cs-side"><i class="is-on"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="10" r="2.6"/><path d="M15.5 14.6a4.6 4.6 0 0 1 5 4.4"/></svg></i></span>
+              <div class="cs-wm">
+                <div class="cs-wh"><b>Sobota</b><span class="cs-btn">Opublikuj<span class="cs-cur"><svg viewBox="0 0 24 24"><path d="M4.5 2.5v15.6l4.1-3.9 2.7 6.2 2.7-1.2-2.7-6h5.7z"/></svg></span></span></div>
+                <div class="cs-ev"><code>10:00</code><span>Spotkanie zespołu</span><span class="cs-avs"><span class="cs-avi">AK</span><span class="cs-avi">MW</span></span></div>
+                <div class="cs-ev"><code>12:30</code><span>Warsztaty</span><span class="cs-avs"><span class="cs-avi">JN</span></span></div>
+                <div class="cs-ev"><code>16:00</code><span>Podsumowanie</span><span class="cs-avs"><span class="cs-avi">KZ</span><span class="cs-avi">AK</span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="cs-pwrap">
+            <div class="cs-phone6">
+              <div class="cs-sb"><code>9:41</code><i></i></div>
+              <div class="cs-push"><span class="cs-nh"><span class="cs-pi"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><small>Powiadomienie</small></span><span class="cs-nt">Nowy plan na sobotę</span></div>
+              <div class="cs-apph"><b>Plan</b><span class="cs-avi is-ink">AK</span></div>
+              <ul class="cs-list">
+                <li class="cs-li cs-plan"><code>10:00</code><span>Spotkanie</span><span class="cs-new">Nowe</span></li>
+                <li class="cs-li"><code>12:30</code><span>Warsztaty</span></li>
+                <li class="cs-li"><code>16:00</code><span>Podsumowanie</span></li>
+              </ul>
+            </div>
+            <span class="cs-net"><span class="cs-n-on"><span class="cs-dot"></span>Online</span><span class="cs-n-off"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a3.7 3.7 0 0 0 .6-7.3A5.6 5.6 0 0 0 7.6 9.6a4.5 4.5 0 0 0-.1 8.9z"/><path d="M4 4l16 16"/></svg>Offline — działa dalej</span></span>
+          </div>
+        </div>
+        <h3>Aplikacja PWA dla zespołu</h3>
+        <p class="cs-sum">Materiały, plan i powiadomienia w jednym miejscu — również bez internetu.</p>
+        <button class="dt-more" type="button" data-detail="dt-cs-pwa" aria-haspopup="dialog">Szczegóły</button>
+        <dl class="cs-pre">
+          <div class="cs-p"><dt>Problem</dt><dd>Materiały, plany i zmiany były rozsyłane po różnych czatach.</dd></div>
+          <div class="cs-r"><dt>Rozwiązanie</dt><dd>Aplikacja w przeglądarce i na telefonie: wspólne materiały, plan wydarzeń i powiadomienia push. Działa też offline.</dd></div>
+          <div class="cs-e"><dt>Efekt</dt><dd>Cały zespół ma jedno źródło prawdy i dostaje powiadomienia o zmianach.</dd></div>
+        </dl>
+        <ul class="cs-tools" aria-label="Narzędzia"><li>PWA</li><li>Supabase</li><li>Web Push</li></ul>
+      </article>
+
+    </div>
+
+    <div class="cs-cta" data-reveal>
+      <p>Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p>
+      <a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zaplanuj rozmowę <span class="arr">→</span></a>
+    </div>
+  </div>
+
+  <!-- ===== okna szczegółów (wspólny komponent: sections/detail.*) ===== -->
+
+  <template id="dt-cs-sklep">
+    <span class="dt-crumb-src" hidden>Wdrożenia · E-commerce · produkty cyfrowe</span>
+    <h2 class="dt-h">Sklep, który <em>sam realizuje zamówienia</em></h2>
+    <p class="dt-lead">Od zaksięgowanej płatności do wysyłki produktu — automatycznie, o każdej porze. Zespół widzi każde zamówienie w Telegramie i jednym przyciskiem włącza lub wyłącza tryb automatyczny.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></span><span class="cs-ndt"><b>Sklep internetowy</b><small>API sklepu</small></span><span class="cs-nds cs-rv cs-n1">Zamówienie #1042</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><span class="cs-ndt"><b>Płatność</b><small>status zamówienia</small></span><span class="cs-nds cs-rv cs-n2">Zaksięgowana</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span><span class="cs-ndt"><b>System</b><small>Python · serwer VPS</small></span><span class="cs-nds cs-rv cs-n3">Tryb auto: wł.</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 3 24 18.01"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span class="cs-ndt"><b>Gmail</b><small>e-mail do klienta</small></span><span class="cs-nds cs-rv cs-n4">Produkt + PDF</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span class="cs-ndt"><b>Telegram</b><small>bot zespołu</small></span><span class="cs-nds cs-rv cs-n5">Powiadomienie</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>sklep</code><span>Nowe zamówienie #1042</span></li>
+            <li class="cs-rv cs-n2"><code>płatność</code><span>Płatność zaksięgowana</span></li>
+            <li class="cs-rv cs-n3"><code>system</code><span>Tryb automatyczny włączony, zamówienie w realizacji</span></li>
+            <li class="cs-rv cs-n4"><code>gmail</code><span>Wysłano produkt z instrukcją PDF</span></li>
+            <li class="cs-rv cs-n5"><code>telegram</code><span>Zespół dostał powiadomienie</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rtg">
+          <div class="cs-rh"><span class="cs-avi is-ink">BS</span><span class="cs-who"><b>Bot sklepu</b><small>bot</small></span></div>
+          <div class="cs-rb">
+            <div class="cs-bub"><b>Zamówienie #1041</b><span>Wysłane do klienta</span><small>01:52</small></div>
+            <div class="cs-bub cs-rv cs-n5"><b>Zamówienie #1042 zrealizowane</b><span>Płatność zaksięgowana, produkt i instrukcja PDF wysłane do klienta.</span><small>02:14</small></div>
+            <div class="cs-kb cs-rv cs-n5"><span class="is-on">Tryb auto: wł.</span><span>Wyłącz</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Każde zamówienie wymagało ręcznego sprawdzenia płatności i wysłania produktu klientowi. Produkt i instrukcję trzeba było za każdym razem kopiować ręcznie.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>System co chwilę sprawdza nowe zamówienia przez API sklepu.</li><li>Gdy płatność jest zaksięgowana, sam wysyła klientowi produkt z instrukcją PDF.</li><li>Zespół dostaje powiadomienie o każdym zamówieniu w Telegramie.</li><li>Tryb automatyczny włącza się i wyłącza jednym przyciskiem w bocie.</li><li>Całość pracuje na serwerze VPS, przez całą dobę.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Zamówienia realizowane 24/7 — także w nocy i w weekendy.</li><li>Bez ręcznego kopiowania produktu i instrukcji.</li><li>Pełna kontrola: tryb automatyczny włączasz i wyłączasz w bocie.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>Python</span><span>API sklepu</span><span>Gmail</span><span>Telegram</span><span>Serwer VPS</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+
+  <template id="dt-cs-asystent">
+    <span class="dt-crumb-src" hidden>Wdrożenia · Obsługa klienta</span>
+    <h2 class="dt-h">Asystent, który <em>rozumie zrzuty ekranu</em></h2>
+    <p class="dt-lead">Klient wysyła zdjęcie albo zrzut błędu, AI rozpoznaje problem i od razu odsyła właściwą instrukcję. Nietypowe przypadki trafiają do człowieka z zespołu.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="cs-ndt"><b>Klient</b><small>zrzut ekranu z błędem</small></span><span class="cs-nds cs-rv cs-n1">Nowa wiadomość</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span class="cs-ndt"><b>Telegram</b><small>czat z asystentem</small></span><span class="cs-nds cs-rv cs-n2">Zdjęcie odebrane</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M11 3.5c.6 4.6 2.2 6.2 6.8 6.8-4.6.6-6.2 2.2-6.8 6.8-.6-4.6-2.2-6.2-6.8-6.8 4.6-.6 6.2-2.2 6.8-6.8z"/><path d="M18.2 14.8c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z"/></svg></span><span class="cs-ndt"><b>AI</b><small>rozpoznawanie obrazu</small></span><span class="cs-nds cs-rv cs-n3">Błąd aktywacji</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></svg></span><span class="cs-ndt"><b>Instrukcja</b><small>właściwa dla błędu</small></span><span class="cs-nds cs-rv cs-n4">Wysłana od razu</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="10" r="2.6"/><path d="M15.5 14.6a4.6 4.6 0 0 1 5 4.4"/></svg></span><span class="cs-ndt"><b>Zespół</b><small>tylko nietypowe przypadki</small></span><span class="cs-nds cs-rv cs-n5">Przekazane</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>klient</code><span>Wysłano zrzut ekranu z błędem</span></li>
+            <li class="cs-rv cs-n2"><code>telegram</code><span>Zdjęcie przekazane do analizy</span></li>
+            <li class="cs-rv cs-n3"><code>ai</code><span>Rozpoznano: błąd aktywacji</span></li>
+            <li class="cs-rv cs-n4"><code>asystent</code><span>Odesłano instrukcję dla tego błędu</span></li>
+            <li class="cs-rv cs-n5"><code>zespół</code><span>Nietypowe przypadki trafiają do człowieka</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rtg">
+          <div class="cs-rh"><span class="cs-avi is-ink">AI</span><span class="cs-who"><b>Asystent wsparcia</b><small>online</small></span></div>
+          <div class="cs-rb">
+            <div class="cs-bub cs-out cs-rv cs-n1"><span class="cs-thumb"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.01"/></svg><span>Nie udało się aktywować</span></span><small>10:24</small></div>
+            <div class="cs-bub cs-rv cs-n4"><b>Instrukcja dla tego błędu:</b><ol><li>Zamknij program</li><li>Zaloguj się na konto</li><li>Aktywuj ponownie</li></ol><small>10:24</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Klienci wysyłali zdjęcia i zrzuty błędów, a zespół w kółko odpisywał te same instrukcje.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>Klient wysyła w Telegramie zdjęcie albo zrzut ekranu z błędem.</li><li>AI rozpoznaje błąd na obrazie.</li><li>Asystent od razu odsyła instrukcję właściwą dla tego błędu.</li><li>Nietypowe przypadki przekazuje człowiekowi z zespołu.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Typowe zgłoszenia obsłużone od razu, bez czekania na zespół.</li><li>Zespół nie odpisuje w kółko tych samych instrukcji.</li><li>Nietypowe sprawy nadal trafiają do człowieka.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>AI (rozpoznawanie obrazu)</span><span>Telegram</span><span>Python</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+
+  <template id="dt-cs-umowy">
+    <span class="dt-crumb-src" hidden>Wdrożenia · Dokumenty</span>
+    <h2 class="dt-h">Umowy gotowe <em>w kilka sekund</em></h2>
+    <p class="dt-lead">Trzy pola zamiast ręcznego poprawiania poprzedniej umowy. Generator sam składa dokument z danymi stron, kwotą słownie i miejscem na podpisy — w DOCX i PDF.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h4"/></svg></span><span class="cs-ndt"><b>Formularz</b><small>produkt · ilość · cena</small></span><span class="cs-nds cs-rv cs-n1">Pakiet Pro · 3 szt.</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg></span><span class="cs-ndt"><b>Generator</b><small>Python</small></span><span class="cs-nds cs-rv cs-n2">Dane stron</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8"/></svg></span><span class="cs-ndt"><b>Kwota</b><small>liczbowo i słownie</small></span><span class="cs-nds cs-rv cs-n3">1&nbsp;350 zł</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M3.5 17c3-4 5-6 6.5-4s-1 5 1.5 4.5 3.5-6 6-5.5 1.5 3.5 3 3.5"/><path d="M3.5 20.5h17"/></svg></span><span class="cs-ndt"><b>Podpisy</b><small>miejsce dla obu stron</small></span><span class="cs-nds cs-rv cs-n4">Gotowe</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span><span class="cs-ndt"><b>Pliki</b><small>DOCX i PDF</small></span><span class="cs-nds cs-rv cs-n5">Zapisano</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>formularz</code><span>Pakiet Pro · 3 szt. · 450 zł</span></li>
+            <li class="cs-rv cs-n2"><code>generator</code><span>Dane stron wstawione do umowy 12/2026</span></li>
+            <li class="cs-rv cs-n3"><code>kwota</code><span>1&nbsp;350 zł — tysiąc trzysta pięćdziesiąt złotych</span></li>
+            <li class="cs-rv cs-n4"><code>podpisy</code><span>Dodano miejsce na podpisy obu stron</span></li>
+            <li class="cs-rv cs-n5"><code>pliki</code><span>Zapisano umowę w DOCX i PDF</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rdoc">
+          <div class="cs-paper">
+            <b class="cs-rv cs-n2">Umowa nr 12/2026</b>
+            <span class="cs-pp cs-rv cs-n2"><span><small>Sprzedawca</small><i></i><i></i></span><span><small>Kupujący</small><i></i><i></i></span></span>
+            <span class="cs-prow cs-rv cs-n3"><span>Pakiet Pro × 3 × 450 zł</span><b>1&nbsp;350 zł</b></span>
+            <span class="cs-pw cs-rv cs-n3">słownie: tysiąc trzysta pięćdziesiąt złotych</span>
+            <span class="cs-psig cs-rv cs-n4"><span><i></i><small>Sprzedawca</small></span><span><i></i><small>Kupujący</small></span></span>
+          </div>
+          <span class="cs-files cs-rv cs-n5"><span class="cs-fc">DOCX</span><span class="cs-fc is-ac">PDF</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Każda umowa była ręcznie poprawianą kopią poprzedniej, więc łatwo było o błąd w kwocie.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>Wybierasz produkt, ilość i cenę — tylko trzy pola.</li><li>System wstawia dane stron do umowy.</li><li>Liczy kwotę i zapisuje ją słownie.</li><li>Dodaje miejsce na podpisy obu stron.</li><li>Zapisuje gotową umowę w DOCX i PDF.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Gotowy dokument w kilka sekund.</li><li>Bez błędów w kwotach.</li><li>Koniec z poprawianiem kopii poprzedniej umowy.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>Python</span><span>DOCX</span><span>PDF</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+
+  <template id="dt-cs-archiwum">
+    <span class="dt-crumb-src" hidden>Wdrożenia · Archiwum</span>
+    <h2 class="dt-h">Poczta firmowa <em>uporządkowana przez AI</em></h2>
+    <p class="dt-lead">Załączniki z dwóch skrzynek same trafiają do jednej, przeszukiwalnej bazy w Notion — posortowane według lat i kategorii.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 3 24 18.01"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span><span class="cs-ndt"><b>Gmail</b><small>skrzynka 1 i 2</small></span><span class="cs-nds cs-rv cs-n1">Nowy załącznik</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.3-8.3a3.3 3.3 0 0 1 4.7 4.7l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg></span><span class="cs-ndt"><b>Załącznik</b><small>PDF · DOCX · JPG</small></span><span class="cs-nds cs-rv cs-n2">faktura_03_2026.pdf</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M11 3.5c.6 4.6 2.2 6.2 6.8 6.8-4.6.6-6.2 2.2-6.8 6.8-.6-4.6-2.2-6.2-6.8-6.8 4.6-.6 6.2-2.2 6.8-6.8z"/><path d="M18.2 14.8c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8z"/></svg></span><span class="cs-ndt"><b>AI</b><small>rodzaj i temat</small></span><span class="cs-nds cs-rv cs-n3">Faktura · 2026</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg></span><span class="cs-ndt"><b>Notion</b><small>baza dokumentów</small></span><span class="cs-nds cs-rv cs-n4">Faktury / 2026</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg></span><span class="cs-ndt"><b>Wyszukiwanie</b><small>jedna baza</small></span><span class="cs-nds cs-rv cs-n5">500+ dokumentów</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>gmail</code><span>Nowy załącznik w skrzynce 1</span></li>
+            <li class="cs-rv cs-n2"><code>plik</code><span>Pobrano faktura_03_2026.pdf</span></li>
+            <li class="cs-rv cs-n3"><code>ai</code><span>Rodzaj: faktura · rok: 2026</span></li>
+            <li class="cs-rv cs-n4"><code>notion</code><span>Zapisano w kategorii Faktury, rok 2026</span></li>
+            <li class="cs-rv cs-n5"><code>baza</code><span>Ponad 500 dokumentów z wyszukiwaniem</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rdb">
+          <div class="cs-rq"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg><span>Szukaj w archiwum</span><code>500+</code></div>
+          <div class="cs-rr cs-rv cs-n4"><code>PDF</code><span>faktura_03_2026.pdf</span><span class="cs-pill is-ac">Faktura</span><code>2026</code></div>
+          <div class="cs-rr"><code>DOCX</code><span>umowa_serwisowa.docx</span><span class="cs-pill">Umowa</span><code>2025</code></div>
+          <div class="cs-rr"><code>JPG</code><span>skan_pisma.jpg</span><span class="cs-pill">Skan</span><code>2024</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Ważne dokumenty ginęły w załącznikach dwóch skrzynek pocztowych.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>System pobiera załączniki z obu skrzynek pocztowych.</li><li>AI rozpoznaje rodzaj dokumentu i jego temat.</li><li>Pliki trafiają do bazy w Notion.</li><li>Baza porządkuje dokumenty według lat i kategorii.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Ponad 500 dokumentów w jednej bazie.</li><li>Wyszukiwanie zamiast przeglądania dwóch skrzynek.</li><li>Dokumenty posortowane według lat i kategorii.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>Gmail API</span><span>AI</span><span>Notion</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+
+  <template id="dt-cs-wideo">
+    <span class="dt-crumb-src" hidden>Wdrożenia · Treści</span>
+    <h2 class="dt-h">Filmy instruktażowe <em>bez kamery i studia</em></h2>
+    <p class="dt-lead">Scenariusz na wejściu — gotowy film z lektorem i napisami na wyjściu. Kolejne filmy powstają z gotowego szablonu, w dwóch formatach naraz.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4M8.5 12.5h7M8.5 16h5"/></svg></span><span class="cs-ndt"><b>Scenariusz</b><small>krótki tekst</small></span><span class="cs-nds cs-rv cs-n1">Wczytany</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></span><span class="cs-ndt"><b>Scena</b><small>animacja</small></span><span class="cs-nds cs-rv cs-n2">Zbudowana</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span><span class="cs-ndt"><b>Lektor AI</b><small>ElevenLabs</small></span><span class="cs-nds cs-rv cs-n3">Nagrany</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M7 14.5h4M13 14.5h4M7 11h10"/></svg></span><span class="cs-ndt"><b>Napisy</b><small>słowo po słowie</small></span><span class="cs-nds cs-rv cs-n4">Zsynchronizowane</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M3.5 9h4.5M3.5 15h4.5M16 9h4.5M16 15h4.5"/></svg></span><span class="cs-ndt"><b>Render</b><small>Remotion · MP4</small></span><span class="cs-nds cs-rv cs-n5">9:16 i 16:9</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>scenariusz</code><span>Wczytano scenariusz instrukcji</span></li>
+            <li class="cs-rv cs-n2"><code>scena</code><span>Zbudowano animowaną scenę</span></li>
+            <li class="cs-rv cs-n3"><code>lektor</code><span>Dodano lektora AI</span></li>
+            <li class="cs-rv cs-n4"><code>napisy</code><span>Napisy podświetlane słowo po słowie</span></li>
+            <li class="cs-rv cs-n5"><code>render</code><span>Gotowe pliki MP4: 16:9 i 9:16</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rvid">
+          <div class="cs-vf cs-vw"><span class="cs-vc"><i></i><i></i><span></span></span><p class="cs-vs cs-rv cs-n4"><b>Otwórz</b> <b>ustawienia</b> <b>i</b> <b>kliknij</b> <b>„Zapisz”</b></p><code class="cs-vb cs-rv cs-n5">16:9 · MP4</code></div>
+          <div class="cs-vf cs-vt"><span class="cs-vc"><i></i><i></i><span></span></span><p class="cs-vs cs-rv cs-n4"><b>Otwórz</b> <b>ustawienia</b> <b>i</b> <b>kliknij</b> <b>„Zapisz”</b></p><code class="cs-vb cs-rv cs-n5">9:16 · MP4</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Nagranie każdej instrukcji wideo wymagało czasu, sprzętu i lektora.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>Na wejściu wystarczy krótki scenariusz.</li><li>System buduje z niego animowaną scenę.</li><li>Dodaje lektora AI.</li><li>Dodaje napisy podświetlane słowo po słowie.</li><li>Renderuje MP4 w formatach 9:16 i 16:9.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Kolejne filmy powstają z gotowego szablonu.</li><li>Bez nagrań, kamery i studia.</li><li>Jeden scenariusz — dwa formaty: 9:16 i 16:9.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>Remotion</span><span>ElevenLabs</span><span>Playwright</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+
+  <template id="dt-cs-pwa">
+    <span class="dt-crumb-src" hidden>Wdrożenia · Aplikacja</span>
+    <h2 class="dt-h">Aplikacja PWA <em>dla zespołu</em></h2>
+    <p class="dt-lead">Materiały, plan i powiadomienia w jednym miejscu — w przeglądarce i na telefonie, również bez internetu.</p>
+    <div class="dt-stage cs-dstage" data-cx="5" aria-hidden="true">
+      <div class="cs-fl">
+        <div class="cs-nd cs-n1"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/></svg></span><span class="cs-ndt"><b>Panel</b><small>w przeglądarce</small></span><span class="cs-nds cs-rv cs-n1">Nowy plan</span></div>
+        <span class="cs-ln cs-n1"><i></i></span>
+        <div class="cs-nd cs-n2"><span class="cs-ndi"><svg class="cs-lg-ic" viewBox="0 0 24 24"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg></span><span class="cs-ndt"><b>Supabase</b><small>wspólne dane</small></span><span class="cs-nds cs-rv cs-n2">Zapisano</span></div>
+        <span class="cs-ln cs-n2"><i></i></span>
+        <div class="cs-nd cs-n3"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="cs-ndt"><b>Web Push</b><small>powiadomienia</small></span><span class="cs-nds cs-rv cs-n3">Wysłane</span></div>
+        <span class="cs-ln cs-n3"><i></i></span>
+        <div class="cs-nd cs-n4"><span class="cs-ndi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><span class="cs-ndt"><b>Telefony</b><small>cały zespół</small></span><span class="cs-nds cs-rv cs-n4">Plan otwarty</span></div>
+        <span class="cs-ln cs-n4"><i></i></span>
+        <div class="cs-nd cs-n5"><span class="cs-ndi"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a3.7 3.7 0 0 0 .6-7.3A5.6 5.6 0 0 0 7.6 9.6a4.5 4.5 0 0 0-.1 8.9z"/><path d="M4 4l16 16"/></svg></span><span class="cs-ndt"><b>Offline</b><small>dane na urządzeniu</small></span><span class="cs-nds cs-rv cs-n5">Działa dalej</span></div>
+      </div>
+      <div class="cs-low">
+        <div class="cs-log">
+          <div class="cs-lgh"><span class="cs-ldot"></span><b>Dziennik zdarzeń</b><small>na żywo</small></div>
+          <ol>
+            <li class="cs-rv cs-n1"><code>panel</code><span>Zapisano nowy plan wydarzeń</span></li>
+            <li class="cs-rv cs-n2"><code>baza</code><span>Zmiana widoczna dla całego zespołu</span></li>
+            <li class="cs-rv cs-n3"><code>push</code><span>Wysłano: „Nowy plan na sobotę”</span></li>
+            <li class="cs-rv cs-n4"><code>telefon</code><span>Zespół otwiera plan i materiały</span></li>
+            <li class="cs-rv cs-n5"><code>offline</code><span>Brak internetu — aplikacja działa dalej</span></li>
+          </ol>
+        </div>
+        <div class="cs-res cs-rph">
+          <div class="cs-rpush cs-rv cs-n3"><span class="cs-pi"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span><small>Powiadomienie · teraz</small><b>Nowy plan na sobotę</b></span></div>
+          <div class="cs-rev"><code>10:00</code><span>Spotkanie zespołu</span><span class="cs-new cs-rv cs-n4">Nowe</span></div>
+          <div class="cs-rev"><code>12:30</code><span>Warsztaty</span></div>
+          <div class="cs-rev"><code>16:00</code><span>Podsumowanie</span></div>
+          <span class="cs-roff cs-rv cs-n5"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9.8a3.7 3.7 0 0 0 .6-7.3A5.6 5.6 0 0 0 7.6 9.6a4.5 4.5 0 0 0-.1 8.9z"/><path d="M4 4l16 16"/></svg>Offline — działa dalej</span>
+        </div>
+      </div>
+    </div>
+    <div class="dt-grid">
+      <div class="dt-card"><h4>Sytuacja wyjściowa</h4><p class="cs-dp">Materiały, plany i zmiany były rozsyłane po różnych czatach.</p></div>
+      <div class="dt-card"><h4>Co zbudowaliśmy</h4><ol class="dt-steps"><li>Jedną aplikację w przeglądarce i na telefonie.</li><li>Wspólne materiały w jednym miejscu.</li><li>Plan wydarzeń widoczny dla całego zespołu.</li><li>Powiadomienia push o zmianach.</li><li>Tryb offline — aplikacja działa także bez internetu.</li></ol></div>
+      <div class="dt-card"><h4>Efekt</h4><ul class="dt-list"><li>Cały zespół ma jedno źródło prawdy.</li><li>Każdy dostaje powiadomienia o zmianach.</li><li>Materiały i plan dostępne również offline.</li></ul></div>
+      <div class="dt-card"><h4>Narzędzia</h4><div class="dt-tags"><span>PWA</span><span>Supabase</span><span>Web Push</span></div></div>
+    </div>
+    <div class="dt-foot"><p class="cs-dfp">Każde wdrożenie zaczynamy od krótkiej rozmowy o Twoim procesie.</p><div class="cs-dfb"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Chcę podobne rozwiązanie <span class="arr">→</span></a><a class="btn btn-line" href="pricing/">Zobacz cennik</a></div></div>
+  </template>
+</section>

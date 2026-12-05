@@ -1,0 +1,49 @@
+/* shared detail window: any [data-detail="<template id>"] opens it with that template's content */
+[data-detail]{cursor:pointer}
+.dt-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.dt-more::after{content:"→";transition:transform .3s var(--ease)}
+.dt-more:hover::after,[data-detail]:hover .dt-more::after{transform:translateX(4px)}
+.dt{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px}
+.dt[hidden]{display:none}
+.dt-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 40%,rgba(10,10,12,.55));opacity:0;transition:opacity .35s ease}
+.dt-win{position:relative;width:min(1080px,100%);max-height:min(88vh,980px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-xl);
+  background:var(--bg);border:1px solid var(--glass-bd);box-shadow:0 50px 120px -40px rgba(0,0,0,.6),inset 0 1px 0 var(--glass-hl);
+  opacity:0;transform:translateY(24px) scale(.97);transition:opacity .35s ease,transform .5s var(--ease);outline:none}
+.dt.in .dt-scrim{opacity:1}
+.dt.in .dt-win{opacity:1;transform:none}
+.dt-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 10px 26px;
+  background:linear-gradient(180deg,var(--bg) 70%,color-mix(in srgb,var(--bg) 0%,transparent))}
+.dt-crumb{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.dt-x{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--glass-bd);background:var(--glass);color:var(--ink);cursor:pointer}
+.dt-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dt-body{padding:0 clamp(20px,3.4vw,44px) clamp(24px,3.4vw,44px)}
+/* building blocks sections may use inside their templates */
+.dt-h{font-size:clamp(30px,3.6vw,46px);font-weight:400;letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
+.dt-h em{font-style:normal}
+.dt-lead{font-size:clamp(16px,1.3vw,18px);color:var(--muted);margin-top:14px;max-width:720px}
+.dt-stage{position:relative;margin-top:26px;border-radius:var(--r-l);border:1px solid var(--glass-bd);overflow:hidden;
+  background:radial-gradient(80% 90% at 80% 10%,color-mix(in srgb,var(--a3) 16%,transparent),transparent 60%),radial-gradient(70% 80% at 10% 100%,color-mix(in srgb,var(--a2) 12%,transparent),transparent 60%),var(--bg-2)}
+.dt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.dt-card{padding:20px 22px;border-radius:var(--r);border:1px solid var(--glass-bd);background:linear-gradient(180deg,var(--glass-hl),transparent 40%),var(--glass)}
+.dt-card h4,.dt-k{font:600 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.dt-list{list-style:none;display:grid;gap:10px}
+.dt-list li{position:relative;padding-left:26px;font-size:15px;color:var(--text);line-height:1.45}
+.dt-list li::before{content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;border-radius:50%;background:var(--a1);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--a1) 50%,var(--bg))}
+.dt-steps{list-style:none;display:grid;gap:12px;counter-reset:dt}
+.dt-steps li{position:relative;padding-left:40px;font-size:15px;color:var(--text);line-height:1.45;counter-increment:dt}
+.dt-steps li::before{content:counter(dt,decimal-leading-zero);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:600 11.5px/1 'JetBrains Mono',monospace;color:var(--ink);border:1px solid var(--glass-bd);background:var(--glass)}
+.dt-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-top:24px;padding-top:20px;border-top:1px solid var(--glass-bd)}
+.dt-price{font-size:15px;color:var(--muted)}
+.dt-price b{font-size:22px;font-weight:500;color:var(--ink);margin-left:6px}
+.dt-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dt-tags span{padding:6px 12px;border-radius:999px;font-size:13px;color:var(--ink);border:1px solid var(--glass-bd);background:var(--glass)}
+html.dt-lock{overflow:hidden}
+@media(max-width:720px){
+  .dt{padding:0;place-items:end stretch}
+  .dt-win{width:100%;max-height:94vh;border-radius:26px 26px 0 0;transform:translateY(60px)}
+  .dt-grid{grid-template-columns:1fr}
+  .dt-top{padding:12px 12px 8px 20px}
+}
+@media (prefers-reduced-motion:reduce){.dt-win,.dt-scrim{transition:none}}
+/* while a detail window is open, the floating chat and WhatsApp buttons step aside */
+html.dt-lock .pwa,html.dt-lock .fab{opacity:0!important;pointer-events:none!important}

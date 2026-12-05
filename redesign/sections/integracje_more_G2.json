@@ -1,0 +1,1879 @@
+{
+ "allegro": {
+  "name": "Allegro",
+  "cat": "shop",
+  "what": "Największa polska platforma zakupowa. Sprzedawcy łączą konto z własnymi systemami przez Allegro REST API z autoryzacją OAuth 2.0: oferty, zamówienia, wiadomości, zwroty i wysyłki.",
+  "benefits": [
+   "Zamówienia z Allegro trafiają do magazynu, faktur i wysyłek bez przepisywania.",
+   "Stany i ceny zgodne ze sklepem, więc nie sprzedajesz towaru, którego już nie ma.",
+   "Pytania kupujących z Centrum wiadomości mają szkic odpowiedzi przygotowany przez AI."
+  ],
+  "how": [
+   "Rejestrujemy aplikację w portalu Allegro dla deweloperów i autoryzujemy ją na Twoim koncie przez OAuth.",
+   "Nowe zamówienia i zmiany pobieramy z dziennika zdarzeń API, a tokeny odnawiają się automatycznie.",
+   "Testujemy całość w środowisku sandbox Allegro, zanim włączymy ją na Twoim koncie."
+  ],
+  "flow": [
+   "Klient kupuje produkt na Allegro",
+   "Faktura wystawia się w Fakturowni i trafia do zamówienia",
+   "Etykieta InPost czeka na wydruk w magazynie",
+   "Numer przesyłki zapisuje się w Allegro"
+  ],
+  "related": [
+   "baselinker",
+   "inpost",
+   "fakturownia"
+  ],
+  "lead": "Łączymy Twoje konto sprzedawcy Allegro z magazynem, fakturami, wysyłkami i obsługą klienta przez Allegro REST API, tak żeby zamówienia z platformy przechodziły dalej bez ręcznej pracy.",
+  "uses": [
+   {
+    "t": "Faktury dołączone do zamówień",
+    "d": "Faktura z Twojego programu do fakturowania trafia do zamówienia na Allegro, więc kupujący pobiera ją ze swojego konta."
+   },
+   {
+    "t": "Zwroty i dyskusje pod kontrolą",
+    "d": "Nowe zwroty i dyskusje z kupującymi trafiają do zespołu z terminem odpowiedzi, żeby żadna sprawa nie czekała zbyt długo."
+   },
+   {
+    "t": "Zmiana cen według reguł",
+    "d": "Ceny ofert zmieniają się według reguł z arkusza, np. po zmianie cennika dostawcy, bez edytowania ofert po kolei."
+   },
+   {
+    "t": "Raport opłat i marży",
+    "d": "Opłaty z rozliczeń konta Allegro trafiają do arkusza przy zamówieniach, więc widać rzeczywistą marżę każdej sprzedaży."
+   },
+   {
+    "t": "Oferty z danych produktu",
+    "d": "Nowe oferty powstają z danych w Twoim katalogu: parametry i zdjęcia, z opisem dopracowanym przez AI i sprawdzonym przez człowieka."
+   },
+   {
+    "t": "Kilka kont sprzedawcy",
+    "d": "Zamówienia z kilku kont Allegro spływają do jednego panelu, każde oznaczone kontem, z którego pochodzi."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie, żeby połączyć się z Allegro?",
+    "a": "Konta firmowego na Allegro i zgody na dostęp naszej aplikacji, której udzielasz, logując się na Allegro. Nie potrzebujemy Twojego hasła: integracja działa na tokenie OAuth z uprawnieniami tylko do potrzebnych obszarów."
+   },
+   {
+    "q": "Kto płaci prowizje i ile kosztuje integracja?",
+    "a": "Opłaty za sprzedaż i wyróżnienia pobiera Allegro, według swojego cennika, bezpośrednio z Twojego konta. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "BaseLinker czy własna integracja?",
+    "a": "Gdy sprzedajesz w kilku kanałach i potrzebujesz standardowej obsługi zamówień, często wystarcza BaseLinker. Własną integrację przez API budujemy, gdy proces jest nietypowy, dane mają trafić do Twojego systemu albo potrzebne są reguły, których gotowe narzędzie nie obsługuje."
+   },
+   {
+    "q": "Co, gdy Allegro zmieni API?",
+    "a": "Allegro zapowiada zmiany w API z wyprzedzeniem na portalu dla deweloperów. W ramach opieki śledzimy te komunikaty, aktualizujemy integrację i sprawdzamy ją w sandboksie, zanim zmiana trafi na Twoje konto."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia Allegro",
+   "cols": [
+    "Data",
+    "Kupujący",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "08.12 08:14",
+     "Karolina Mazur",
+     "129,99 zł",
+     "Wysłane"
+    ],
+    [
+     "08.12 09:02",
+     "Paweł Wójcik",
+     "349,00 zł",
+     "W realizacji"
+    ],
+    [
+     "08.12 09:47",
+     "Monika Zając",
+     "58,50 zł",
+     "Wysłane"
+    ]
+   ],
+   "new": [
+    "08.12 10:27",
+    "Tomasz Kowalczyk",
+    "214,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "W realizacji",
+   "toast": "Faktura dodana, etykieta InPost gotowa do wydruku",
+   "toast_app": "inpost"
+  }
+ },
+ "baselinker": {
+  "name": "BaseLinker",
+  "cat": "shop",
+  "what": "Polski system do sprzedaży wielokanałowej: zamówienia z marketplace'ów i sklepów, magazyn, kurierzy i faktury w jednym panelu. Integracje działają przez BaseLinker API z tokenem oraz automatyczne akcje.",
+  "benefits": [
+   "Zamówienia z Allegro, Amazona i sklepu w jednym miejscu, z jednym stanem magazynu.",
+   "Zdarzenia w BaseLinkerze uruchamiają kroki w systemach, których BaseLinker sam nie obsługuje.",
+   "Dane z BaseLinkera zasilają raporty, CRM i powiadomienia dla zespołu."
+  ],
+  "how": [
+   "Generujemy token BaseLinker API i przechowujemy go po stronie serwera, nigdy w kodzie strony.",
+   "Zmiany w zamówieniach odczytujemy z dziennika zdarzeń (getJournalList), z zachowaniem limitu zapytań.",
+   "Gdzie wystarczy, używamy automatycznych akcji BaseLinkera, np. wywołania adresu URL po zmianie statusu."
+  ],
+  "flow": [
+   "Zamówienie z Amazona trafia do BaseLinkera",
+   "Automatyczna akcja wystawia fakturę w wFirmie",
+   "Paczka DPD dostaje etykietę i numer przesyłki",
+   "Klient dostaje e-mail z linkiem do śledzenia"
+  ],
+  "related": [
+   "allegro",
+   "amazon",
+   "wfirma"
+  ],
+  "lead": "Rozszerzamy BaseLinkera tam, gdzie kończą się jego gotowe integracje: łączymy go przez API z Twoim systemem, CRM, raportami i AI, a standardowe kroki zostawiamy w automatycznych akcjach.",
+  "uses": [
+   {
+    "t": "Statusy zamówień w Twoim systemie",
+    "d": "Zmiana statusu w BaseLinkerze od razu aktualizuje zamówienie w Twoim ERP lub panelu, bez ręcznego przenoszenia."
+   },
+   {
+    "t": "Ceny i stany z pliku dostawcy",
+    "d": "Ceny i stany z pliku dostawcy aktualizują katalog w BaseLinkerze według Twoich reguł marży."
+   },
+   {
+    "t": "Raport sprzedaży z kanałów",
+    "d": "Co tydzień zestawienie sprzedaży z każdego kanału, z marżą i zwrotami, trafia do arkusza lub panelu."
+   },
+   {
+    "t": "Alert o zatrzymanych zamówieniach",
+    "d": "Zamówienia, które utknęły w jednym statusie dłużej niż zwykle, trafiają do zespołu na Slacku lub w Telegramie."
+   },
+   {
+    "t": "Dane w polach dodatkowych",
+    "d": "Uwagi do wysyłki, termin montażu czy numer umowy zapisują się w polach dodatkowych zamówienia i idą dalej."
+   },
+   {
+    "t": "Status zamówienia na czacie",
+    "d": "Asystent AI na czacie sprawdza zamówienie w BaseLinkerze i podaje klientowi status oraz numer przesyłki."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy BaseLinker ma webhooki?",
+    "a": "W dokumentacji API nie ma klasycznych webhooków. Zmiany odczytujemy z dziennika zdarzeń przez API, a tam, gdzie liczy się szybkość, używamy automatycznej akcji, która wywołuje nasz adres URL przy zmianie statusu zamówienia."
+   },
+   {
+    "q": "Jakie są limity BaseLinker API?",
+    "a": "Standardowo 100 zapytań na minutę na konto. Projektujemy integrację tak, żeby pobierała tylko zmiany, a nie całą listę zamówień, więc ten limit zwykle wystarcza. Wyższe limity BaseLinker oferuje jako płatne rozszerzenie."
+   },
+   {
+    "q": "Kto płaci za BaseLinkera i ile kosztuje integracja?",
+    "a": "Abonament BaseLinkera i ewentualne dodatki opłacasz bezpośrednio u dostawcy. Koszt naszej integracji zależy od zakresu: liczby systemów, zdarzeń i reguł. Wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy zespół dalej pracuje w BaseLinkerze?",
+    "a": "Tak. Zespół obsługuje zamówienia jak dotąd, a integracja działa w tle: dopisuje dane, zmienia statusy i wysyła powiadomienia. Każdą regułę opisujemy, żeby było jasne, co dzieje się automatycznie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia BaseLinker",
+   "cols": [
+    "Nr",
+    "Źródło",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#77301",
+     "Allegro",
+     "189,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#77302",
+     "Amazon",
+     "64,90 zł",
+     "Do wysyłki"
+    ],
+    [
+     "#77303",
+     "Sklep",
+     "412,00 zł",
+     "Wysłane"
+    ]
+   ],
+   "new": [
+    "#77304",
+    "Allegro",
+    "259,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Do wysyłki",
+   "toast": "Faktura w wFirmie, etykieta DPD gotowa",
+   "toast_app": "dpd"
+  }
+ },
+ "shoper": {
+  "name": "Shoper",
+  "cat": "shop",
+  "what": "Polska platforma sklepów internetowych w modelu SaaS: hosting i aktualizacje są po stronie Shopera. Integracje działają przez Shoper REST API (WebAPI) i webhooki, a gotowe dodatki instaluje się z Shoper App Store.",
+  "benefits": [
+   "Opłacone zamówienia same uruchamiają fakturę, wysyłkę i powiadomienie.",
+   "Klienci i zamówienia ze sklepu trafiają do CRM i newslettera, z historią zakupów.",
+   "Asystent AI zna Twoje produkty i status zamówienia, więc odpowiada konkretnie."
+  ],
+  "how": [
+   "Tworzymy w panelu Shoper użytkownika z dostępem do API i tylko potrzebnymi uprawnieniami.",
+   "Ustawiamy webhooki dla wybranych zdarzeń i sprawdzamy sumę kontrolną każdego z nich.",
+   "Testujemy na sklepie testowym, zanim włączymy integrację w Twoim sklepie."
+  ],
+  "flow": [
+   "Klient opłaca zamówienie w sklepie Shoper",
+   "Webhook przekazuje dane zamówienia dalej",
+   "Faktura wystawia się w Fakturowni",
+   "Kontakt trafia do Klaviyo z historią zakupu"
+  ],
+  "related": [
+   "baselinker",
+   "inpost",
+   "tpay"
+  ],
+  "lead": "Łączymy sklepy Shoper z fakturami, magazynem, CRM i komunikatorami przez REST API i webhooki. Tam, gdzie wystarcza gotowa aplikacja z Shoper App Store, polecamy ją i dopinamy do procesu.",
+  "uses": [
+   {
+    "t": "Zamówienia hurtowe B2B",
+    "d": "Zamówienia od klientów firmowych trafiają do osobnej ścieżki: faktura z odroczonym terminem i powiadomienie dla opiekuna."
+   },
+   {
+    "t": "Stany z magazynu zewnętrznego",
+    "d": "Stany i ceny z Twojego programu magazynowego aktualizują produkty w sklepie, żeby oferta zgadzała się z magazynem."
+   },
+   {
+    "t": "Opisy produktów z pomocą AI",
+    "d": "AI przygotowuje szkice opisów i parametrów na podstawie danych producenta, a człowiek sprawdza je przed publikacją."
+   },
+   {
+    "t": "Prośba o opinię po zakupie",
+    "d": "Kilka dni po doręczeniu klient dostaje e-mail z prośbą o opinię, z linkiem prosto do kupionego produktu."
+   },
+   {
+    "t": "Segmenty do newslettera",
+    "d": "Klienci trafiają do list newslettera według kupionych kategorii, jeśli wyrazili zgodę na komunikację."
+   },
+   {
+    "t": "Poranny raport sprzedaży",
+    "d": "Rano zespół dostaje podsumowanie: zamówienia, przychód i produkty z niskim stanem magazynowym."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakiego dostępu potrzebujecie do sklepu?",
+    "a": "Konta użytkownika z dostępem do API, które tworzysz w panelu Shoper z ograniczonymi uprawnieniami, np. tylko do zamówień i produktów. Nie potrzebujemy Twojego hasła administratora, a dostęp możesz w każdej chwili wyłączyć."
+   },
+   {
+    "q": "Aplikacja z App Store czy własna integracja?",
+    "a": "Gdy gotowa aplikacja dobrze pokrywa potrzebę, polecamy ją i łączymy z resztą procesu. Własną integrację budujemy, gdy dane mają trafić do Twojego systemu, proces jest nietypowy albo kilka narzędzi ma działać razem."
+   },
+   {
+    "q": "Kto płaci za Shopera i aplikacje?",
+    "a": "Abonament Shopera i płatne aplikacje opłacasz bezpośrednio w Shoper, a prowizje od płatności operatorowi. Koszt naszej integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy integracja wpływa na szybkość sklepu?",
+    "a": "Nie powinna. Sklep działa na serwerach Shopera, a integracja pracuje obok: odbiera webhooki i korzysta z API, bez zmian w kodzie szablonu. Klient w koszyku nie czeka na nasze automatyzacje."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · Shoper",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#3108",
+     "Agata Pawlak",
+     "219,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#3109",
+     "Michał Nowicki",
+     "87,50 zł",
+     "Opłacone"
+    ],
+    [
+     "#3110",
+     "Beata Krawczyk",
+     "1 064,00 zł",
+     "Wysłane"
+    ]
+   ],
+   "new": [
+    "#3111",
+    "Łukasz Zieliński",
+    "342,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Opłacone",
+   "toast": "Faktura do zamówienia #3111 wysłana klientowi",
+   "toast_app": "fakturownia"
+  }
+ },
+ "idosell": {
+  "name": "IdoSell",
+  "cat": "shop",
+  "what": "Polska platforma e-commerce w modelu SaaS, dawniej IAI-Shop. Integracje działają przez IdoSell Admin API (REST, klucze z osobnymi uprawnieniami) i webhooki przypisane do klucza API.",
+  "benefits": [
+   "Zamówienia i płatności z IdoSell trafiają do ERP, faktur i CRM bez ręcznego eksportu.",
+   "Stany i ceny zgodne z hurtownią lub zewnętrznym magazynem.",
+   "Sprawy, które wymagają reakcji, trafiają do zespołu w komunikatorze."
+  ],
+  "how": [
+   "Tworzymy w panelu klucz Admin API z uprawnieniami tylko do potrzebnych obszarów.",
+   "Ustawiamy webhooki dla zdarzeń, np. nowego zamówienia, a szczegóły pobieramy przez API.",
+   "Testujemy w środowisku testowym IdoSell, a potem przełączamy integrację na Twój sklep."
+  ],
+  "flow": [
+   "Nowe zamówienie w sklepie IdoSell",
+   "Webhook przekazuje je do automatyzacji",
+   "Faktura wystawia się w wFirmie",
+   "Klient dostaje SMS przez SMSAPI z terminem wysyłki"
+  ],
+  "related": [
+   "allegro",
+   "inpost",
+   "payu"
+  ],
+  "lead": "Łączymy sklepy IdoSell z ERP, fakturami, hurtowniami i komunikatorami przez Admin API i webhooki. Wbudowane moduły platformy zostawiamy tam, gdzie działają dobrze, a resztę dopinamy.",
+  "uses": [
+   {
+    "t": "Zamówienia do hurtowni",
+    "d": "Zamówienia na produkty z dropshippingu trafiają do hurtowni od razu po opłaceniu, a numer przesyłki wraca do sklepu."
+   },
+   {
+    "t": "Faktury z Twojego programu",
+    "d": "Po opłaceniu dane zamówienia trafiają do Twojego programu do faktur, a faktura do klienta e-mailem."
+   },
+   {
+    "t": "Klienci hurtowi w CRM",
+    "d": "Nowi klienci hurtowi trafiają do CRM z historią zamówień, a opiekun dostaje zadanie na pierwszy kontakt."
+   },
+   {
+    "t": "Raport zwrotów i reklamacji",
+    "d": "Co tydzień lista zwrotów i reklamacji z powodami trafia do arkusza, więc widać, które produkty wracają najczęściej."
+   },
+   {
+    "t": "Poranny raport w komunikatorze",
+    "d": "Rano zespół dostaje podsumowanie: zamówienia, przychód i produkty z niskim stanem magazynowym."
+   },
+   {
+    "t": "Status zamówienia na czacie",
+    "d": "Asystent AI na czacie sprawdza zamówienie w IdoSell i podaje klientowi status oraz link do śledzenia paczki."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakiego dostępu potrzebujecie?",
+    "a": "Klucza Admin API, który tworzysz w panelu IdoSell z uprawnieniami tylko do potrzebnych obszarów, np. zamówień i produktów. Integracja nie korzysta z Twojego konta administratora, a klucz możesz w każdej chwili wyłączyć."
+   },
+   {
+    "q": "Czy IdoSell nie ma tego już wbudowanego?",
+    "a": "Wiele rzeczy ma: marketplace'y, kurierów, płatności. Dlatego zaczynamy od przeglądu gotowych funkcji. Integrację budujemy tylko tam, gdzie dane mają trafić do Twojego systemu albo proces wymaga reguł, których platforma nie obsługuje."
+   },
+   {
+    "q": "Kto płaci za IdoSell i ile kosztuje integracja?",
+    "a": "Abonament IdoSell i usługi dodatkowe opłacasz bezpośrednio u dostawcy. Koszt naszej integracji zależy od zakresu: liczby systemów, zdarzeń i reguł. Wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Co, gdy IdoSell zmieni wersję API?",
+    "a": "IdoSell rozwija Admin API w kolejnych wersjach. W ramach opieki śledzimy zmiany, przenosimy integrację na nowszą wersję i sprawdzamy ją w środowisku testowym, zanim trafi do Twojego sklepu."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · IdoSell",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#20417",
+     "Dorota Sikora",
+     "156,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#20418",
+     "Rafał Jasiński",
+     "2 380,00 zł",
+     "Przyjęte"
+    ],
+    [
+     "#20419",
+     "Hanna Wilczek",
+     "74,90 zł",
+     "Wysłane"
+    ]
+   ],
+   "new": [
+    "#20420",
+    "Kamil Borkowski",
+    "498,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Przyjęte",
+   "toast": "Zamówienie przyjęte, zespół powiadomiony na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "prestashop": {
+  "name": "PrestaShop",
+  "cat": "shop",
+  "what": "Darmowa platforma sklepów open source, instalowana na Twoim serwerze. Integracje działają przez Webservice API (REST, XML lub JSON) z kluczem o wybranych uprawnieniach oraz przez moduły i hooki.",
+  "benefits": [
+   "Pełna kontrola nad sklepem i danymi, a integracja dopasowana do Twojego procesu.",
+   "Zamówienia, stany i ceny zgodne z ERP, magazynem i marketplace'ami.",
+   "Ciężkie zadania działają poza sklepem, więc koszyk i strona pozostają szybkie."
+  ],
+  "how": [
+   "Tworzymy klucz Webservice z dostępem tylko do potrzebnych zasobów i metod.",
+   "Zdarzenia, np. nowe zamówienie, przekazujemy dalej lekkim modułem opartym na hookach PrestaShop.",
+   "Testujemy na kopii sklepu i sprawdzamy zgodność z Twoją wersją PrestaShop i modułami."
+  ],
+  "flow": [
+   "Klient płaci za zamówienie przez Tpay",
+   "Moduł przekazuje zamówienie do automatyzacji",
+   "Faktura wystawia się w iFirmie",
+   "Paczka DPD z etykietą czeka na kuriera"
+  ],
+  "related": [
+   "tpay",
+   "baselinker",
+   "inpost"
+  ],
+  "lead": "Łączymy sklepy PrestaShop z płatnościami, ERP, magazynem i marketplace'ami przez Webservice API i własne moduły, dbając o to, żeby integracja przetrwała aktualizacje sklepu.",
+  "uses": [
+   {
+    "t": "Ceny z pliku dostawcy",
+    "d": "Cennik dostawcy w CSV lub XML aktualizuje ceny i stany w sklepie według Twoich reguł marży, bez ręcznego importu."
+   },
+   {
+    "t": "Klienci B2B z osobnymi cenami",
+    "d": "Klient firmowy po weryfikacji danych trafia do grupy z własnymi cenami i rabatami, bez ręcznego przypisywania."
+   },
+   {
+    "t": "Statusy z magazynu",
+    "d": "Gdy magazyn spakuje paczkę, status zamówienia zmienia się w sklepie, a klient dostaje numer przesyłki."
+   },
+   {
+    "t": "Kilka sklepów, jeden katalog",
+    "d": "Produkty i stany z jednego źródła trafiają do kilku sklepów PrestaShop, także w trybie multistore."
+   },
+   {
+    "t": "Opisy i tłumaczenia z AI",
+    "d": "AI przygotowuje opisy i wersje językowe produktów, a człowiek zatwierdza je przed publikacją w sklepie."
+   },
+   {
+    "t": "Przypomnienie o koszyku",
+    "d": "Klient, który zostawił koszyk i zgodził się na kontakt, dostaje przypomnienie z linkiem do dokończenia zakupu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakiego dostępu potrzebujecie?",
+    "a": "Klucza Webservice z prawami tylko do potrzebnych zasobów, np. zamówień i produktów, oraz kopii sklepu do testów. Jeśli integracja wymaga modułu, instalujemy go najpierw na kopii, a dopiero potem w Twoim sklepie."
+   },
+   {
+    "q": "Co z aktualizacjami PrestaShop?",
+    "a": "Nowe wersje PrestaShop i modułów mogą zmieniać działanie hooków. W ramach opieki sprawdzamy aktualizacje na kopii sklepu i dopiero potem wdrażamy je na produkcji. Integracje przez Webservice API są na takie zmiany mniej wrażliwe."
+   },
+   {
+    "q": "Gotowy moduł czy własna integracja?",
+    "a": "Dla wielu potrzeb istnieją moduły w PrestaShop Addons. Polecamy je, gdy dobrze pasują i są aktualizowane. Własną integrację robimy, gdy dane mają trafić do Twojego systemu albo proces jest nietypowy."
+   },
+   {
+    "q": "Ile kosztuje integracja PrestaShop?",
+    "a": "Zależy od liczby systemów, zdarzeń i reguł. Wyceniamy ją po krótkiej rozmowie. Hosting, płatne moduły i bramki płatności opłacasz bezpośrednio u ich dostawców."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · PrestaShop",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#000841",
+     "Joanna Kaczmarek",
+     "298,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#000842",
+     "Adrian Sobczak",
+     "1 540,00 zł",
+     "Opłacone"
+    ],
+    [
+     "#000843",
+     "Renata Wolska",
+     "69,00 zł",
+     "Dostarczone"
+    ]
+   ],
+   "new": [
+    "#000844",
+    "Szymon Kołodziej",
+    "436,00 zł",
+    "Oczekujące"
+   ],
+   "st0": "Oczekujące",
+   "st1": "Opłacone",
+   "toast": "Płatność Tpay potwierdzona, faktura w iFirmie",
+   "toast_app": "ifirma"
+  }
+ },
+ "magento": {
+  "name": "Magento (Adobe Commerce)",
+  "cat": "shop",
+  "what": "Rozbudowana platforma e-commerce w dwóch wersjach: Magento Open Source (bezpłatna) i Adobe Commerce (licencja Adobe). Integracje działają przez REST i GraphQL API, z dostępem nadawanym w panelu jako integracja.",
+  "benefits": [
+   "Duży katalog, wiele sklepów i walut zsynchronizowane z ERP i magazynem.",
+   "Zamówienia B2B i B2C trafiają do właściwych systemów według Twoich reguł.",
+   "Masowe aktualizacje cen i stanów bez obciążania sklepu w godzinach ruchu."
+  ],
+  "how": [
+   "Tworzymy integrację w panelu Magento z dostępem tylko do potrzebnych zasobów API.",
+   "Zdarzenia przekazujemy własnym modułem, a w Adobe Commerce także przez Adobe I/O Events.",
+   "Duże aktualizacje wysyłamy przez asynchroniczne i masowe API, a testujemy na środowisku testowym."
+  ],
+  "flow": [
+   "Zamówienie B2B w sklepie Magento",
+   "Moduł przekazuje je do ERP enova365",
+   "ERP potwierdza dostępność i termin dostawy",
+   "Klient dostaje potwierdzenie e-mailem"
+  ],
+  "related": [
+   "baselinker",
+   "klaviyo",
+   "paypal"
+  ],
+  "lead": "Integrujemy Magento i Adobe Commerce z ERP, magazynem, płatnościami i marketingiem przez REST i GraphQL API, z naciskiem na wydajność przy dużych katalogach i wielu sklepach.",
+  "uses": [
+   {
+    "t": "Ceny i stany z ERP",
+    "d": "Ceny, stany i dostępność z ERP aktualizują się w sklepie partiami, przez kolejkę, bez spowalniania strony."
+   },
+   {
+    "t": "Konta firmowe B2B",
+    "d": "W Adobe Commerce konta firm, katalogi z indywidualnymi cenami i zapytania ofertowe łączymy z Twoim CRM."
+   },
+   {
+    "t": "Kilka sklepów i walut",
+    "d": "Jedna instalacja obsługuje kilka witryn, języków i walut, a zamówienia z każdej trafiają do właściwego magazynu."
+   },
+   {
+    "t": "Zapasy w kilku magazynach",
+    "d": "Stany z kilku magazynów i punktów odbioru (Multi-Source Inventory) zgadzają się z systemem magazynowym."
+   },
+   {
+    "t": "Segmenty do e-mail marketingu",
+    "d": "Dane o zakupach trafiają do Klaviyo lub Mailchimp, więc kampanie docierają do właściwych grup klientów."
+   },
+   {
+    "t": "Monitoring kolejek i integracji",
+    "d": "Gdy kolejka zadań stoi albo integracja zwraca błędy, zespół techniczny dostaje alert, zanim zauważą to klienci."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Open Source czy Adobe Commerce: czy to ma znaczenie?",
+    "a": "Częściowo. REST i GraphQL API działają w obu wersjach. Adobe Commerce dodaje m.in. funkcje B2B i usługi chmurowe Adobe. Zakres integracji dobieramy do wersji, którą masz, i do rozszerzeń, które już działają w sklepie."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do API?",
+    "a": "Integracja dostaje własne dane dostępowe z uprawnieniami tylko do potrzebnych zasobów, bez konta administratora. Przechowujemy je zaszyfrowane po stronie serwera, a integrację możesz wyłączyć w panelu Magento."
+   },
+   {
+    "q": "Czy integracja nie spowolni sklepu?",
+    "a": "Przy dużym ruchu ciężkie operacje przenosimy do kolejek i zapytań asynchronicznych, a import danych planujemy poza godzinami szczytu. Po wdrożeniu mierzymy czas odpowiedzi koszyka i składania zamówienia."
+   },
+   {
+    "q": "Kto płaci za licencję i ile kosztuje integracja?",
+    "a": "Licencję Adobe Commerce, hosting i płatne rozszerzenia opłacasz bezpośrednio u ich dostawców. Magento Open Source jest bezpłatne. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · Magento",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "000012481",
+     "Jolanta Nowak",
+     "8 420,00 zł",
+     "Zakończone"
+    ],
+    [
+     "000012482",
+     "Artur Kalinowski",
+     "1 296,00 zł",
+     "W realizacji"
+    ],
+    [
+     "000012483",
+     "Celina Witkowska",
+     "315,00 zł",
+     "Zakończone"
+    ]
+   ],
+   "new": [
+    "000012484",
+    "Damian Ziółkowski",
+    "5 780,00 zł",
+    "Oczekujące"
+   ],
+   "st0": "Oczekujące",
+   "st1": "W realizacji",
+   "toast": "Zamówienie w ERP, termin dostawy potwierdzony",
+   "toast_app": "enova365"
+  }
+ },
+ "wix": {
+  "name": "Wix",
+  "cat": "shop",
+  "what": "Kreator stron w modelu SaaS z wbudowanym sklepem (Wix Stores), rezerwacjami i formularzami. Integracje działają przez Wix REST API z kluczami API, aplikacje Wix z OAuth i webhookami oraz kod Velo.",
+  "benefits": [
+   "Formularze i zamówienia ze strony trafiają od razu do CRM i komunikatora.",
+   "Zamówienia z Wix Stores przechodzą do faktur i wysyłek bez przepisywania.",
+   "Strona zostaje prosta w edycji, a logika integracji działa obok niej."
+  ],
+  "how": [
+   "Tworzymy klucz API z uprawnieniami tylko do potrzebnych obszarów, np. sklepu lub formularzy.",
+   "Zdarzenia na stronie, np. nowe zamówienie, przekazujemy dalej kodem Velo w backendzie strony.",
+   "Testujemy w trybie podglądu lub na kopii strony, zanim zmiany trafią na opublikowaną wersję."
+  ],
+  "flow": [
+   "Klient wysyła formularz na stronie Wix",
+   "Kod Velo przekazuje zgłoszenie dalej",
+   "W HubSpot powstaje kontakt z odpowiedziami",
+   "Zespół dostaje powiadomienie na Slacku"
+  ],
+  "related": [
+   "hubspot",
+   "mailchimp",
+   "google-analytics"
+  ],
+  "lead": "Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.",
+  "uses": [
+   {
+    "t": "Rezerwacje z Wix Bookings w CRM",
+    "d": "Każda rezerwacja trafia do CRM z danymi klienta, a dzień przed wizytą wychodzi przypomnienie e-mail lub SMS."
+   },
+   {
+    "t": "Faktura po zamówieniu",
+    "d": "Opłacone zamówienie z Wix Stores tworzy fakturę w Twoim programie do faktur i wysyła ją klientowi."
+   },
+   {
+    "t": "Treści z arkusza w CMS",
+    "d": "Cennik, oferty pracy czy lista realizacji aktualizują się w kolekcjach CMS z arkusza, bez ręcznej edycji strony."
+   },
+   {
+    "t": "Asystent AI na stronie",
+    "d": "Czat na stronie odpowiada na pytania o ofertę na podstawie Twoich treści i przekazuje kontakt zespołowi."
+   },
+   {
+    "t": "Leady ze źródłem kampanii",
+    "d": "Zgłoszenia z formularzy trafiają do CRM ze źródłem i kampanią, więc widać, które działania przynoszą klientów."
+   },
+   {
+    "t": "Stany z programu magazynowego",
+    "d": "Stany produktów w sklepie Wix aktualizują się z programu magazynowego, żeby nie sprzedawać towaru, którego brakuje."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Wix pozwala na takie integracje?",
+    "a": "Tak. Wix ma REST API do sklepu, rezerwacji, formularzy i CMS, a w kodzie Velo możemy reagować na zdarzenia strony. Część funkcji wymaga planu premium, np. przyjmowanie płatności w sklepie. Sprawdzamy to przed startem."
+   },
+   {
+    "q": "Jakiego dostępu potrzebujecie?",
+    "a": "Klucz API tworzy właściciel konta Wix, z uprawnieniami tylko do potrzebnych obszarów, np. sklepu. Do pracy z kodem Velo zapraszasz nas jako współpracowników strony. Oba dostępy możesz w każdej chwili cofnąć."
+   },
+   {
+    "q": "Czy zespół dalej sam edytuje stronę?",
+    "a": "Tak. Teksty, zdjęcia i produkty edytujesz jak dotąd. Integracja działa w tle i nie zmienia wyglądu strony, a dodany kod opisujemy, żeby było wiadomo, czego nie usuwać."
+   },
+   {
+    "q": "Kto płaci za Wix i ile kosztuje integracja?",
+    "a": "Plan Wix i ewentualne aplikacje opłacasz bezpośrednio w Wix, a prowizje od płatności operatorowi. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · Wix Stores",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#10031",
+     "Natalia Górska",
+     "149,00 zł",
+     "Zrealizowane"
+    ],
+    [
+     "#10032",
+     "Bartek Lewandowski",
+     "79,00 zł",
+     "Zrealizowane"
+    ],
+    [
+     "#10033",
+     "Irena Sadowska",
+     "312,00 zł",
+     "Anulowane"
+    ]
+   ],
+   "new": [
+    "#10034",
+    "Julian Marciniak",
+    "228,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Zrealizowane",
+   "toast": "Kontakt i zamówienie zapisane w HubSpot",
+   "toast_app": "hubspot"
+  }
+ },
+ "webflow": {
+  "name": "Webflow",
+  "cat": "shop",
+  "what": "Platforma do projektowania i hostingu stron z wizualnym edytorem, CMS i sklepem (Webflow Ecommerce). Integracje działają przez Webflow Data API v2 i webhooki, z tokenem strony albo przez aplikację z OAuth.",
+  "benefits": [
+   "Formularze ze strony trafiają do CRM ze źródłem, bez eksportu zgłoszeń.",
+   "Treści CMS aktualizują się z arkusza, bazy lub innego systemu.",
+   "Zamówienia z Webflow Ecommerce trafiają do faktur, magazynu i komunikatora."
+  ],
+  "how": [
+   "Tworzymy token strony z zakresami tylko do potrzebnych danych, np. CMS i formularzy.",
+   "Subskrybujemy webhooki: wysłany formularz, nowe zamówienie, zmiana w kolekcji CMS.",
+   "Pilnujemy limitów zapytań API i testujemy na roboczej domenie webflow.io przed publikacją."
+  ],
+  "flow": [
+   "Ktoś wysyła formularz na stronie Webflow",
+   "Webhook przekazuje zgłoszenie do automatyzacji",
+   "W Pipedrive powstaje lead ze źródłem",
+   "Handlowiec dostaje wiadomość na Slacku"
+  ],
+  "related": [
+   "hubspot",
+   "make",
+   "airtable"
+  ],
+  "lead": "Łączymy strony Webflow z CRM, bazami treści, płatnościami i komunikatorami przez Data API i webhooki, a Twój zespół dalej projektuje i publikuje w edytorze Webflow.",
+  "uses": [
+   {
+    "t": "Katalog z Airtable w CMS",
+    "d": "Produkty, realizacje lub oferty pracy z Airtable albo arkusza publikują się w kolekcji CMS po akceptacji."
+   },
+   {
+    "t": "Wersje językowe strony",
+    "d": "Tłumaczenia przygotowane z pomocą AI trafiają do wersji językowych strony (Webflow Localization) i czekają na akceptację."
+   },
+   {
+    "t": "Strony usług z jednej kolekcji",
+    "d": "Strony usług dla wielu miast powstają z jednej kolekcji CMS, a treść każdej z nich sprawdza człowiek."
+   },
+   {
+    "t": "Zamówienia do faktur",
+    "d": "Opłacone zamówienie z Webflow Ecommerce tworzy fakturę w Twoim programie i powiadomienie dla zespołu."
+   },
+   {
+    "t": "Wpisy bloga z akceptacją",
+    "d": "Szkic wpisu z Google Docs trafia do CMS jako wersja robocza, a publikację zatwierdza redaktor."
+   },
+   {
+    "t": "Filtr spamu w zgłoszeniach",
+    "d": "AI odsiewa spam i oferty bez związku z Twoją usługą, zanim zgłoszenie trafi do CRM i zespołu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan Webflow jest potrzebny?",
+    "a": "Zakres API i limity zapytań zależą od planu strony, a sklep wymaga planu Ecommerce. Sprawdzamy to przed startem, żeby integracja zmieściła się w limitach. Plan opłacasz bezpośrednio w Webflow."
+   },
+   {
+    "q": "Jakiego dostępu potrzebujecie?",
+    "a": "Tokenu API strony z zakresami tylko do potrzebnych danych, np. CMS i formularzy, albo zgody dla naszej aplikacji przez OAuth. Do edytora zapraszasz nas do swojego workspace i możesz ten dostęp w każdej chwili odebrać."
+   },
+   {
+    "q": "Czy możemy dalej sami edytować stronę?",
+    "a": "Tak. Projektujesz i publikujesz w Webflow jak dotąd. Integracja zmienia tylko dane w kolekcjach CMS i to, co dzieje się po wysłaniu formularza lub złożeniu zamówienia."
+   },
+   {
+    "q": "Ile kosztuje integracja Webflow?",
+    "a": "Zależy od liczby kolekcji, formularzy i systemów, które łączymy. Wyceniamy ją po krótkiej rozmowie. Plan Webflow i narzędzia do automatyzacji opłacasz bezpośrednio u ich dostawców."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Formularze · Webflow",
+   "cols": [
+    "Data",
+    "Osoba",
+    "Temat",
+    "Status"
+   ],
+   "rows": [
+    [
+     "07.12 14:22",
+     "Iga Szymańska",
+     "Strona firmowa",
+     "W CRM"
+    ],
+    [
+     "08.12 09:05",
+     "Marek Dudek",
+     "Sklep online",
+     "W CRM"
+    ],
+    [
+     "08.12 11:40",
+     "Olga Pietrzak",
+     "Spam",
+     "Odrzucone"
+    ]
+   ],
+   "new": [
+    "09.12 10:18",
+    "Adam Wilk",
+    "Kampania",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "W CRM",
+   "toast": "Lead w Pipedrive, handlowiec powiadomiony",
+   "toast_app": "pipedrive"
+  }
+ },
+ "olx": {
+  "name": "OLX",
+  "cat": "shop",
+  "what": "Jeden z największych serwisów ogłoszeniowych w Polsce. Firmy łączą konto przez OLX Partner API z autoryzacją OAuth 2.0: ogłoszenia, wiadomości, statystyki i zamówienia z dostawą. Dostęp przyznaje OLX po zgłoszeniu aplikacji.",
+  "benefits": [
+   "Ogłoszenia z Twojego katalogu publikują się i aktualizują bez ręcznego wpisywania.",
+   "Wiadomości od kupujących trafiają do zespołu z kontekstem ogłoszenia i szkicem odpowiedzi od AI.",
+   "Sprzedany lub niedostępny towar znika z OLX od razu."
+  ],
+  "how": [
+   "Rejestrujemy aplikację w portalu deweloperskim OLX i występujemy o dostęp do Partner API.",
+   "Autoryzujemy ją na Twoim koncie przez OAuth i pobieramy zmiany ogłoszeń oraz zamówień.",
+   "Mapujemy kategorie i parametry OLX na Twój katalog, a potem testujemy na kilku ogłoszeniach."
+  ],
+  "flow": [
+   "Kupujący pyta na OLX, czy towar jest dostępny",
+   "Asystent sprawdza stan w BaseLinkerze",
+   "Zespół zatwierdza odpowiedź z terminem wysyłki",
+   "Po sprzedaży ogłoszenie znika z OLX"
+  ],
+  "related": [
+   "allegro",
+   "baselinker",
+   "inpost"
+  ],
+  "lead": "Łączymy konto firmowe OLX z Twoim katalogiem, magazynem i obsługą klienta przez OLX Partner API: ogłoszenia aktualizują się same, a wiadomości od kupujących nie giną.",
+  "uses": [
+   {
+    "t": "Ogłoszenia z katalogu",
+    "d": "Nowe ogłoszenia powstają z danych w katalogu: tytuł, cena, parametry i zdjęcia, w kategoriach właściwych dla OLX."
+   },
+   {
+    "t": "Statystyki ogłoszeń w raporcie",
+    "d": "Wyświetlenia, odsłony numeru telefonu i obserwujący z każdego ogłoszenia trafiają co tydzień do arkusza."
+   },
+   {
+    "t": "Zamówienia z dostawą OLX",
+    "d": "Zamówienia z wysyłką przez OLX są przyjmowane w Twoim systemie, a etykieta trafia do magazynu do wydruku."
+   },
+   {
+    "t": "Ceny zgodne z cennikiem",
+    "d": "Zmiana ceny w Twoim cenniku aktualizuje cenę w ogłoszeniach OLX, bez edytowania ich po kolei."
+   },
+   {
+    "t": "Szybka odpowiedź o dostępności",
+    "d": "Na proste pytania o dostępność asystent odpowiada od razu na podstawie stanu magazynu, a resztę przekazuje zespołowi."
+   },
+   {
+    "t": "Zapytania o usługi w CRM",
+    "d": "Osoby, które pytają o droższe produkty lub usługi, trafiają do CRM jako leady z linkiem do rozmowy."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy OLX ma publiczne API?",
+    "a": "OLX udostępnia Partner API dla firm i integratorów, ale dostęp nie jest automatyczny: aplikację rejestruje się w portalu deweloperskim OLX i występuje o dane dostępowe. Pomagamy przejść ten proces i opisać, do czego integracja będzie służyć."
+   },
+   {
+    "q": "Czy asystent sam odpowiada kupującym?",
+    "a": "Tylko tam, gdzie tak ustalimy, np. na proste pytania o dostępność. Pozostałe wiadomości trafiają do zespołu ze szkicem odpowiedzi. Pilnujemy też, żeby komunikacja z kupującymi była zgodna z regulaminem OLX."
+   },
+   {
+    "q": "Kto płaci za ogłoszenia i promowanie?",
+    "a": "Pakiety ogłoszeń i promowanie opłacasz bezpośrednio w OLX, według jego cennika. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak chronicie dane kupujących?",
+    "a": "Integracja działa na tokenie OAuth, a nie na Twoim haśle. Dane z wiadomości przetwarzamy tylko w celu obsługi zapytania, a z Tobą ustalamy, gdzie i jak długo są przechowywane."
+   }
+  ],
+  "scene_type": "chat",
+  "scene": {
+   "title": "OLX · wiadomości",
+   "sub": "ogłoszenie: rower 28 cali",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, rower jest jeszcze dostępny? Potrzebuję ramy 19 cali."
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry, tak, rama 19 cali, na magazynie są 2 sztuki."
+    },
+    {
+     "in": true,
+     "t": "Wyślecie z dostawą OLX?"
+    },
+    {
+     "in": false,
+     "t": "Tak. Po zakupie przyjmiemy zamówienie, a numer przesyłki pojawi się w tej rozmowie."
+    },
+    {
+     "in": true,
+     "t": "Dziękuję, kupuję teraz."
+    }
+   ],
+   "btns": [],
+   "toast": "Zamówienie z OLX przyjęte, etykieta gotowa",
+   "toast_app": "baselinker"
+  }
+ },
+ "amazon": {
+  "name": "Amazon",
+  "cat": "shop",
+  "what": "Globalny marketplace, w Polsce działający jako Amazon.pl. Sprzedawcy łączą konto przez Selling Partner API (SP-API) z autoryzacją Login with Amazon: zamówienia, oferty, raporty, FBA i powiadomienia.",
+  "benefits": [
+   "Zamówienia z Amazona trafiają do magazynu, faktur i wysyłek razem z resztą sprzedaży.",
+   "Stany i ceny na kilku rynkach Amazona zgodne z Twoim katalogiem.",
+   "Raporty sprzedaży, opłat i zwrotów spływają same, bez pobierania ich z Seller Central."
+  ],
+  "how": [
+   "Zakładamy profil dewelopera w Seller Central i tworzymy aplikację SP-API dla Twojego konta.",
+   "Zmiany odbieramy przez Notifications API (Amazon SQS lub EventBridge), a resztę pobieramy z raportów.",
+   "Dane osobowe kupujących pobieramy tylko w zakresie zatwierdzonych ról i chronimy według zasad Amazona."
+  ],
+  "flow": [
+   "Klient składa zamówienie na Amazon.pl",
+   "Zamówienie trafia do BaseLinkera i magazynu",
+   "Faktura wystawia się w Fakturowni",
+   "Numer przesyłki DHL wraca do Amazona"
+  ],
+  "related": [
+   "baselinker",
+   "allegro",
+   "dhl"
+  ],
+  "lead": "Łączymy konto sprzedawcy Amazon z magazynem, fakturami, wysyłką i raportami przez Selling Partner API, tak żeby sprzedaż na Amazonie działała w tym samym procesie co sklep i Allegro.",
+  "uses": [
+   {
+    "t": "Wysyłka z magazynu Amazona",
+    "d": "Zamówienia ze sklepu lub Allegro może realizować magazyn Amazona (Multi-Channel Fulfillment), jeśli usługa jest dostępna dla Twojego konta."
+   },
+   {
+    "t": "Stany magazynowe FBA",
+    "d": "Stany w magazynach Amazona trafiają codziennie do arkusza, z ostrzeżeniem, gdy produkt trzeba uzupełnić."
+   },
+   {
+    "t": "Rozliczenia i opłaty Amazona",
+    "d": "Raporty rozliczeń z opłatami i prowizjami trafiają do arkusza lub księgowości, z podziałem na zamówienia."
+   },
+   {
+    "t": "Oferty na rynki zagraniczne",
+    "d": "Tłumaczenia ofert na rynki niemiecki, francuski czy włoski przygotowuje AI, a zatwierdza człowiek."
+   },
+   {
+    "t": "Zwroty od klientów",
+    "d": "Zgłoszone zwroty trafiają do zespołu z listą produktów i powodem zwrotu, żeby szybciej podjąć decyzję."
+   },
+   {
+    "t": "Raport produktów",
+    "d": "Co tydzień zestawienie sprzedaży, zwrotów i marży dla każdego produktu pomaga zdecydować, co uzupełnić, a co wycofać."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie, żeby połączyć się z Amazonem?",
+    "a": "Profesjonalnego konta sprzedawcy w Seller Central i zgody na dostęp aplikacji, której udzielasz w Seller Central. Do danych osobowych kupujących, np. adresów, Amazon wymaga dodatkowej akceptacji ról."
+   },
+   {
+    "q": "Kto płaci opłaty Amazona?",
+    "a": "Abonament sprzedawcy, prowizje od sprzedaży i opłaty FBA pobiera Amazon, według swojego cennika. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "BaseLinker czy własna integracja SP-API?",
+    "a": "Gdy potrzebujesz standardowej obsługi zamówień i ofert w kilku kanałach, często wystarcza BaseLinker. Własną integrację przez SP-API budujemy, gdy chodzi o raporty, rozliczenia, FBA albo dane, które mają trafić do Twojego systemu."
+   },
+   {
+    "q": "Jak chronicie dane kupujących z Amazona?",
+    "a": "Amazon ma własne zasady ochrony danych dla deweloperów: szyfrowanie, ograniczony dostęp i usuwanie danych osobowych po określonym czasie. Stosujemy je w integracji i pobieramy dane osobowe tylko wtedy, gdy są potrzebne do wysyłki lub faktury."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia · Amazon.pl",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "08.12 07:52",
+     "Ola Bielecka",
+     "139,00 zł",
+     "Wysłane"
+    ],
+    [
+     "08.12 08:30",
+     "Konrad Urban",
+     "42,90 zł",
+     "Wysłane"
+    ],
+    [
+     "08.12 09:14",
+     "Sylwia Kurowska",
+     "264,00 zł",
+     "Niewysłane"
+    ]
+   ],
+   "new": [
+    "08.12 10:05",
+    "Dominik Szewczyk",
+    "178,00 zł",
+    "Niewysłane"
+   ],
+   "st0": "Niewysłane",
+   "st1": "Wysłane",
+   "toast": "Numer przesyłki DHL przekazany do Amazona",
+   "toast_app": "dhl"
+  }
+ },
+ "paypal": {
+  "name": "PayPal",
+  "cat": "pay",
+  "what": "Globalny portfel i bramka płatności, popularna w sprzedaży zagranicznej. Integracje działają przez PayPal REST API (m.in. Orders API i Subscriptions API) z autoryzacją OAuth 2.0 oraz webhooki.",
+  "benefits": [
+   "Klienci z zagranicy płacą znanym portfelem, bez wpisywania danych karty w sklepie.",
+   "Zamówienie zmienia status od razu po potwierdzeniu płatności.",
+   "Zwroty, spory i wpływy widoczne w Twoim systemie, nie tylko w panelu PayPal."
+  ],
+  "how": [
+   "Tworzymy aplikację REST w PayPal Developer i bezpiecznie przechowujemy jej dane dostępowe.",
+   "Wdrażamy przyciski PayPal (JS SDK) i Orders API, a płatność potwierdzamy po stronie serwera.",
+   "Webhooki weryfikujemy przez API PayPal, a całość testujemy na kontach sandbox."
+  ],
+  "flow": [
+   "Klient z Niemiec płaci przez PayPal",
+   "Webhook potwierdza pobranie płatności",
+   "WooCommerce oznacza zamówienie jako opłacone",
+   "Faktura w euro trafia z Fakturowni do klienta"
+  ],
+  "related": [
+   "woo",
+   "stripe",
+   "magento"
+  ],
+  "lead": "Wdrażamy PayPal w sklepach, aplikacjach i subskrypcjach przez REST API: przyciski płatności, potwierdzenie po stronie serwera, sprawdzane webhooki i powiązanie każdej transakcji z zamówieniem.",
+  "uses": [
+   {
+    "t": "Subskrypcje w PayPal",
+    "d": "Klient zakłada subskrypcję w PayPal, a Twój system włącza i wyłącza dostęp według jej statusu."
+   },
+   {
+    "t": "Spory i reklamacje",
+    "d": "Nowy spór w PayPal trafia do zespołu z danymi zamówienia i terminem odpowiedzi, żeby nic nie przepadło."
+   },
+   {
+    "t": "Wpływy w kilku walutach",
+    "d": "Wpływy w euro, dolarach i złotych trafiają do arkusza z kwotą prowizji, gotowe dla księgowości."
+   },
+   {
+    "t": "Zapisany portfel klienta",
+    "d": "Stały klient zapisuje PayPal przy pierwszym zakupie, a kolejne płatności potwierdza jednym kliknięciem, jeśli konto ma tę funkcję."
+   },
+   {
+    "t": "Wypłaty dla partnerów",
+    "d": "Prowizje dla partnerów lub twórców wypłacasz zbiorczo przez PayPal Payouts, jeśli PayPal włączy tę funkcję na Twoim koncie."
+   },
+   {
+    "t": "Wpłaty połączone z zamówieniami",
+    "d": "Każda transakcja PayPal ma powiązanie z zamówieniem, więc przy rozliczeniu miesiąca nie szukasz płatności w panelu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kto płaci prowizje PayPal?",
+    "a": "Prowizje od transakcji i za przewalutowanie pobiera PayPal, bezpośrednio z wpływów na Twoim koncie, według swojego cennika. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy potrzebne jest konto firmowe PayPal?",
+    "a": "Tak, do przyjmowania płatności w sklepie potrzebne jest konto firmowe, zweryfikowane przez PayPal. My dostajemy dane aplikacji REST albo dostęp w panelu, nie Twoje hasło."
+   },
+   {
+    "q": "Dlaczego potwierdzacie płatność po stronie serwera?",
+    "a": "Bo sam powrót klienta ze strony PayPal nie jest dowodem zapłaty. Płatność pobieramy przez Orders API na serwerze i dopiero po odpowiedzi PayPal lub zweryfikowanym webhooku oznaczamy zamówienie jako opłacone."
+   },
+   {
+    "q": "Czy w sklepie wystarczy gotowa wtyczka?",
+    "a": "Często tak, bo popularne platformy mają oficjalne wtyczki PayPal. Własną integrację robimy, gdy płatność jest częścią aplikacji lub subskrypcji albo dane mają trafić do kilku systemów."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "PayPal · transakcje",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "08.12 08:41",
+     "Ewa Malinowska",
+     "319,00 zł",
+     "Ukończona"
+    ],
+    [
+     "08.12 09:26",
+     "Igor Sawicki",
+     "96,00 zł",
+     "Zwrócona"
+    ],
+    [
+     "08.12 10:03",
+     "Marianna Bąk",
+     "1 120,00 zł",
+     "Ukończona"
+    ]
+   ],
+   "new": [
+    "08.12 10:48",
+    "Norbert Kubacki",
+    "245,00 zł",
+    "Oczekująca"
+   ],
+   "st0": "Oczekująca",
+   "st1": "Ukończona",
+   "toast": "Zamówienie #6412 opłacone w WooCommerce",
+   "toast_app": "woo"
+  }
+ },
+ "tpay": {
+  "name": "Tpay",
+  "cat": "pay",
+  "what": "Polski operator płatności online: BLIK, szybkie przelewy, karty, Apple Pay i Google Pay. Integracje działają przez Tpay Open API (REST, OAuth 2.0), a powiadomienia o płatnościach są podpisane (JWS).",
+  "benefits": [
+   "Klienci płacą BLIK-iem, przelewem lub kartą, a zamówienie od razu zmienia status.",
+   "Kod BLIK wpisywany na Twojej stronie, bez przekierowania do bramki.",
+   "Zwroty i cykliczne płatności kartą obsługiwane z Twojego systemu."
+  ],
+  "how": [
+   "Podłączamy Tpay Open API albo oficjalny moduł sklepu, np. dla WooCommerce lub PrestaShop.",
+   "Każde powiadomienie weryfikujemy po podpisie JWS i certyfikacie Tpay, zanim zmienimy status zamówienia.",
+   "Testujemy w sandboksie Tpay, łącznie z odrzuconą i przerwaną płatnością, potem włączamy produkcję."
+  ],
+  "flow": [
+   "Klient wpisuje kod BLIK na stronie sklepu",
+   "Tpay wysyła podpisane powiadomienie",
+   "WooCommerce oznacza zamówienie jako opłacone",
+   "Faktura z iFirmy trafia do klienta"
+  ],
+  "related": [
+   "blik",
+   "woo",
+   "prestashop"
+  ],
+  "lead": "Podłączamy Tpay do sklepu, aplikacji lub systemu rezerwacji przez Open API: rejestracja transakcji, BLIK na stronie, weryfikacja podpisanych powiadomień i zwroty, bez ręcznego sprawdzania panelu.",
+  "uses": [
+   {
+    "t": "Link do płatności po rozmowie",
+    "d": "Po rozmowie telefonicznej klient dostaje SMS lub e-mail z linkiem do płatności Tpay, powiązanym z zamówieniem."
+   },
+   {
+    "t": "Zaliczki za usługi",
+    "d": "Przy rezerwacji terminu klient płaci zaliczkę, a resztę kwoty opłaca osobną transakcją po wykonaniu usługi."
+   },
+   {
+    "t": "Apple Pay i Google Pay w koszyku",
+    "d": "Na telefonie klient płaci portfelem jednym potwierdzeniem, a status trafia do zamówienia jak przy innych metodach."
+   },
+   {
+    "t": "Abonament z zapisanej karty",
+    "d": "Karta zapisana przy pierwszej płatności pozwala pobierać opłatę abonamentową co miesiąc, jeśli obejmuje to Twoja umowa."
+   },
+   {
+    "t": "Wpłaty i prowizje w księgowości",
+    "d": "Wpłaty i prowizje z raportów Tpay trafiają do arkusza lub księgowości, przypisane do zamówień."
+   },
+   {
+    "t": "Ponowienie nieudanej płatności",
+    "d": "Gdy płatność się nie uda, klient dostaje e-mail z nowym linkiem, a zamówienie czeka zarezerwowane przez ustalony czas."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie z panelu Tpay?",
+    "a": "Aktywnego konta sprzedawcy w Tpay (operator weryfikuje firmę i stronę) oraz danych Open API z panelu: Client ID i Secret. Przechowujemy je po stronie serwera, nigdy w kodzie strony."
+   },
+   {
+    "q": "Kto pobiera prowizje od płatności?",
+    "a": "Prowizje od transakcji pobiera Tpay, według Twojej umowy z operatorem. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak sprawdzacie, że powiadomienie pochodzi od Tpay?",
+    "a": "Tpay podpisuje powiadomienia (JWS), a my sprawdzamy podpis certyfikatem udostępnionym przez Tpay. Zamówienie oznaczamy jako opłacone dopiero po pozytywnej weryfikacji, a nie po samym powrocie klienta na stronę."
+   },
+   {
+    "q": "Mamy już moduł Tpay w sklepie. Co dodajecie?",
+    "a": "Jeśli moduł działa dobrze, zostawiamy go. Dokładamy to, czego nie obejmuje: przekazanie płatności do faktur, CRM i komunikatora, linki do płatności poza sklepem oraz raporty dla księgowości."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Transakcje Tpay",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "09.12 08:20",
+     "Weronika Kubiak",
+     "74,00 zł",
+     "Opłacona"
+    ],
+    [
+     "09.12 09:03",
+     "Sebastian Wrona",
+     "1 150,00 zł",
+     "Opłacona"
+    ],
+    [
+     "09.12 09:47",
+     "Alicja Sowa",
+     "210,00 zł",
+     "Odrzucona"
+    ]
+   ],
+   "new": [
+    "09.12 10:12",
+    "Grzegorz Michalak",
+    "389,00 zł",
+    "W toku"
+   ],
+   "st0": "W toku",
+   "st1": "Opłacona",
+   "toast": "Podpis JWS poprawny, zamówienie opłacone",
+   "toast_app": "woo"
+  }
+ },
+ "klarna": {
+  "name": "Klarna",
+  "cat": "pay",
+  "what": "Szwedzka usługa płatności odroczonych, w Polsce m.in. „Zapłać za 30 dni” i płatność w 3 ratach. Sklepy w Polsce włączają ją zwykle przez operatora płatności, np. Stripe lub PayU, i łączą przez jego API.",
+  "benefits": [
+   "Klient kupuje teraz i płaci później, a Ty dostajesz zapłatę według zasad operatora.",
+   "Ryzyko spłaty przez klienta bierze na siebie Klarna, nie Twoja firma.",
+   "Statusy płatności i zwroty zgodne z zamówieniami w Twoim systemie."
+  ],
+  "how": [
+   "Sprawdzamy, który operator udostępnia Klarnę dla Twojej firmy i jakie opcje płatności obejmuje umowa.",
+   "Włączamy Klarnę u operatora i łączymy jej statusy z zamówieniami przez API i webhooki.",
+   "Przekazujemy pozycje zamówienia i obsługujemy zwroty tak, żeby rozliczenie klienta z Klarną się zgadzało."
+  ],
+  "flow": [
+   "Klient wybiera Klarnę w koszyku",
+   "Stripe potwierdza autoryzację płatności",
+   "Zamówienie idzie do wysyłki z InPost",
+   "Klient spłaca zakup w Klarnie w ciągu 30 dni"
+  ],
+  "related": [
+   "stripe",
+   "payu",
+   "shopify"
+  ],
+  "lead": "Wdrażamy płatności Klarna przez operatora, z którym już pracujesz lub którego razem dobierzemy, i łączymy autoryzacje, wysyłki oraz zwroty z zamówieniami w Twoim sklepie.",
+  "uses": [
+   {
+    "t": "Komunikat przy produkcie",
+    "d": "Na stronie produktu klient widzi, że może zapłacić później, jeśli Twój operator udostępnia komunikaty Klarny."
+   },
+   {
+    "t": "Droższe zamówienia w ratach",
+    "d": "Przy droższych produktach klient może rozłożyć płatność na raty, jeśli tę opcję obejmuje Twoja umowa."
+   },
+   {
+    "t": "Częściowy zwrot",
+    "d": "Gdy klient odsyła część zamówienia, zwrot obejmuje tylko te pozycje, a reszta płatności zostaje bez zmian."
+   },
+   {
+    "t": "Pobranie płatności przy wysyłce",
+    "d": "U operatorów, którzy to obsługują, płatność jest pobierana dopiero przy wysyłce, a nie w chwili zamówienia."
+   },
+   {
+    "t": "Udział Klarny w sprzedaży",
+    "d": "Raport pokazuje, jaka część zamówień jest opłacana przez Klarnę i jaka jest ich średnia wartość."
+   },
+   {
+    "t": "Klienci z innych krajów",
+    "d": "Klienci z innych krajów widzą opcje Klarny dostępne na ich rynku, zgodnie z ustawieniami operatora."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy podłączyć Klarnę bez operatora płatności?",
+    "a": "W Polsce najczęściej uruchamia się ją przez operatora, np. Stripe lub PayU. Wtedy warunki ustala operator, a Klarna weryfikuje Twoją firmę. Sprawdzamy, która droga jest dostępna dla Ciebie, zanim zaczniemy integrację."
+   },
+   {
+    "q": "Czy Klarna działa dla klientów firmowych?",
+    "a": "Klarna służy do zakupów konsumenckich. Przy sprzedaży B2B proponujemy inne rozwiązania, np. fakturę z odroczonym terminem i linkiem do płatności."
+   },
+   {
+    "q": "Kto płaci prowizje za Klarnę?",
+    "a": "Prowizje pobiera operator lub Klarna, według Twojej umowy. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Co się dzieje przy zwrocie towaru?",
+    "a": "Zwrot zlecasz w swoim systemie lub u operatora, a Klarna koryguje kwotę do zapłaty klienta albo oddaje mu pieniądze. Integracja przekazuje zwrot automatycznie, żeby klient nie dostawał przypomnień o płatności za odesłany towar."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Płatności Klarna · Stripe",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "10.12 09:02",
+     "Paulina Szulc",
+     "899,00 zł",
+     "Pobrana"
+    ],
+    [
+     "10.12 09:38",
+     "Krystian Bąk",
+     "1 349,00 zł",
+     "Pobrana"
+    ],
+    [
+     "10.12 10:05",
+     "Lena Woźniak",
+     "459,00 zł",
+     "Zwrot"
+    ]
+   ],
+   "new": [
+    "10.12 10:41",
+    "Kacper Malinowski",
+    "1 199,00 zł",
+    "Autoryzowana"
+   ],
+   "st0": "Autoryzowana",
+   "st1": "Pobrana",
+   "toast": "Paczka nadana, płatność Klarna pobrana",
+   "toast_app": "stripe"
+  }
+ },
+ "revolut-business": {
+  "name": "Revolut Business",
+  "cat": "pay",
+  "what": "Konto firmowe z kartami, wieloma walutami i przelewami. Business API (od planu Grow) daje dostęp do rachunków, transakcji, przelewów i webhooków, a Merchant API służy do przyjmowania płatności online.",
+  "benefits": [
+   "Wpłaty od klientów same łączą się z fakturami i zamówieniami.",
+   "Przelewy do dostawców przygotowane automatycznie, a zatwierdza je człowiek w aplikacji.",
+   "Salda i wydatki w kilku walutach w jednym raporcie, bez eksportów z aplikacji."
+  ],
+  "how": [
+   "Włączamy Business API w ustawieniach konta, z certyfikatem, listą dozwolonych adresów IP i potrzebnymi uprawnieniami.",
+   "Transakcje odbieramy przez webhooki, a przelewy tworzymy jako szkice płatności do zatwierdzenia.",
+   "Testujemy w środowisku sandbox Revolut, zanim połączymy prawdziwe konto."
+  ],
+  "flow": [
+   "Klient płaci przelewem za fakturę",
+   "Webhook Revolut zgłasza nową wpłatę",
+   "Faktura w Fakturowni oznacza się jako opłacona",
+   "Zespół dostaje informację na Slacku"
+  ],
+  "related": [
+   "fakturownia",
+   "wfirma",
+   "slack"
+  ],
+  "lead": "Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.",
+  "uses": [
+   {
+    "t": "Przelewy do zatwierdzenia",
+    "d": "Faktury kosztowe z terminem na dany tydzień tworzą szkice przelewów, które zatwierdzasz w aplikacji Revolut."
+   },
+   {
+    "t": "Płatności online przez Revolut Pay",
+    "d": "Przez Merchant API klient płaci w sklepie kartą lub Revolut Pay, a status trafia do zamówienia."
+   },
+   {
+    "t": "Alert o dużych wydatkach",
+    "d": "Transakcje kartą powyżej ustalonej kwoty trafiają do właściciela w komunikatorze, z nazwą sprzedawcy i kwotą."
+   },
+   {
+    "t": "Wymiany walut w raporcie",
+    "d": "Wymiany walut i ich kursy trafiają do arkusza, gotowe dla księgowości przy rozliczeniu miesiąca."
+   },
+   {
+    "t": "Zestawienia dla biura rachunkowego",
+    "d": "Co miesiąc zestawienie transakcji z każdego rachunku trafia do biura rachunkowego w uzgodnionym formacie."
+   },
+   {
+    "t": "Kontrahenci z CRM lub ERP",
+    "d": "Nowy dostawca z CRM lub ERP trafia do kontrahentów w Revolut, więc przelew nie wymaga ręcznego wpisywania danych."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan Revolut Business jest potrzebny?",
+    "a": "Business API jest dostępne od planu Grow wzwyż i włącza je właściciel konta w ustawieniach. Merchant API do przyjmowania płatności to osobny produkt z własnymi warunkami. Plan i prowizje opłacasz bezpośrednio w Revolut, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy integracja może sama wysyłać przelewy?",
+    "a": "API to umożliwia, ale zalecamy szkice płatności: integracja przygotowuje przelewy, a zatwierdza je osoba uprawniona w aplikacji Revolut. Uprawnienia integracji ograniczamy do niezbędnych."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do konta?",
+    "a": "Dostęp opiera się na certyfikacie i podpisanych tokenach, a produkcyjne API można ograniczyć do wybranych adresów IP. Klucze przechowujemy zaszyfrowane po stronie serwera, a dostęp możesz cofnąć w ustawieniach Revolut Business."
+   },
+   {
+    "q": "Czy zespół dalej korzysta z aplikacji Revolut?",
+    "a": "Tak. Karty, płatności i zatwierdzanie działają w aplikacji jak dotąd. Integracja dopisuje dane do faktur i raportów oraz przygotowuje przelewy, więc znika ręczne przepisywanie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Wpłaty · Revolut Business",
+   "cols": [
+    "Data",
+    "Kontrahent",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "09.12 08:15",
+     "Iwona Czarnecka",
+     "2 460,00 zł",
+     "Rozliczona"
+    ],
+    [
+     "09.12 09:30",
+     "Stanisław Kurek",
+     "615,00 zł",
+     "Rozliczona"
+    ],
+    [
+     "09.12 10:02",
+     "Ewa Jaworska",
+     "1 230,00 zł",
+     "Bez faktury"
+    ]
+   ],
+   "new": [
+    "09.12 11:24",
+    "Maciej Wieczorek",
+    "3 075,00 zł",
+    "Do dopasowania"
+   ],
+   "st0": "Do dopasowania",
+   "st1": "Rozliczona",
+   "toast": "Faktura FV 184/12/2026 oznaczona jako opłacona",
+   "toast_app": "fakturownia"
+  }
+ },
+ "apple-pay": {
+  "name": "Apple Pay",
+  "cat": "pay",
+  "what": "Portfel Apple: klient płaci kartą zapisaną w iPhonie, zegarku lub Macu i potwierdza płatność Face ID, Touch ID lub kodem. Firmy przyjmują Apple Pay przez operatora płatności, np. Stripe, PayU, Przelewy24 lub Tpay.",
+  "benefits": [
+   "Płatność jednym potwierdzeniem, bez wpisywania numeru karty.",
+   "Dane karty nie trafiają do sklepu: operator dostaje jednorazowy token płatności.",
+   "Status płatności trafia do zamówienia tak samo jak przy innych metodach."
+  ],
+  "how": [
+   "Sprawdzamy, czy Twój operator ma Apple Pay w umowie, i włączamy tę metodę w jego panelu.",
+   "Rejestrujemy i weryfikujemy domenę strony dla Apple Pay, zwykle przez panel operatora.",
+   "Testujemy na iPhonie i Macu w Safari, łącznie z przerwaną płatnością."
+  ],
+  "flow": [
+   "Klient wybiera Apple Pay w koszyku",
+   "Potwierdza płatność Face ID na iPhonie",
+   "Stripe potwierdza płatność webhookiem",
+   "WooCommerce oznacza zamówienie jako opłacone"
+  ],
+  "related": [
+   "google-pay",
+   "stripe",
+   "p24"
+  ],
+  "lead": "Włączamy Apple Pay w sklepie, aplikacji lub systemie rezerwacji przez Twojego operatora płatności i dbamy o weryfikację domeny, przyciski płatności i statusy zamówień.",
+  "uses": [
+   {
+    "t": "Szybki zakup ze strony produktu",
+    "d": "Przycisk Apple Pay przy produkcie pozwala kupić od razu, bez przechodzenia przez cały koszyk, z adresem z Apple Wallet."
+   },
+   {
+    "t": "Płatność w aplikacji mobilnej",
+    "d": "W Twojej aplikacji na iPhone'a klient płaci Apple Pay przez SDK operatora, a zamówienie od razu ma status opłaconego."
+   },
+   {
+    "t": "Zaliczka przy rezerwacji",
+    "d": "Przy rezerwacji wizyty lub stolika klient płaci zaliczkę Apple Pay, a termin potwierdza się automatycznie."
+   },
+   {
+    "t": "Subskrypcje z Apple Pay",
+    "d": "Klient zakłada subskrypcję, płacąc Apple Pay, a kolejne opłaty pobiera operator, jeśli obsługuje płatności cykliczne."
+   },
+   {
+    "t": "Płatność z linku",
+    "d": "Link do płatności wysłany SMS-em lub e-mailem otwiera stronę operatora, na której klient płaci Apple Pay."
+   },
+   {
+    "t": "Darowizny dla fundacji",
+    "d": "Fundacja przyjmuje wpłaty Apple Pay na stronie, z automatycznym potwierdzeniem i podziękowaniem e-mailem."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy przyjmować Apple Pay bez operatora?",
+    "a": "Nie. Apple Pay przekazuje zaszyfrowane dane karty, ale samą płatność przeprowadza operator, np. Stripe, PayU, Przelewy24 czy Tpay. To on decyduje o dostępności Apple Pay w umowie i pobiera prowizje według swojego cennika."
+   },
+   {
+    "q": "Co z klientami na Androidzie lub Windowsie?",
+    "a": "Przycisk Apple Pay pokazujemy tylko tam, gdzie płatność jest możliwa, głównie w Safari na urządzeniach Apple. Pozostali klienci widzą Google Pay, BLIK lub kartę, więc nikt nie trafia na niedziałający przycisk."
+   },
+   {
+    "q": "Czego potrzebujecie do wdrożenia?",
+    "a": "Dostępu do panelu operatora płatności i do strony, żeby zweryfikować domenę. Przy aplikacji mobilnej potrzebne jest też konto Apple Developer i identyfikator sprzedawcy (Merchant ID). Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy dane kart są bezpieczne?",
+    "a": "Sklep nie widzi numeru karty: Apple Pay przekazuje operatorowi jednorazowy, zaszyfrowany token, a klient potwierdza płatność biometrią lub kodem na swoim urządzeniu. Twój system dostaje tylko informację o wyniku płatności."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Płatności · Apple Pay",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "10.12 08:47",
+     "Zuzanna Grabowska",
+     "64,00 zł",
+     "Opłacona"
+    ],
+    [
+     "10.12 09:15",
+     "Wiktor Adamczyk",
+     "289,00 zł",
+     "Opłacona"
+    ],
+    [
+     "10.12 09:56",
+     "Klaudia Kozłowska",
+     "129,00 zł",
+     "Przerwana"
+    ]
+   ],
+   "new": [
+    "10.12 10:22",
+    "Oskar Laskowski",
+    "349,00 zł",
+    "Autoryzacja"
+   ],
+   "st0": "Autoryzacja",
+   "st1": "Opłacona",
+   "toast": "Płatność potwierdzona, zamówienie w realizacji",
+   "toast_app": "stripe"
+  }
+ },
+ "google-pay": {
+  "name": "Google Pay",
+  "cat": "pay",
+  "what": "Portfel Google: klient płaci kartą zapisaną na koncie Google lub w telefonie z Androidem. Firmy przyjmują Google Pay przez operatora płatności, a własne wdrożenia korzystają z Google Pay API z tokenizacją przez operatora.",
+  "benefits": [
+   "Płatność kilkoma kliknięciami, bez przepisywania danych karty.",
+   "Działa w Chrome i innych przeglądarkach oraz w aplikacjach na Androida.",
+   "Dane karty nie trafiają do Twojego systemu, tylko token do operatora."
+  ],
+  "how": [
+   "Włączamy Google Pay u Twojego operatora albo wdrażamy Google Pay API z jego bramką.",
+   "Przy własnym wdrożeniu rejestrujemy firmę w Google Pay & Wallet Console i przechodzimy akceptację.",
+   "Testujemy w środowisku testowym Google Pay i na prawdziwych telefonach, potem włączamy produkcję."
+  ],
+  "flow": [
+   "Klient wybiera Google Pay w koszyku",
+   "Potwierdza płatność na telefonie",
+   "PayU wysyła powiadomienie o opłaceniu",
+   "Zamówienie trafia do realizacji w sklepie Shoper"
+  ],
+  "related": [
+   "apple-pay",
+   "payu",
+   "stripe"
+  ],
+  "lead": "Wdrażamy Google Pay na stronie i w aplikacji na Androida przez Twojego operatora płatności lub Google Pay API, ze statusami, zwrotami i powiązaniem każdej płatności z zamówieniem.",
+  "uses": [
+   {
+    "t": "Szybki zakup z karty produktu",
+    "d": "Przycisk Google Pay przy produkcie skraca zakup do jednego ekranu, z adresem dostawy zapisanym na koncie Google."
+   },
+   {
+    "t": "Płatności w aplikacji na Androida",
+    "d": "W Twojej aplikacji klient płaci Google Pay przez SDK operatora, a status zamówienia aktualizuje się od razu."
+   },
+   {
+    "t": "Bilety na wydarzenia",
+    "d": "Bilet lub miejsce na wydarzenie klient opłaca Google Pay, a potwierdzenie z kodem QR dostaje e-mailem."
+   },
+   {
+    "t": "Płatności cykliczne",
+    "d": "Abonament opłacony Google Pay odnawia się co miesiąc, jeśli operator obsługuje płatności cykliczne tą metodą."
+   },
+   {
+    "t": "Zwroty z panelu zamówień",
+    "d": "Zwrot płatności Google Pay zlecasz w swoim panelu zamówień, a integracja przekazuje go do operatora."
+   },
+   {
+    "t": "Zakupy na komputerze",
+    "d": "Klient płaci Google Pay także w przeglądarce na komputerze, wybierając kartę zapisaną na koncie Google."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Google pobiera prowizje za Google Pay?",
+    "a": "Prowizję od transakcji pobiera operator płatności, według Twojej umowy, a nie Google. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy potrzebna jest akceptacja Google?",
+    "a": "Przy wdrożeniu przez gotowy formularz operatora zwykle nie. Przy własnej integracji Google Pay API firma rejestruje się w Google Pay & Wallet Console, a Google sprawdza integrację przed włączeniem produkcji."
+   },
+   {
+    "q": "Co z klientami bez Google Pay?",
+    "a": "Przycisk pokazujemy tylko wtedy, gdy przeglądarka i konto klienta pozwalają zapłacić. Pozostali widzą inne metody, np. Apple Pay, BLIK lub kartę."
+   },
+   {
+    "q": "Czy dane kart trafiają na nasz serwer?",
+    "a": "Nie. Google Pay przekazuje zaszyfrowany token płatności, który odczytuje operator, a Twój system dostaje tylko informację o wyniku płatności."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Płatności · Google Pay",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "11.12 08:33",
+     "Filip Ostrowski",
+     "119,00 zł",
+     "Opłacona"
+    ],
+    [
+     "11.12 09:10",
+     "Kinga Majewska",
+     "54,90 zł",
+     "Zwrócona"
+    ],
+    [
+     "11.12 09:44",
+     "Patryk Głowacki",
+     "799,00 zł",
+     "Opłacona"
+    ]
+   ],
+   "new": [
+    "11.12 10:15",
+    "Emilia Krajewska",
+    "239,00 zł",
+    "W toku"
+   ],
+   "st0": "W toku",
+   "st1": "Opłacona",
+   "toast": "PayU potwierdził płatność, zamówienie w realizacji",
+   "toast_app": "payu"
+  }
+ },
+ "sumup": {
+  "name": "SumUp",
+  "cat": "pay",
+  "what": "Terminale płatnicze (m.in. Solo i Air), linki do płatności i płatności online dla małych firm. Integracje działają przez SumUp API (OAuth 2.0 lub klucz API), a Cloud API wysyła płatności na terminal Solo z Twojego systemu.",
+  "benefits": [
+   "Kwota z Twojego systemu trafia na terminal, więc nikt jej nie wpisuje ręcznie.",
+   "Płatność kartą od razu oznacza zamówienie lub wizytę jako opłaconą.",
+   "Transakcje i wypłaty z SumUp trafiają do księgowości bez eksportów."
+  ],
+  "how": [
+   "Łączymy się z SumUp API kluczem lub przez OAuth, z uprawnieniami tylko do potrzebnych danych.",
+   "Parujemy terminal Solo z Cloud API i wysyłamy na niego kwotę z Twojej aplikacji lub systemu.",
+   "Końcowy wynik płatności odbieramy na nasz adres, a testujemy na koncie testowym z wirtualnym terminalem."
+  ],
+  "flow": [
+   "Serwis kończy naprawę roweru w systemie",
+   "Kwota trafia na terminal SumUp Solo",
+   "Klient płaci kartą lub telefonem",
+   "Faktura wystawia się w Fakturowni"
+  ],
+  "related": [
+   "fakturownia",
+   "booksy",
+   "sheets"
+  ],
+  "lead": "Łączymy terminale i płatności SumUp z Twoim systemem sprzedaży, rezerwacjami i księgowością przez SumUp API i Cloud API: kwota trafia na terminal sama, a wynik płatności wraca do zamówienia.",
+  "uses": [
+   {
+    "t": "Link do płatności po usłudze",
+    "d": "Gdy klienta nie ma na miejscu, dostaje link do płatności SumUp, a wpłata przypisuje się do zlecenia."
+   },
+   {
+    "t": "Rozliczenie dnia w arkuszu",
+    "d": "Po zamknięciu dnia transakcje z terminala trafiają do arkusza: suma, liczba płatności i zwroty."
+   },
+   {
+    "t": "Płatność przy dostawie",
+    "d": "Kurier lub monter przyjmuje płatność na terminalu, a status zamówienia zmienia się od razu w Twoim systemie."
+   },
+   {
+    "t": "Wypłaty uzgodnione z transakcjami",
+    "d": "Każda wypłata z SumUp na Twoje konto ma listę transakcji i prowizji, gotową dla biura rachunkowego."
+   },
+   {
+    "t": "Kilka punktów sprzedaży",
+    "d": "Transakcje z kilku terminali i lokalizacji trafiają do jednego raportu, z podziałem na punkt sprzedaży."
+   },
+   {
+    "t": "Płatności kartą na stronie",
+    "d": "Formularz płatności SumUp na Twojej stronie obsługuje zamówienia online, z tym samym rozliczeniem co terminal."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Który terminal SumUp przyjmuje kwotę z systemu?",
+    "a": "Wysyłanie kwoty z systemu na terminal przez Cloud API działa z terminalem SumUp Solo, który musi być online. Przy innych terminalach łączymy dane po płatności, np. z historii transakcji w API."
+   },
+   {
+    "q": "Kto płaci prowizje SumUp?",
+    "a": "Prowizje od transakcji pobiera SumUp, według swojego cennika, a terminal kupujesz bezpośrednio u SumUp. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy SumUp zastępuje kasę fiskalną?",
+    "a": "Nie. Terminal przyjmuje płatności kartą, ale nie wystawia paragonów fiskalnych. Obowiązki dotyczące kasy fiskalnej pozostają bez zmian, dlatego integrację projektujemy obok Twojej kasy, a nie zamiast niej."
+   },
+   {
+    "q": "Jak sprawdzacie, że płatność się udała?",
+    "a": "Odpowiedź po wysłaniu kwoty potwierdza tylko przyjęcie zlecenia przez terminal. Zamówienie oznaczamy jako opłacone dopiero po powiadomieniu z końcowym statusem transakcji od SumUp, a gdy go brak, sprawdzamy status w API."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Terminal · SumUp Solo",
+   "cols": [
+    "Data",
+    "Zlecenie",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "11.12 08:42",
+     "Naprawa #1182",
+     "240,00 zł",
+     "Opłacona"
+    ],
+    [
+     "11.12 09:15",
+     "Serwis #1183",
+     "85,00 zł",
+     "Opłacona"
+    ],
+    [
+     "11.12 09:58",
+     "Naprawa #1184",
+     "410,00 zł",
+     "Odrzucona"
+    ]
+   ],
+   "new": [
+    "11.12 10:31",
+    "Naprawa #1185",
+    "325,00 zł",
+    "Na terminalu"
+   ],
+   "st0": "Na terminalu",
+   "st1": "Opłacona",
+   "toast": "Faktura w Fakturowni, zlecenie #1185 zamknięte",
+   "toast_app": "fakturownia"
+  }
+ }
+}

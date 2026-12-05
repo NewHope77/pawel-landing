@@ -1,0 +1,1961 @@
+{
+ "docusign": {
+  "name": "DocuSign",
+  "cat": "docs",
+  "what": "Platforma podpisu elektronicznego i obiegu umów. Integracje działają przez DocuSign eSignature REST API (OAuth 2.0), a o statusie kopert informują webhooki DocuSign Connect.",
+  "benefits": [
+   "Umowa wychodzi do podpisu prosto z CRM, z danymi klienta wstawionymi w szablon.",
+   "Status podpisu widać w CRM i w komunikatorze zespołu, bez zaglądania do panelu DocuSign.",
+   "Podpisany PDF z certyfikatem ukończenia sam trafia do archiwum klienta."
+  ],
+  "how": [
+   "Tworzymy aplikację DocuSign, łączymy ją przez OAuth 2.0 i przechodzimy proces go-live.",
+   "Budujemy szablony z polami, które integracja wypełnia przez eSignature REST API.",
+   "Ustawiamy DocuSign Connect, żeby statusy kopert trafiały do CRM i archiwum."
+  ],
+  "flow": [
+   "Deal w Pipedrive przechodzi na etap „Wygrany”",
+   "Umowa z szablonu wychodzi z DocuSign do klienta",
+   "Klient podpisuje ją na telefonie",
+   "PDF trafia do SharePoint, faktura do Fakturowni"
+  ],
+  "related": [
+   "autenti",
+   "adobe-sign",
+   "salesforce"
+  ],
+  "lead": "Łączymy DocuSign z CRM, sklepem i archiwum: umowy wychodzą do podpisu z danymi klienta, statusy kopert wracają do Twoich systemów, a podpisane dokumenty trafiają tam, gdzie powinny.",
+  "uses": [
+   {
+    "t": "Kolejność i role podpisujących",
+    "d": "Umowa najpierw trafia do klienta, potem do osoby reprezentującej firmę, a dział prawny dostaje kopię do wiadomości."
+   },
+   {
+    "t": "Podpis bez wychodzenia z portalu",
+    "d": "Klient podpisuje dokument w Twoim portalu lub aplikacji dzięki podpisowi osadzonemu (embedded signing)."
+   },
+   {
+    "t": "Wysyłka zbiorcza",
+    "d": "Aneks lub nowy regulamin wychodzi do wielu odbiorców naraz, a każdy dostaje własną kopię do podpisu."
+   },
+   {
+    "t": "Przypomnienia i wygasanie",
+    "d": "Niepodpisana koperta wysyła przypomnienia, a po terminie wygasa i handlowiec dostaje zadanie w CRM."
+   },
+   {
+    "t": "Dane z pól wracają do systemu",
+    "d": "NIP, adres czy wybrany wariant wpisane przez klienta w polach dokumentu wracają do CRM po podpisie."
+   },
+   {
+    "t": "Podpis kwalifikowany, gdy trzeba",
+    "d": "Dla dokumentów wymagających formy elektronicznej korzystamy z podpisu kwalifikowanego DocuSign zgodnego z eIDAS."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan DocuSign jest potrzebny do integracji?",
+    "a": "Na produkcji potrzebny jest plan z dostępem do API, a aplikacja musi przejść proces go-live w DocuSign. Powiadomienia Connect są dostępne tylko w części planów. Sprawdzamy to przed startem, a plan opłacasz bezpośrednio w DocuSign."
+   },
+   {
+    "q": "Czy podpis z DocuSign jest ważny w Polsce?",
+    "a": "Zwykły podpis elektroniczny wystarcza do większości umów, dla których prawo nie wymaga szczególnej formy. Gdy potrzebna jest forma elektroniczna, równoważna pisemnej, używamy podpisu kwalifikowanego. W razie wątpliwości rodzaj podpisu warto potwierdzić z prawnikiem."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do naszego konta?",
+    "a": "Łączymy się przez OAuth 2.0 jako użytkownik integracyjny z ograniczonymi uprawnieniami. Klucze przechowujemy zaszyfrowane, a powiadomienia Connect weryfikujemy podpisem HMAC. Dostęp aplikacji cofasz w ustawieniach DocuSign w każdej chwili."
+   },
+   {
+    "q": "Czy zespół dalej może wysyłać umowy ręcznie?",
+    "a": "Tak. Integracja nie blokuje panelu DocuSign. Koperty wysłane ręcznie też mogą trafiać do CRM i archiwum, jeśli tak ustalimy, a wspólne szablony sprawiają, że umowy z panelu i z integracji wyglądają tak samo."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Koperty · grudzień",
+   "cols": [
+    "Dokument",
+    "Odbiorca",
+    "Wysłano",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Umowa serwisowa",
+     "Anna Kowalska",
+     "07.12 09:20",
+     "Podpisana"
+    ],
+    [
+     "Aneks nr 2",
+     "Tomasz Lis",
+     "08.12 14:05",
+     "Wysłana"
+    ],
+    [
+     "NDA – projekt B",
+     "Ewa Zając",
+     "09.12 11:30",
+     "Podpisana"
+    ]
+   ],
+   "new": [
+    "Umowa wdrożenia",
+    "Marek Wójcik",
+    "10.12 10:12",
+    "Wysłana"
+   ],
+   "st0": "Wysłana",
+   "st1": "Podpisana",
+   "toast": "Podpisany PDF zapisany w SharePoint",
+   "toast_app": "sharepoint"
+  }
+ },
+ "autenti": {
+  "name": "Autenti",
+  "cat": "docs",
+  "what": "Polska platforma podpisu elektronicznego: zwykłego, zaawansowanego i kwalifikowanego. Ma otwarte Autenti API, a część programów, np. enova365, gotową integrację.",
+  "benefits": [
+   "Umowy, aneksy i zgody podpisywane online, bez drukowania, skanowania i kuriera.",
+   "Rodzaj podpisu dobrany do dokumentu: zwykły, zaawansowany albo kwalifikowany.",
+   "Podpisane dokumenty wracają do systemu firmy i archiwum bez ręcznego pobierania."
+  ],
+  "how": [
+   "Sprawdzamy, czy Twój program ma gotową integrację i czy plan obejmuje dostęp do API.",
+   "Łączymy system z Autenti API: dokument, odbiorcy, kolejność podpisów i status.",
+   "Podpisane pliki zapisujemy w archiwum i testujemy obieg na dokumentach testowych."
+  ],
+  "flow": [
+   "Kandydat akceptuje ofertę współpracy",
+   "Umowa z jego danymi trafia do Autenti",
+   "Kandydat i firma podpisują ją online",
+   "Podpisana umowa zapisuje się w teczce w enova365"
+  ],
+  "related": [
+   "docusign",
+   "enova365",
+   "sharepoint"
+  ],
+  "lead": "Podłączamy Autenti do Twoich systemów: dokumenty wychodzą do podpisu z danymi z CRM, kadr lub ERP, a podpisane wersje wracają do archiwum z informacją, kto i kiedy podpisał.",
+  "uses": [
+   {
+    "t": "Dokumenty kadrowe",
+    "d": "Aneksy, oświadczenia i zgody pracowników wychodzą do podpisu z danymi z systemu kadrowego i wracają do teczki."
+   },
+   {
+    "t": "Kolejność podpisów w firmie",
+    "d": "Najpierw podpisuje klient, potem osoby uprawnione do reprezentacji firmy, w ustalonej kolejności."
+   },
+   {
+    "t": "Dokumenty zarządu",
+    "d": "Uchwały i dokumenty wymagające podpisu kilku członków zarządu krążą online, a status widać na bieżąco."
+   },
+   {
+    "t": "Umowy z szablonów",
+    "d": "Umowy generowane z szablonu w Google Docs lub Wordzie trafiają do Autenti już z danymi klienta."
+   },
+   {
+    "t": "Raport z weryfikacji podpisu",
+    "d": "Do podpisanego dokumentu można pobrać z Autenti raport weryfikacji podpisów, przydatny przy kontroli lub sporze."
+   },
+   {
+    "t": "Przypomnienie dla zwlekających",
+    "d": "Gdy dokument zbyt długo czeka na podpis, opiekun klienta dostaje przypomnienie z linkiem do sprawy w CRM."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie rodzaje podpisu obsługuje Autenti?",
+    "a": "Autenti oferuje zwykły podpis elektroniczny, podpis zaawansowany z identyfikacją nadawcy i podpis kwalifikowany, równoważny własnoręcznemu. Dobieramy go do rodzaju dokumentu, a w razie wątpliwości wymagania warto potwierdzić z prawnikiem."
+   },
+   {
+    "q": "Czy Autenti ma API dla naszego systemu?",
+    "a": "Tak, Autenti udostępnia otwarte API, a część programów, np. enova365, ma gotową integrację. Do korzystania z API potrzebny jest odpowiedni plan API i pakiet podpisów, opłacane bezpośrednio w Autenti. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Gdzie trafiają nasze dokumenty?",
+    "a": "Dokumenty są przechowywane w archiwum Autenti, a integracja zapisuje podpisane kopie także w Twoim archiwum, np. w SharePoint lub systemie ERP. Dane dostępowe do API przechowujemy zaszyfrowane i możesz je w każdej chwili unieważnić."
+   },
+   {
+    "q": "Czy zespół musi zmienić sposób pracy?",
+    "a": "Niewiele. Zespół dalej przygotowuje dokumenty w swoim systemie, tylko zamiast drukować, wysyła je do podpisu jednym przyciskiem. Panel Autenti zostaje dostępny dla spraw nietypowych."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Dokumenty do podpisu",
+   "cols": [
+    "Dokument",
+    "Podpisujący",
+    "Rodzaj",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Umowa B2B",
+     "Paweł Nowicki",
+     "E-podpis",
+     "Podpisany"
+    ],
+    [
+     "Aneks do umowy",
+     "Joanna Mazur",
+     "Kwalifikowany",
+     "Czeka"
+    ],
+    [
+     "Oświadczenie RODO",
+     "Karol Wieczorek",
+     "E-podpis",
+     "Podpisany"
+    ]
+   ],
+   "new": [
+    "Umowa zlecenia",
+    "Alicja Kubiak",
+    "E-podpis",
+    "Wysłany"
+   ],
+   "st0": "Wysłany",
+   "st1": "Podpisany",
+   "toast": "Podpisana umowa zapisana w teczce w enova365",
+   "toast_app": "enova365"
+  }
+ },
+ "adobe-sign": {
+  "name": "Adobe Acrobat Sign",
+  "cat": "docs",
+  "what": "Usługa podpisu elektronicznego Adobe, połączona z Acrobatem i Microsoft 365. Integracje działają przez Acrobat Sign REST API (OAuth 2.0) i webhooki.",
+  "benefits": [
+   "Umowy wychodzą do podpisu z CRM lub sklepu, bez ręcznego wgrywania PDF-ów.",
+   "Formularz na stronie: klient wpisuje dane i podpisuje dokument w jednym kroku.",
+   "Podpisane umowy i dane z pól wracają do Twoich systemów od razu po podpisie."
+  ],
+  "how": [
+   "Rejestrujemy aplikację API w Acrobat Sign i łączymy ją przez OAuth 2.0 z wąskimi zakresami.",
+   "Przygotowujemy szablony w bibliotece z polami do podpisu i danych z integracji.",
+   "Rejestrujemy webhooki, które przekazują statusy umów do CRM i archiwum."
+  ],
+  "flow": [
+   "Klient akceptuje ofertę w HubSpot",
+   "Umowa z szablonu wychodzi z Acrobat Sign",
+   "Klient podpisuje ją na telefonie",
+   "PDF trafia do Dropboxa, handlowiec dostaje powiadomienie"
+  ],
+  "related": [
+   "docusign",
+   "sharepoint",
+   "microsoft-teams"
+  ],
+  "lead": "Łączymy Acrobat Sign z CRM, stroną i archiwum: umowy i formularze wychodzą do podpisu z danymi klienta, a podpisane dokumenty oraz wpisane w nich dane wracają do Twoich systemów.",
+  "uses": [
+   {
+    "t": "Wysyłka do wielu odbiorców",
+    "d": "Ten sam dokument, np. zmiana regulaminu, wychodzi do wielu osób naraz, a każda podpisuje własną kopię."
+   },
+   {
+    "t": "Podpis z Microsoft 365",
+    "d": "Zespół wysyła dokumenty do podpisu z Outlooka, Teams lub SharePoint dzięki aplikacjom Acrobat Sign dla Microsoft 365."
+   },
+   {
+    "t": "Akceptacja przed wysyłką",
+    "d": "Umowa z niestandardowym rabatem najpierw trafia do kierownika, a dopiero po jego zgodzie do klienta."
+   },
+   {
+    "t": "Załączniki od podpisującego",
+    "d": "Klient przy podpisie dołącza pełnomocnictwo lub certyfikat, a plik trafia do jego folderu."
+   },
+   {
+    "t": "Dane z pól do arkusza",
+    "d": "Wartości wpisane w polach, np. NIP i adres dostawy, trafiają do arkusza lub CRM bez przepisywania."
+   },
+   {
+    "t": "Podpis cyfrowy z certyfikatem",
+    "d": "Gdy dokument wymaga podpisu kwalifikowanego, Acrobat Sign korzysta z certyfikatów dostawców usług zaufania."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan Acrobat Sign jest potrzebny?",
+    "a": "Dostęp do API i webhooków zależy od planu Acrobat Sign, dlatego sprawdzamy go na samym początku. Plan opłacasz bezpośrednio w Adobe, a koszt integracji zależy od liczby szablonów i systemów. Wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do konta Adobe?",
+    "a": "Aplikacja łączy się przez OAuth 2.0 tylko z potrzebnymi zakresami, np. wysyłką i odczytem umów. Adres webhooka przed uruchomieniem musi się potwierdzić zgodnie z wymaganiami Adobe. Administrator może w każdej chwili cofnąć dostęp aplikacji."
+   },
+   {
+    "q": "Czy możemy dalej wysyłać umowy z Acrobata?",
+    "a": "Tak. Zespół dalej korzysta z Acrobata i panelu Acrobat Sign. Integracja przejmuje powtarzalne wysyłki i zapis wyników, a umowy wysłane ręcznie także mogą trafiać do archiwum."
+   },
+   {
+    "q": "Gdzie przechowywane są podpisane dokumenty?",
+    "a": "W Acrobat Sign i dodatkowo tam, gdzie ustalimy: w SharePoint, na Dysku Google, w Dropboxie lub w Twoim systemie. Do archiwum zapisujemy PDF razem z raportem historii podpisów, przydatnym przy weryfikacji."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Umowy w toku",
+   "cols": [
+    "Umowa",
+    "Odbiorca",
+    "Termin",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Umowa najmu",
+     "Krzysztof Dudek",
+     "14.12",
+     "Podpisana"
+    ],
+    [
+     "Zgoda marketing",
+     "Natalia Pawlak",
+     "15.12",
+     "Podpisana"
+    ],
+    [
+     "Oferta 2027",
+     "Robert Sikora",
+     "18.12",
+     "W podpisie"
+    ]
+   ],
+   "new": [
+    "Umowa partnerska",
+    "Beata Grabowska",
+    "21.12",
+    "Wysłana"
+   ],
+   "st0": "Wysłana",
+   "st1": "Podpisana",
+   "toast": "NIP i adres z formularza zapisane w HubSpot",
+   "toast_app": "hubspot"
+  }
+ },
+ "dropbox": {
+  "name": "Dropbox",
+  "cat": "docs",
+  "what": "Chmura do przechowywania i udostępniania plików. Dropbox API v2 (OAuth 2.0) pozwala zapisywać pliki, tworzyć foldery i linki, a webhooki informują o zmianach.",
+  "benefits": [
+   "Pliki od klientów i podwykonawców trafiają do właściwych folderów, bez wysyłania e-mailem.",
+   "Foldery projektów powstają same, zawsze z tą samą strukturą i nazwami.",
+   "Zespół dostaje powiadomienie, gdy w folderze pojawi się nowy plik do sprawdzenia."
+  ],
+  "how": [
+   "Tworzymy aplikację Dropbox z wąskimi uprawnieniami, gdy to możliwe tylko do jednego folderu.",
+   "Łączymy ją przez OAuth 2.0 z Dropbox API v2: pliki, foldery i linki.",
+   "Zmiany odbieramy webhookami i listą zmian, żeby nie przetworzyć pliku dwa razy."
+  ],
+  "flow": [
+   "Klient podpisuje umowę w DocuSign",
+   "W Dropboxie powstaje folder projektu",
+   "Klient dostaje prośbę o przesłanie plików",
+   "Nowe pliki widzi zespół na Slacku"
+  ],
+  "related": [
+   "onedrive",
+   "google-docs",
+   "docusign"
+  ],
+  "lead": "Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.",
+  "uses": [
+   {
+    "t": "Prośba o pliki bez konta",
+    "d": "Klient przesyła zdjęcia lub dokumenty przez prośbę o plik (file request), nawet jeśli nie ma konta Dropbox."
+   },
+   {
+    "t": "Linki z datą ważności",
+    "d": "Materiały dla klienta udostępniamy linkiem, który wygasa w ustalonym dniu, a jeśli plan na to pozwala, także z hasłem."
+   },
+   {
+    "t": "Porządek w nazwach plików",
+    "d": "Pliki z aparatu i telefonu dostają nazwy według wzoru: klient, data, etap, więc łatwo je znaleźć."
+   },
+   {
+    "t": "Archiwum zamkniętych projektów",
+    "d": "Po zamknięciu projektu pliki przenoszą się do archiwum z ograniczonym dostępem, a folder roboczy znika z listy zespołu."
+   },
+   {
+    "t": "Odczyt dokumentów przez AI",
+    "d": "Faktury i protokoły z wybranego folderu AI odczytuje i zamienia na dane w arkuszu lub CRM."
+   },
+   {
+    "t": "Załączniki z poczty w folderze",
+    "d": "Załączniki z e-maili od klienta zapisują się w jego folderze w Dropboxie, a nie tylko w skrzynce jednej osoby."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja ma dostęp do całego naszego Dropboxa?",
+    "a": "Nie musi. Aplikację tworzymy z dostępem tylko do jej folderu albo z wąskimi zakresami uprawnień. W planach dla zespołów administrator widzi połączone aplikacje i może w każdej chwili odebrać im dostęp."
+   },
+   {
+    "q": "Czy potrzebujemy płatnego planu Dropbox?",
+    "a": "API działa także na kontach bezpłatnych, ale do pracy firmy zwykle potrzebny jest plan dla zespołów: więcej miejsca, foldery zespołowe i kontrola udostępniania. Plan opłacasz bezpośrednio w Dropbox, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co z plikami, gdy pracownik odchodzi z firmy?",
+    "a": "W planie dla zespołów pliki z folderów zespołowych zostają w firmie, a administrator może przekazać zawartość konta pracownika innej osobie. Integracje łączymy z kontem firmowym, a nie prywatnym."
+   },
+   {
+    "q": "Jak chronicie dostęp i treść plików?",
+    "a": "Tokeny OAuth przechowujemy zaszyfrowane i odświeżamy automatycznie. Każde powiadomienie webhook weryfikujemy podpisem, a do treści plików sięgamy tylko wtedy, gdy wymaga tego zadanie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Projekty / Grudzień 2026",
+   "cols": [
+    "Plik",
+    "Od",
+    "Dodano",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Rzut_parteru.pdf",
+     "Biuro",
+     "07.12 08:40",
+     "Sprawdzony"
+    ],
+    [
+     "Elewacja_foto.zip",
+     "Ekipa 1",
+     "08.12 16:15",
+     "Sprawdzony"
+    ],
+    [
+     "Kosztorys_v2.xlsx",
+     "K. Nowak",
+     "09.12 12:02",
+     "Do poprawy"
+    ]
+   ],
+   "new": [
+    "Pomiary_Lis.pdf",
+    "Klient",
+    "10.12 10:05",
+    "Nowy"
+   ],
+   "st0": "Nowy",
+   "st1": "Sprawdzony",
+   "toast": "Kierownik projektu dostał plik na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "onedrive": {
+  "name": "OneDrive",
+  "cat": "docs",
+  "what": "Dysk w chmurze Microsoft 365 na pliki pracowników. Systemy łączą się z nim przez Microsoft Graph, a subskrypcje Graph informują o nowych i zmienionych plikach.",
+  "benefits": [
+   "Dokumenty z CRM, sklepu i poczty zapisują się w OneDrive według ustalonej struktury.",
+   "Pliki od klientów trafiają do właściwego folderu, a zespół od razu je widzi.",
+   "Linki dla klientów wygasają same, więc dostęp nie zostaje otwarty na zawsze."
+  ],
+  "how": [
+   "Rejestrujemy aplikację w Microsoft Entra ID z minimalnymi uprawnieniami do plików.",
+   "Łączymy się przez Microsoft Graph: zapis plików, foldery, linki i uprawnienia.",
+   "Zmiany odbieramy przez subskrypcje Graph i zapytania delta, bez przeszukiwania całego dysku."
+  ],
+  "flow": [
+   "Firma składa zamówienie w WooCommerce",
+   "Faktura z Fakturowni zapisuje się jako PDF",
+   "Plik trafia do folderu klienta w OneDrive",
+   "Księgowa dostaje link w Microsoft Teams"
+  ],
+  "related": [
+   "sharepoint",
+   "microsoft-excel",
+   "power-automate"
+  ],
+  "lead": "Integrujemy OneDrive przez Microsoft Graph: dokumenty z Twoich systemów zapisują się w ustalonych folderach, pliki od klientów trafiają na miejsce, a udostępnienia mają datę ważności.",
+  "uses": [
+   {
+    "t": "Skany i załączniki w sprawie",
+    "d": "Dokumenty zeskanowane w biurze lub przesłane e-mailem trafiają do folderu sprawy, z nazwą według wzoru."
+   },
+   {
+    "t": "Arkusz Excel jako źródło danych",
+    "d": "Plik Excel w OneDrive zasila raport lub stronę, a zmiany wprowadzone przez zespół od razu trafiają dalej."
+   },
+   {
+    "t": "Dokumenty z szablonu Worda",
+    "d": "Umowy i protokoły tworzą się z szablonu Worda z danymi klienta i zapisują w OneDrive jako DOCX lub PDF."
+   },
+   {
+    "t": "Przegląd udostępnień",
+    "d": "Zestawienie pokazuje, które pliki są udostępnione na zewnątrz, komu i do kiedy, więc łatwo zamknąć zbędny dostęp."
+   },
+   {
+    "t": "Notatki z nagrań spotkań",
+    "d": "Nagrania spotkań Teams zapisane w OneDrive AI zamienia na notatkę z ustaleniami i zadaniami."
+   },
+   {
+    "t": "Zdjęcia z telefonu ekipy",
+    "d": "Zdjęcia z budowy zrobione w aplikacji OneDrive trafiają do folderu zlecenia, a kierownik dostaje powiadomienie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja działa z prywatnym OneDrive?",
+    "a": "Projektujemy ją pod OneDrive dla firm w Microsoft 365, gdzie pliki i uprawnienia kontroluje administrator. Prywatne konta OneDrive też obsługują Microsoft Graph, ale do procesów firmy ich nie zalecamy."
+   },
+   {
+    "q": "OneDrive czy SharePoint?",
+    "a": "OneDrive to pliki konkretnej osoby, SharePoint to pliki zespołu i firmy. Dokumenty, które mają zostać w firmie po odejściu pracownika, zapisujemy w bibliotece SharePoint, a OneDrive zostawiamy na pliki robocze."
+   },
+   {
+    "q": "Czego potrzebujecie od naszego administratora?",
+    "a": "Zgody administratora na aplikację w Microsoft Entra ID, listy kont lub folderów objętych integracją oraz informacji o zasadach udostępniania plików na zewnątrz w Twojej organizacji."
+   },
+   {
+    "q": "Jak chronione są pliki klientów?",
+    "a": "Pliki zostają w Microsoft 365, w Twojej dzierżawie. Aplikacja ma tylko potrzebne uprawnienia, a linki zewnętrzne tworzymy z datą ważności. Gdy treść trafia do AI, wysyłamy wyłącznie potrzebne fragmenty."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Klienci / Faktury 2026",
+   "cols": [
+    "Plik",
+    "Klient",
+    "Zmiana",
+    "Udostępnienie"
+   ],
+   "rows": [
+    [
+     "FV_412_2026.pdf",
+     "Adam Nowak",
+     "07.12 09:10",
+     "Link wysłany"
+    ],
+    [
+     "FV_413_2026.pdf",
+     "Ewa Kubiak",
+     "08.12 13:45",
+     "Link wysłany"
+    ],
+    [
+     "Protokół_C7.docx",
+     "Jan Wrona",
+     "09.12 15:20",
+     "Tylko zespół"
+    ]
+   ],
+   "new": [
+    "FV_414_2026.pdf",
+    "Ola Malinowska",
+    "10.12 10:30",
+    "Prywatny"
+   ],
+   "st0": "Prywatny",
+   "st1": "Link wysłany",
+   "toast": "Klient dostał link do faktury z datą ważności",
+   "toast_app": "outlook"
+  }
+ },
+ "sharepoint": {
+  "name": "SharePoint",
+  "cat": "docs",
+  "what": "Platforma Microsoft 365 do firmowych witryn, bibliotek dokumentów i list. Integracje działają przez Microsoft Graph, a uprawnienie Sites.Selected ogranicza aplikację do wskazanych witryn.",
+  "benefits": [
+   "Dokumenty z innych systemów trafiają do biblioteki z metadanymi: klient, typ, data.",
+   "Listy SharePoint działają jak prosta baza: zgłoszenia, wnioski, rejestr umów.",
+   "Pliki należą do firmy, a dostęp wynika z ról w zespole, nie z pojedynczych udostępnień."
+  ],
+  "how": [
+   "Rejestrujemy aplikację w Microsoft Entra ID z dostępem tylko do wybranych witryn (Sites.Selected).",
+   "Projektujemy biblioteki i listy: metadane, typy zawartości i wersjonowanie.",
+   "Łączymy je przez Microsoft Graph, a zmiany na listach odbieramy webhookami."
+  ],
+  "flow": [
+   "Klient podpisuje umowę w DocuSign",
+   "PDF trafia do biblioteki „Umowy” z metadanymi",
+   "Rejestr umów na liście SharePoint się uzupełnia",
+   "Przed końcem umowy opiekun dostaje przypomnienie"
+  ],
+  "related": [
+   "onedrive",
+   "power-automate",
+   "microsoft-teams"
+  ],
+  "lead": "Porządkujemy SharePoint pod procesy firmy: dokumenty z Twoich systemów trafiają do bibliotek z metadanymi, listy zastępują rozproszone arkusze, a dostęp wynika z ról w zespole.",
+  "uses": [
+   {
+    "t": "Rejestr umów z terminami",
+    "d": "Lista umów z datą końca i okresem wypowiedzenia przypomina opiekunowi o terminie, zanim minie."
+   },
+   {
+    "t": "Wnioski z akceptacją",
+    "d": "Wniosek o zakup lub urlop trafia na listę, przechodzi akceptację w Teams, a decyzja zapisuje się przy wniosku."
+   },
+   {
+    "t": "Wyszukiwanie po metadanych",
+    "d": "Dokument znajdziesz po kliencie, typie i dacie, bez pamiętania nazwy pliku i folderu."
+   },
+   {
+    "t": "Baza wiedzy dla asystenta AI",
+    "d": "Procedury z wybranej biblioteki zasilają asystenta, który odpowiada zespołowi ze wskazaniem dokumentu źródłowego."
+   },
+   {
+    "t": "Wersje i historia zmian",
+    "d": "Każda zmiana dokumentu zapisuje nową wersję, więc łatwo wrócić do wcześniejszej i sprawdzić, kto ją wprowadził."
+   },
+   {
+    "t": "Przestrzeń dla partnera",
+    "d": "Witryna z dostępem gościa pokazuje podwykonawcy tylko jego dokumenty, a dostęp kończy się razem ze współpracą."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy aplikacja zobaczy wszystkie witryny w firmie?",
+    "a": "Nie. Używamy uprawnienia Sites.Selected, a administrator nadaje aplikacji dostęp tylko do konkretnych witryn. Bez tego aplikacja nie widzi żadnej z nich. Zgodę można w każdej chwili cofnąć."
+   },
+   {
+    "q": "Czy musimy od razu przenieść wszystkie pliki?",
+    "a": "Nie. Zaczynamy od procesów, w których porządek daje najwięcej, i przenosimy powiązane pliki, nadając im metadane. Przed przełączeniem porównujemy liczbę plików w starym i nowym miejscu, żeby nic nie zginęło."
+   },
+   {
+    "q": "Czy zespół musi uczyć się nowego narzędzia?",
+    "a": "Niewiele. Biblioteki SharePoint można synchronizować z Eksploratorem plików i otwierać w Teams, więc zespół pracuje w znanym otoczeniu. Pokazujemy tylko, jak uzupełniać metadane tam, gdzie nie robi tego integracja."
+   },
+   {
+    "q": "Kto płaci za SharePoint i ile kosztuje integracja?",
+    "a": "SharePoint jest częścią większości planów Microsoft 365 dla firm, opłacanych bezpośrednio w Microsoft. Koszt integracji zależy od liczby bibliotek, list i procesów. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Biblioteka · Umowy",
+   "cols": [
+    "Dokument",
+    "Klient",
+    "Koniec umowy",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Umowa_serwis.pdf",
+     "Jan Kaczmarek",
+     "31.03.2027",
+     "Aktywna"
+    ],
+    [
+     "Umowa_najem.pdf",
+     "Iwona Kot",
+     "30.06.2027",
+     "Aktywna"
+    ],
+    [
+     "Aneks_2.pdf",
+     "Piotr Duda",
+     "15.01.2027",
+     "Do odnowienia"
+    ]
+   ],
+   "new": [
+    "Umowa_wdroż.pdf",
+    "Ewa Sowa",
+    "31.12.2027",
+    "Bez metadanych"
+   ],
+   "st0": "Bez metadanych",
+   "st1": "Aktywna",
+   "toast": "Opiekun dostał przypomnienie w Teams",
+   "toast_app": "microsoft-teams"
+  }
+ },
+ "google-docs": {
+  "name": "Google Docs",
+  "cat": "docs",
+  "what": "Edytor dokumentów Google do wspólnej pracy nad tekstem. Docs API wypełnia szablony danymi, a Drive API kopiuje dokumenty, nadaje uprawnienia i eksportuje je do PDF.",
+  "benefits": [
+   "Oferty, umowy i protokoły tworzą się z szablonu z danymi klienta, bez kopiowania.",
+   "Gotowy dokument trafia do folderu klienta jako plik Google Docs i PDF.",
+   "Zespół dalej poprawia treść w znanym edytorze, z komentarzami i historią zmian."
+  ],
+  "how": [
+   "Przygotowujemy szablon z polami, np. {{klient}} i {{kwota}}, razem z Twoim zespołem.",
+   "Łączymy się przez Docs API i Drive API kontem serwisowym lub przez OAuth.",
+   "Ustawiamy nazwy plików, folder, uprawnienia i eksport do PDF, potem testujemy."
+  ],
+  "flow": [
+   "Klient wybiera pakiet w formularzu",
+   "Oferta tworzy się z szablonu w Google Docs",
+   "PDF zapisuje się na Dysku Google",
+   "Klient dostaje ofertę e-mailem z Gmaila"
+  ],
+  "related": [
+   "drive",
+   "docusign",
+   "sheets"
+  ],
+  "lead": "Zamieniamy Google Docs w generator dokumentów: oferty, umowy i protokoły tworzą się z szablonów z danymi z CRM lub formularza, a gotowe pliki trafiają do klienta i archiwum.",
+  "uses": [
+   {
+    "t": "Tabela pozycji z zamówienia",
+    "d": "Pozycje oferty z cenami i sumą wstawiają się do tabeli w dokumencie, niezależnie od ich liczby."
+   },
+   {
+    "t": "Dokument prosto do podpisu",
+    "d": "Wygenerowana umowa od razu trafia do podpisu w DocuSign lub Autenti, bez ręcznego eksportu."
+   },
+   {
+    "t": "Notatka ze spotkania z AI",
+    "d": "Po spotkaniu AI tworzy w Google Docs notatkę z ustaleniami i zadaniami, gotową do poprawek zespołu."
+   },
+   {
+    "t": "Dwie wersje językowe",
+    "d": "Ten sam dokument w wersji polskiej i angielskiej, a integracja wybiera szablon według języka klienta."
+   },
+   {
+    "t": "Raport miesięczny z danych",
+    "d": "Liczby z arkusza lub bazy wstawiają się do szablonu raportu, który co miesiąc trafia do zarządu."
+   },
+   {
+    "t": "Porządek w uprawnieniach",
+    "d": "Dokument dla klienta dostaje dostęp tylko do komentowania, a wersje wewnętrzne zostają w zespole."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy szablon może przygotować ktoś z naszego zespołu?",
+    "a": "Tak. Szablon to zwykły dokument Google Docs z polami w podwójnych nawiasach klamrowych. Zespół zmienia treść i wygląd samodzielnie, a my dbamy o to, żeby pola zgadzały się z danymi."
+   },
+   {
+    "q": "Czy dokument może mieć zmienne fragmenty?",
+    "a": "Tak. Integracja może usuwać lub dodawać fragmenty zależnie od danych, np. klauzulę dla firm albo tabelę rabatów. Warunki ustalamy razem, żeby szablon był czytelny dla osoby, która go edytuje."
+   },
+   {
+    "q": "Gdzie zapisują się wygenerowane dokumenty?",
+    "a": "Na Twoim Dysku Google, najlepiej na dysku współdzielonym, żeby pliki należały do firmy. Integracja działa na koncie serwisowym z dostępem tylko do folderu szablonów i folderu docelowego."
+   },
+   {
+    "q": "Czy treść dokumentów trafia do AI?",
+    "a": "Tylko wtedy, gdy wymaga tego zadanie, np. notatka ze spotkania. Wypełnianie szablonu odbywa się bez AI, przez API Google. Gdy używamy AI, wysyłamy tylko potrzebne fragmenty, przez API dostawców, którzy domyślnie nie trenują modeli na tych danych."
+   }
+  ],
+  "scene_type": "ai",
+  "scene": {
+   "src": "Szablon: Oferta montażu",
+   "input": "Oferta nr {{numer}} z dnia {{data}} dla: {{klient}}. Zakres prac: {{zakres}}. Wartość prac: {{kwota}} zł netto. Termin realizacji ustalamy po oględzinach. Oferta ważna do {{ważna_do}}.",
+   "fields": [
+    {
+     "k": "{{numer}}",
+     "v": "OF/2026/118"
+    },
+    {
+     "k": "{{klient}}",
+     "v": "Katarzyna Michalska"
+    },
+    {
+     "k": "{{zakres}}",
+     "v": "Montaż klimatyzacji, 3 pokoje"
+    },
+    {
+     "k": "{{kwota}}",
+     "v": "14 600,00"
+    }
+   ],
+   "toast": "Oferta OF/2026/118 zapisana na Dysku jako PDF",
+   "toast_app": "drive"
+  }
+ },
+ "power-bi": {
+  "name": "Power BI",
+  "cat": "data",
+  "what": "Narzędzie Microsoft do raportów i pulpitów. Dane trafiają do niego przez konektory i lokalną bramę danych, a Power BI REST API odświeża modele i osadza raporty w aplikacjach.",
+  "benefits": [
+   "Sprzedaż, płatności i marketing w jednym raporcie zamiast w kilku eksportach.",
+   "Dane odświeżają się według harmonogramu, więc rano raport jest aktualny.",
+   "Każdy widzi swoje dane: handlowiec swój region, zarząd całość."
+  ],
+  "how": [
+   "Ustalamy z Tobą wskaźniki i źródła danych, zanim powstanie pierwszy wykres.",
+   "Łączymy źródła przez konektory, lokalną bramę danych lub bazę pośrednią, np. BigQuery.",
+   "Budujemy model i raport, ustawiamy odświeżanie i zabezpieczenia na poziomie wierszy (RLS)."
+  ],
+  "flow": [
+   "Zamówienia z Shopify spływają do bazy",
+   "Power BI odświeża model o 6:00",
+   "Raport pokazuje sprzedaż i marżę z poprzedniego dnia",
+   "Zarząd dostaje link w Microsoft Teams"
+  ],
+  "related": [
+   "microsoft-excel",
+   "bigquery",
+   "looker-studio"
+  ],
+  "lead": "Budujemy raporty Power BI na danych z Twoich systemów: sprzedaży, księgowości, CRM i marketingu. Dane odświeżają się same, a każda osoba widzi wskaźniki, za które odpowiada.",
+  "uses": [
+   {
+    "t": "Dane z programu w sieci firmy",
+    "d": "Lokalna brama danych łączy Power BI z bazą programu księgowego lub magazynowego na serwerze w biurze."
+   },
+   {
+    "t": "Raport w portalu klienta",
+    "d": "Wybrane raporty osadzamy w portalu lub aplikacji, z dostępem tylko do danych danego klienta."
+   },
+   {
+    "t": "Alert przy progu",
+    "d": "Gdy marża spadnie poniżej ustalonego progu albo zapas zbliży się do minimum, osoba odpowiedzialna dostaje powiadomienie."
+   },
+   {
+    "t": "Raport w kanale Teams",
+    "d": "Kluczowy raport przypięty jako karta w kanale Teams, więc zespół widzi liczby bez szukania linku."
+   },
+   {
+    "t": "Wiele źródeł w jednym modelu",
+    "d": "Zamówienia ze sklepu, koszty z księgowości i kampanie z Google Ads łączą się w jeden model z relacjami."
+   },
+   {
+    "t": "Subskrypcja raportu",
+    "d": "Wybrane osoby dostają e-mailem aktualny widok raportu w ustalony dzień i o ustalonej godzinie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie licencje Power BI są potrzebne?",
+    "a": "Do tworzenia i udostępniania raportów zwykle potrzebna jest licencja Power BI Pro dla autorów i odbiorców albo pojemność Premium lub Fabric. Wariant dobieramy do liczby osób. Licencje opłacasz bezpośrednio w Microsoft."
+   },
+   {
+    "q": "Jak często odświeżają się dane?",
+    "a": "W Power BI Pro odświeżanie można zaplanować do 8 razy dziennie, w wyższych planach częściej. Gdy potrzebne są dane prawie na żywo, używamy zapytań bezpośrednich do bazy (DirectQuery) albo wysyłamy dane przez API."
+   },
+   {
+    "q": "Czy Power BI połączy się z naszym programem lokalnym?",
+    "a": "Zwykle tak, przez lokalną bramę danych zainstalowaną na komputerze lub serwerze w firmie. Gdy baza programu nie jest dostępna, korzystamy z eksportów plików, które integracja regularnie przenosi do bazy pośredniej."
+   },
+   {
+    "q": "Kto ma dostęp do danych w raportach?",
+    "a": "Tylko osoby z Twojej organizacji, którym nadasz uprawnienia. Zabezpieczenia na poziomie wierszy ograniczają dane, np. do regionu handlowca, a dane logowania do źródeł przechowuje usługa Power BI, a nie my."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Obszar roboczy: Sprzedaż",
+   "cols": [
+    "Model",
+    "Źródło",
+    "Odświeżono",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Marketing",
+     "Google Ads",
+     "10.12 05:30",
+     "Gotowy"
+    ],
+    [
+     "Magazyn",
+     "BaseLinker",
+     "10.12 05:45",
+     "Gotowy"
+    ],
+    [
+     "Należności",
+     "Fakturownia",
+     "09.12 22:00",
+     "Gotowy"
+    ]
+   ],
+   "new": [
+    "Sprzedaż dzienna",
+    "BigQuery",
+    "10.12 06:00",
+    "Odświeżanie"
+   ],
+   "st0": "Odświeżanie",
+   "st1": "Gotowy",
+   "toast": "Raport sprzedaży gotowy, zarząd ma link w Teams",
+   "toast_app": "microsoft-teams"
+  }
+ },
+ "looker-studio": {
+  "name": "Looker Studio",
+  "cat": "data",
+  "what": "Bezpłatne narzędzie Google do raportów w przeglądarce. Ma wbudowane konektory do Google Analytics, Google Ads, Sheets i BigQuery, a inne źródła łączy przez konektory partnerów lub własne.",
+  "benefits": [
+   "Jeden link do raportu zamiast co tygodnia składanych zestawień.",
+   "Dane z reklam, strony i sprzedaży obok siebie, w jednym widoku.",
+   "Raport otwiera się w przeglądarce, bez instalowania programów i dodatkowych licencji."
+  ],
+  "how": [
+   "Ustalamy wskaźniki i odbiorców raportu, zanim wybierzemy wykresy.",
+   "Dane spoza Google przenosimy do Sheets lub BigQuery i łączymy wbudowanymi konektorami.",
+   "Budujemy raport z filtrami, ustawiamy uprawnienia i wysyłkę e-mailem."
+  ],
+  "flow": [
+   "Zamówienia z WooCommerce trafiają do BigQuery",
+   "Dane z Google Analytics dochodzą same",
+   "Raport łączy sprzedaż z kampaniami",
+   "W poniedziałek zespół dostaje raport e-mailem"
+  ],
+  "related": [
+   "google-analytics",
+   "bigquery",
+   "sheets"
+  ],
+  "lead": "Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.",
+  "uses": [
+   {
+    "t": "Koszt pozyskania klienta",
+    "d": "Koszty kampanii z Google Ads i Meta zestawione z zamówieniami ze sklepu pokazują, ile kosztuje jeden klient."
+   },
+   {
+    "t": "Wyniki Profilu Firmy w Google",
+    "d": "Wyświetlenia, telefony i prośby o trasę z Profilu Firmy w Google dla każdej lokalizacji na jednej stronie."
+   },
+   {
+    "t": "Filtry dla kierowników",
+    "d": "Kierownik wybiera region, okres i kanał, a wykresy przeliczają się bez zamawiania nowego zestawienia."
+   },
+   {
+    "t": "Konektor do Twojego systemu",
+    "d": "Gdy system nie ma gotowego konektora, piszemy własny w Apps Script, który pobiera dane przez API."
+   },
+   {
+    "t": "Dane z Search Console",
+    "d": "Frazy, kliknięcia i pozycje z Google Search Console pokazują, które strony przyprowadzają klientów z wyszukiwarki."
+   },
+   {
+    "t": "Porównanie z poprzednim okresem",
+    "d": "Każdy wskaźnik pokazuje zmianę względem poprzedniego okresu, więc spadek widać od razu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Looker Studio jest płatne?",
+    "a": "Podstawowa wersja jest bezpłatna. Płatna wersja Looker Studio Pro dodaje m.in. zarządzanie raportami w zespole i wsparcie Google. Płatne bywają też konektory partnerów oraz BigQuery przy dużych danych, opłacane bezpośrednio u dostawców."
+   },
+   {
+    "q": "Jak często odświeżają się dane?",
+    "a": "Looker Studio pobiera dane ze źródła z częstotliwością odświeżania ustawioną dla każdego źródła danych. Dobieramy ją do potrzeb raportu i kosztów zapytań, a w raporcie pokazujemy datę ostatnich danych."
+   },
+   {
+    "q": "Kto widzi dane w raporcie?",
+    "a": "Raport udostępniasz jak plik Google: konkretnym osobom, grupie lub domenie firmy. Ustawiamy też, czy dane są pobierane z uprawnieniami właściciela, czy osoby oglądającej, co pozwala ograniczyć dostęp do źródeł."
+   },
+   {
+    "q": "Co z danymi z narzędzi spoza Google?",
+    "a": "Przenosimy je do Google Sheets lub BigQuery automatyzacją albo używamy konektora partnera. Przy większych ilościach danych lepsza jest baza BigQuery, bo raport działa szybciej, a historia zostaje zachowana."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Źródła danych raportu",
+   "cols": [
+    "Źródło",
+    "Konektor",
+    "Aktualizacja",
+    "Status"
+   ],
+   "rows": [
+    [
+     "GA4 – sklep",
+     "Google Analytics",
+     "10.12 07:00",
+     "Aktualne"
+    ],
+    [
+     "Kampanie",
+     "Google Ads",
+     "10.12 07:00",
+     "Aktualne"
+    ],
+    [
+     "Leady",
+     "Google Sheets",
+     "10.12 06:45",
+     "Aktualne"
+    ]
+   ],
+   "new": [
+    "Zamówienia",
+    "BigQuery",
+    "10.12 07:15",
+    "Łączenie"
+   ],
+   "st0": "Łączenie",
+   "st1": "Aktualne",
+   "toast": "Raport tygodniowy wysłany e-mailem do zespołu",
+   "toast_app": "gmail"
+  }
+ },
+ "microsoft-excel": {
+  "name": "Microsoft Excel",
+  "cat": "data",
+  "what": "Arkusz kalkulacyjny Microsoft 365. Pliki w OneDrive lub SharePoint obsługujemy przez Microsoft Graph (Excel API) albo Office Scripts uruchamiane w Power Automate.",
+  "benefits": [
+   "Zamówienia, leady i płatności dopisują się do tabeli w Excelu bez przepisywania.",
+   "Zespół dalej pracuje w Excelu, który zna, tylko na aktualnych danych.",
+   "Dane z arkusza, np. cennik, zasilają sklep, stronę i oferty."
+  ],
+  "how": [
+   "Przenosimy plik do OneDrive lub SharePoint i zamieniamy zakresy danych w tabele.",
+   "Łączymy się przez Microsoft Graph z aplikacją zarejestrowaną w Microsoft Entra ID.",
+   "Złożone operacje zapisujemy jako Office Scripts uruchamiane z Power Automate."
+  ],
+  "flow": [
+   "Nowe zamówienie w sklepie na Shoperze",
+   "Wiersz dopisuje się do tabeli w Excelu",
+   "Formuły liczą marżę i termin wysyłki",
+   "Magazyn dostaje listę w Microsoft Teams"
+  ],
+  "related": [
+   "onedrive",
+   "power-automate",
+   "power-bi"
+  ],
+  "lead": "Łączymy Excel z Twoimi systemami przez Microsoft 365: dane dopisują się do tabel same, raporty liczą się na aktualnych liczbach, a zespół pracuje w arkuszach, które już zna.",
+  "uses": [
+   {
+    "t": "Cennik dla sklepu i ofert",
+    "d": "Ceny zmieniasz w tabeli Excela, a sklep, oferty i asystent AI korzystają z aktualnej wersji."
+   },
+   {
+    "t": "Zestawienie dla księgowości",
+    "d": "Na koniec miesiąca plik z fakturami kosztowymi i płatnościami jest gotowy dla biura rachunkowego."
+   },
+   {
+    "t": "Pliki od dostawców w jednej tabeli",
+    "d": "Pliki CSV i XLSX od dostawców trafiają do jednej tabeli w ujednoliconym układzie, bez ręcznego wklejania."
+   },
+   {
+    "t": "Kalkulator wyceny",
+    "d": "Formuły w Excelu liczą wycenę z parametrów zapytania, a gotowa kwota trafia do oferty."
+   },
+   {
+    "t": "Dane łączone w Power Query",
+    "d": "Power Query łączy dane z kilku plików i tabel, a odświeżony wynik zasila wykresy lub Power BI."
+   },
+   {
+    "t": "Grafik zespołu",
+    "d": "Grafik prowadzony w Excelu wysyła pracownikom plan na kolejny dzień w Teams lub SMS-em."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja działa z plikiem na naszym komputerze?",
+    "a": "Nie bezpośrednio. Microsoft Graph obsługuje pliki w OneDrive i SharePoint, dlatego przenosimy tam arkusz, a zespół otwiera go jak dotąd, w Excelu na komputerze lub w przeglądarce."
+   },
+   {
+    "q": "Czy kilka osób może pracować w pliku jednocześnie?",
+    "a": "Tak, Excel w Microsoft 365 pozwala na współedycję. Ustalamy, które kolumny wypełnia integracja, a które ludzie, i chronimy te pierwsze przed przypadkową zmianą."
+   },
+   {
+    "q": "Jakie pliki obsługuje Excel API?",
+    "a": "Pliki w formacie .xlsx. Starsze pliki .xls przed integracją zamieniamy na nowy format, a zadania z makr VBA zwykle przenosimy do Office Scripts, które działają w chmurze."
+   },
+   {
+    "q": "Kiedy Excel przestaje wystarczać?",
+    "a": "Gdy wierszy są setki tysięcy, plik edytuje wiele osób naraz albo potrzebne są relacje między tabelami. Wtedy dane przenosimy do bazy, np. Supabase lub BigQuery, a Excel zostaje miejscem analiz."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zamówienia_2026.xlsx",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Faktura"
+   ],
+   "rows": [
+    [
+     "ZM/1184",
+     "Barbara Lis",
+     "1 240,00 zł",
+     "Wystawiona"
+    ],
+    [
+     "ZM/1185",
+     "Damian Krawczyk",
+     "389,90 zł",
+     "Wystawiona"
+    ],
+    [
+     "ZM/1186",
+     "Iga Pietrzak",
+     "2 015,50 zł",
+     "Korekta"
+    ]
+   ],
+   "new": [
+    "ZM/1187",
+    "Oskar Wróbel",
+    "764,00 zł",
+    "Brak"
+   ],
+   "st0": "Brak",
+   "st1": "Wystawiona",
+   "toast": "Faktura z Fakturowni dopisana do arkusza",
+   "toast_app": "fakturownia"
+  }
+ },
+ "google-analytics": {
+  "name": "Google Analytics",
+  "cat": "data",
+  "what": "Narzędzie Google do analizy ruchu na stronie i w aplikacji (GA4). Dane pobiera Data API, zdarzenia z serwera przyjmuje Measurement Protocol, a surowe dane trafiają do BigQuery.",
+  "benefits": [
+   "Zakupy potwierdzone przez bramkę płatności trafiają do GA4 z serwera, nie tylko z przeglądarki.",
+   "Widać, które kampanie i kanały przynoszą zapytania i sprzedaż, a nie tylko odwiedziny.",
+   "Dane z GA4 zasilają raporty razem z danymi z CRM i księgowości."
+  ],
+  "how": [
+   "Porządkujemy pomiar: zdarzenia, kluczowe zdarzenia i tryb uzyskiwania zgody (Consent Mode).",
+   "Zdarzenia z serwera, np. opłacone zamówienie, wysyłamy przez Measurement Protocol.",
+   "Dane pobieramy przez Data API lub z BigQuery i łączymy z resztą raportów."
+  ],
+  "flow": [
+   "Klient płaci w Przelewy24",
+   "Webhook potwierdza płatność na serwerze",
+   "Zdarzenie zakupu trafia do Google Analytics",
+   "Raport w Looker Studio pokazuje źródło sprzedaży"
+  ],
+  "related": [
+   "looker-studio",
+   "bigquery",
+   "google-business"
+  ],
+  "lead": "Porządkujemy pomiar w Google Analytics 4 i łączymy go z Twoimi systemami: zakupy i zapytania trafiają do GA4 z serwera, a dane wracają do raportów obok wyników z CRM i sprzedaży.",
+  "uses": [
+   {
+    "t": "Leady z formularzy i czatu",
+    "d": "Wysłany formularz, rozmowa z asystentem i kliknięcie w numer telefonu są mierzone jako kluczowe zdarzenia."
+   },
+   {
+    "t": "Status leada z CRM",
+    "d": "Gdy lead w CRM staje się klientem, zdarzenie trafia do GA4, więc kampanie ocenisz po sprzedaży."
+   },
+   {
+    "t": "Zgody połączone z pomiarem",
+    "d": "Baner zgód połączony z Consent Mode przekazuje Google decyzję użytkownika, a pomiar ją respektuje."
+   },
+   {
+    "t": "Pełne dane w BigQuery",
+    "d": "Eksport do BigQuery zapisuje każde zdarzenie, więc analizy nie zależą od próbkowania ani okresu przechowywania danych w GA4."
+   },
+   {
+    "t": "Alert przy spadku ruchu",
+    "d": "Gdy liczba sesji lub zakupów nagle spada, np. po zmianie na stronie, zespół dostaje powiadomienie."
+   },
+   {
+    "t": "Zwroty w raportach",
+    "d": "Zwrot zamówienia wysyłamy do GA4 jako zdarzenie refund, więc przychód w raportach jest bliższy rzeczywistemu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy pomiar jest zgodny z RODO?",
+    "a": "Pomiar opieramy na zgodach z banera i trybie Consent Mode, który przekazuje Google decyzję użytkownika. Nie wysyłamy do GA4 danych pozwalających zidentyfikować osobę, np. e-maili czy numerów telefonów, czego wymagają też zasady Google."
+   },
+   {
+    "q": "Czy GA4 jest płatne?",
+    "a": "Standardowa wersja GA4 jest bezpłatna, także z eksportem do BigQuery. Opłaty za BigQuery zależą od ilości danych i zapytań i płacisz je bezpośrednio w Google Cloud. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Dlaczego liczby w GA4 różnią się od sklepu?",
+    "a": "Część osób nie zgadza się na pomiar, blokuje skrypty albo wraca z bramki płatności inną drogą. Zdarzenia z serwera zmniejszają tę różnicę, ale pełną listę zamówień ma zawsze sklep, dlatego raporty sprzedaży opieramy na jego danych."
+   },
+   {
+    "q": "Jakiego dostępu potrzebujecie?",
+    "a": "Roli z uprawnieniami do edycji w usłudze GA4 oraz klucza Measurement Protocol, który tworzymy w ustawieniach strumienia danych. Dostęp możesz w każdej chwili odebrać w panelu administracyjnym GA4."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zakupy z serwera",
+   "cols": [
+    "Zamówienie",
+    "Źródło/medium",
+    "Wartość",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#5521",
+     "google / cpc",
+     "349,00 zł",
+     "Zarejestrowany"
+    ],
+    [
+     "#5522",
+     "newsletter / email",
+     "1 190,00 zł",
+     "Zarejestrowany"
+    ],
+    [
+     "#5523",
+     "(direct)",
+     "219,00 zł",
+     "Zwrot"
+    ]
+   ],
+   "new": [
+    "#5524",
+    "google / organic",
+    "658,00 zł",
+    "Wysyłanie"
+   ],
+   "st0": "Wysyłanie",
+   "st1": "Zarejestrowany",
+   "toast": "Zakup #5524 widoczny w raporcie Looker Studio",
+   "toast_app": "looker-studio"
+  }
+ },
+ "bigquery": {
+  "name": "BigQuery",
+  "cat": "data",
+  "what": "Hurtownia danych Google Cloud do analiz w SQL na dużych zbiorach. Dane ładujemy przez BigQuery API lub Data Transfer Service, a GA4 eksportuje je tam bezpośrednio.",
+  "benefits": [
+   "Dane ze sklepu, CRM, reklam i księgowości w jednym miejscu, z pełną historią.",
+   "Raporty w Looker Studio lub Power BI działają szybko także na milionach wierszy.",
+   "Płacisz za przechowywane i przetwarzane dane, a nie za serwer, który stoi bezczynnie."
+  ],
+  "how": [
+   "Zakładamy projekt Google Cloud z danymi w UE, np. w Warszawie, i kontem serwisowym o wąskich rolach.",
+   "Ładujemy dane przez API, z plików lub z gotowych transferów Google.",
+   "Projektujemy tabele z partycjami i widoki pod raporty, żeby zapytania były szybkie i oszczędne."
+  ],
+  "flow": [
+   "Zamówienia z BaseLinkera co godzinę",
+   "Dane trafiają do tabeli w BigQuery",
+   "Widok łączy je z kosztami z Google Ads",
+   "Power BI pokazuje marżę według kanału"
+  ],
+  "related": [
+   "looker-studio",
+   "google-analytics",
+   "power-bi"
+  ],
+  "lead": "Budujemy w BigQuery jedno źródło danych dla firmy: zamówienia, klienci, kampanie i koszty spływają z Twoich systemów do tabel, z których korzystają raporty, analizy i AI.",
+  "uses": [
+   {
+    "t": "Pełne dane z GA4",
+    "d": "Eksport GA4 zapisuje każde zdarzenie ze strony, więc łączysz zachowanie klientów z zamówieniami i zwrotami."
+   },
+   {
+    "t": "Historia, której nie ma w systemach",
+    "d": "Codzienne kopie stanów, cen i statusów pozwalają sprawdzić, jak dane wyglądały miesiąc czy rok temu."
+   },
+   {
+    "t": "Prognozy w SQL",
+    "d": "BigQuery ML pozwala zbudować prostą prognozę sprzedaży lub segmentację klientów bezpośrednio w SQL."
+   },
+   {
+    "t": "Kontrola kosztów zapytań",
+    "d": "Limity zapytań, partycje i widoki zmaterializowane pilnują, żeby raporty nie skanowały całych tabel."
+   },
+   {
+    "t": "Dane dla asystenta AI",
+    "d": "Asystent AI odpowiada na pytania o sprzedaż na podstawie przygotowanych widoków, bez dostępu do danych osobowych."
+   },
+   {
+    "t": "Kilka sklepów w jednej tabeli",
+    "d": "Zamówienia z kilku sklepów i marketplace'ów trafiają do jednej tabeli w ujednoliconym układzie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ile kosztuje BigQuery?",
+    "a": "Opłaty zależą od ilości przechowywanych danych i danych przetworzonych przez zapytania. Co miesiąc pierwszy 1 TiB zapytań i 10 GiB przechowywania jest bezpłatny. Opłaty płacisz bezpośrednio w Google Cloud, a koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Gdzie są przechowywane dane?",
+    "a": "W lokalizacji, którą wybieramy przy tworzeniu zbioru danych, np. w Warszawie lub w regionie wielokrotnym UE. Dostęp nadajemy rolami IAM konkretnym osobom i kontom serwisowym, a nie całej organizacji."
+   },
+   {
+    "q": "Czy potrzebujemy własnego analityka?",
+    "a": "Nie na start. Przygotowujemy tabele i widoki pod konkretne raporty i dokumentujemy je, żeby kolejne pytania można było zadać w Looker Studio lub Power BI bez pisania SQL."
+   },
+   {
+    "q": "Jak dbacie o dane osobowe?",
+    "a": "Do hurtowni przenosimy tylko potrzebne pola, a dane identyfikujące klienta oddzielamy lub pseudonimizujemy. Dostęp do tabel z danymi osobowymi ma wąska grupa, a pozostali pracują na widokach bez nich."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zadania ładowania danych",
+   "cols": [
+    "Tabela",
+    "Źródło",
+    "Wiersze",
+    "Status"
+   ],
+   "rows": [
+    [
+     "orders",
+     "BaseLinker",
+     "1 284",
+     "Zakończone"
+    ],
+    [
+     "ga4_events",
+     "Google Analytics",
+     "48 912",
+     "Zakończone"
+    ],
+    [
+     "ads_costs",
+     "Google Ads",
+     "312",
+     "Zakończone"
+    ]
+   ],
+   "new": [
+    "invoices",
+    "Fakturownia",
+    "96",
+    "W toku"
+   ],
+   "st0": "W toku",
+   "st1": "Zakończone",
+   "toast": "Model w Power BI odświeżony na nowych danych",
+   "toast_app": "power-bi"
+  }
+ },
+ "booksy": {
+  "name": "Booksy",
+  "cat": "book",
+  "what": "Aplikacja do rezerwacji wizyt w salonach beauty, barbershopach i gabinetach. Booksy nie udostępnia salonom otwartego API, więc korzystamy z tego, co oferuje: linków i widżetu rezerwacji, Reserve with Google i eksportu raportów.",
+  "benefits": [
+   "Klienci ze strony, Instagrama, WhatsAppa i Google trafiają prosto do rezerwacji w Booksy.",
+   "Asystent AI odpowiada na pytania o usługi i ceny, a do rezerwacji podaje link do Booksy.",
+   "Wyniki z raportów Booksy trafiają do arkusza obok danych z innych kanałów."
+  ],
+  "how": [
+   "Sprawdzamy, co daje Twoje konto Booksy: linki, widżet, Reserve with Google i raporty.",
+   "Podpinamy rezerwację w Booksy pod stronę, profil w Google, Instagram i asystenta AI.",
+   "Raporty pobrane z panelu Booksy automatycznie wczytujemy do Google Sheets."
+  ],
+  "flow": [
+   "Klientka pyta na Instagramie o wolny termin",
+   "Asystent podaje cenę i link do rezerwacji w Booksy",
+   "Klientka rezerwuje wizytę w Booksy",
+   "Booksy wysyła jej przypomnienie przed wizytą"
+  ],
+  "related": [
+   "instagram",
+   "google-business",
+   "whatsapp"
+  ],
+  "lead": "Łączymy Booksy z resztą Twojej komunikacji: strona, Instagram, WhatsApp i profil w Google prowadzą prosto do rezerwacji, a asystent AI odpowiada na pytania i kieruje klientów do właściwej usługi.",
+  "uses": [
+   {
+    "t": "Właściwa usługa w rozmowie",
+    "d": "Asystent rozpoznaje, o jaką usługę pyta klient, i podaje jej cenę, czas trwania oraz link do rezerwacji w Booksy."
+   },
+   {
+    "t": "Rezerwacja z Google",
+    "d": "Po włączeniu Reserve with Google w Booksy przycisk rezerwacji pojawia się w Twoim profilu w Wyszukiwarce i Mapach."
+   },
+   {
+    "t": "Przycisk na stronie",
+    "d": "Przycisk lub widżet rezerwacji Booksy umieszczamy na stronie w miejscach, w których klienci podejmują decyzję."
+   },
+   {
+    "t": "Odpowiedzi po godzinach",
+    "d": "Wieczorem asystent odpowiada na pytania o dojazd, parking i przygotowanie do zabiegu, a rezerwację kieruje do Booksy."
+   },
+   {
+    "t": "Sprawy spoza kalendarza",
+    "d": "Pytania o vouchery, usługi dla grup czy współpracę trafiają do zespołu z pełną treścią rozmowy."
+   },
+   {
+    "t": "Ceny zgodne z Booksy",
+    "d": "Asystent korzysta z cennika uzgodnionego z Twoją ofertą w Booksy, więc klient dostaje w czacie te same ceny."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Booksy ma API, z którym można się połączyć?",
+    "a": "Booksy nie udostępnia salonom otwartego API do samodzielnych integracji. Dlatego korzystamy z tego, co daje Twoje konto: linków i widżetu rezerwacji, Reserve with Google oraz eksportu raportów. Jeśli Booksy otworzy dostęp, rozszerzymy integrację."
+   },
+   {
+    "q": "Czy asystent może sam zarezerwować wizytę w Booksy?",
+    "a": "Nie, bo bez API nie ma bezpiecznego sposobu zapisu do kalendarza Booksy, a nie obchodzimy tego automatami klikającymi w panelu. Asystent zbiera potrzebę, podaje cenę i link, a rezerwację klient kończy w Booksy, bez ryzyka podwójnych terminów."
+   },
+   {
+    "q": "Kto wysyła przypomnienia o wizytach?",
+    "a": "Booksy, tak jak teraz. Nie dublujemy tych wiadomości, tylko obsługujemy pytania przed rezerwacją i kanały, których Booksy nie obejmuje, np. rozmowy na WhatsAppie."
+   },
+   {
+    "q": "Ile to kosztuje?",
+    "a": "Abonament Booksy i ewentualne prowizje za promowanie opłacasz bezpośrednio w Booksy. Koszt naszej pracy zależy od liczby kanałów i zakresu asystenta. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "cal",
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "09:00",
+     "t": "Strzyżenie – K. Nowak"
+    },
+    {
+     "d": 1,
+     "h": "12:00",
+     "t": "Koloryzacja – A. Bąk"
+    },
+    {
+     "d": 2,
+     "h": "10:00",
+     "t": "Manicure – E. Lis"
+    },
+    {
+     "d": 4,
+     "h": "14:00",
+     "t": "Broda – M. Kowal"
+    }
+   ],
+   "new": {
+    "d": 3,
+    "h": "15:00",
+    "t": "Manicure – J. Wolska"
+   },
+   "toast": "Rezerwacja z linku wysłanego na Instagramie",
+   "toast_app": "instagram"
+  }
+ },
+ "znanylekarz": {
+  "name": "ZnanyLekarz",
+  "cat": "book",
+  "what": "Serwis rezerwacji wizyt lekarskich z grupy Docplanner. Z systemem gabinetu łączy go Docplanner Integrations API, a dostęp przyznaje Docplanner po akceptacji placówki.",
+  "benefits": [
+   "Wizyty z ZnanyLekarz i z recepcji w jednym kalendarzu, bez podwójnych rezerwacji.",
+   "Zmianę grafiku w systemie gabinetu od razu widać w ZnanyLekarz.",
+   "Pytania o przygotowanie i dojazd obsługuje asystent, a recepcja zajmuje się resztą."
+  ],
+  "how": [
+   "Sprawdzamy, czy Twój system gabinetowy ma już integrację z ZnanyLekarz, i z niej korzystamy.",
+   "Jeśli jej nie ma, łączymy się przez Docplanner Integrations API, w uzgodnieniu z Docplanner.",
+   "Mapujemy lekarzy, adresy i usługi, synchronizujemy rezerwacje w obie strony i testujemy w sandboksie."
+  ],
+  "flow": [
+   "Pacjent rezerwuje USG w ZnanyLekarz",
+   "Termin trafia do kalendarza w systemie gabinetu",
+   "Dzień wcześniej SMSAPI wysyła instrukcję przygotowania",
+   "Recepcja widzi potwierdzenie na liście dnia"
+  ],
+  "related": [
+   "smsapi",
+   "booksy",
+   "google-business"
+  ],
+  "lead": "Łączymy kalendarz ZnanyLekarz z systemem Twojej placówki i komunikacją z pacjentami: terminy i rezerwacje są zgodne w obu miejscach, a pytania przed wizytą obsługuje asystent.",
+  "uses": [
+   {
+    "t": "Kilku lekarzy, kilka adresów",
+    "d": "Każdy lekarz i każdy gabinet ma swój kalendarz z właściwymi usługami, a mapowanie pilnuje, by nic się nie pomieszało."
+   },
+   {
+    "t": "Urlopy i przerwy",
+    "d": "Urlop lub przerwa wpisane w systemie gabinetu blokują terminy w ZnanyLekarz, więc pacjent nie zarezerwuje niedostępnej godziny."
+   },
+   {
+    "t": "Wizyty prywatne i NFZ",
+    "d": "Integracja rozróżnia wizyty prywatne i w ramach NFZ, jeśli placówka prowadzi oba rodzaje."
+   },
+   {
+    "t": "Instrukcja przed badaniem",
+    "d": "Przed wizytą pacjent dostaje informacje o przygotowaniu do badania, adres i wskazówki dojazdu."
+   },
+   {
+    "t": "Odwołania i zwolnione terminy",
+    "d": "Gdy pacjent odwoła wizytę, termin wraca do puli jednocześnie w ZnanyLekarz i w systemie gabinetu."
+   },
+   {
+    "t": "Źródła wizyt w raporcie",
+    "d": "Raport pokazuje, ile wizyt przychodzi z ZnanyLekarz, a ile z telefonu i strony, bez danych medycznych."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy ZnanyLekarz ma otwarte API?",
+    "a": "Nie dla każdego. Docplanner udostępnia Integrations API, ale integrację trzeba uzgodnić z jego zespołem, a dane dostępowe są wydawane po akceptacji placówki. Wiele systemów gabinetowych ma gotowe połączenie, więc zaczynamy od sprawdzenia Twojego."
+   },
+   {
+    "q": "Jak chronione są dane pacjentów?",
+    "a": "Informacja o wizycie u lekarza to dane o zdrowiu, czyli szczególna kategoria danych w RODO. Przetwarzamy tylko niezbędne pola, na serwerach w UE i na podstawie umowy powierzenia, a do AI nie wysyłamy danych pozwalających zidentyfikować pacjenta."
+   },
+   {
+    "q": "Czy recepcja musi zmienić sposób pracy?",
+    "a": "Nie. Recepcja dalej pracuje w systemie gabinetu, a ZnanyLekarz pokazuje pacjentom aktualne terminy. Zmienia się tylko to, że rezerwacji nie trzeba przepisywać między kalendarzami."
+   },
+   {
+    "q": "Kto płaci za ZnanyLekarz i integrację?",
+    "a": "Abonament ZnanyLekarz opłacasz bezpośrednio w Docplanner. Koszt integracji zależy od systemu gabinetu, liczby lekarzy i dodatkowych kroków, np. przypomnień. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "cal",
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "08:00",
+     "t": "Kontrola – A. Mazur"
+    },
+    {
+     "d": 1,
+     "h": "11:00",
+     "t": "USG – B. Kozieł"
+    },
+    {
+     "d": 2,
+     "h": "13:00",
+     "t": "Konsultacja – R. Pająk"
+    },
+    {
+     "d": 4,
+     "h": "09:00",
+     "t": "EKG – M. Sadowska"
+    }
+   ],
+   "new": {
+    "d": 3,
+    "h": "10:00",
+    "t": "USG – K. Jabłońska"
+   },
+   "toast": "Instrukcja przed USG wysłana SMS-em",
+   "toast_app": "smsapi"
+  }
+ },
+ "microsoft-bookings": {
+  "name": "Microsoft Bookings",
+  "cat": "book",
+  "what": "Narzędzie Microsoft 365 do rezerwacji wizyt, połączone z kalendarzami Outlook i Teams. Integracje działają przez Bookings API w Microsoft Graph.",
+  "benefits": [
+   "Klient rezerwuje termin sam, a wizyta od razu jest w kalendarzu Outlook pracownika.",
+   "Spotkania online dostają link do Teams bez ręcznego tworzenia.",
+   "Rezerwacje trafiają do CRM i raportów razem z odpowiedziami z formularza."
+  ],
+  "how": [
+   "Konfigurujemy stronę rezerwacji: usługi, czas trwania, pracowników i godziny pracy.",
+   "Rejestrujemy aplikację w Microsoft Entra ID i łączymy się z Bookings przez Graph.",
+   "Kierujemy rezerwacje do CRM, a asystent AI proponuje klientom wolne terminy z Bookings."
+  ],
+  "flow": [
+   "Klient wybiera konsultację na stronie rezerwacji",
+   "Bookings zapisuje wizytę w kalendarzu Outlook",
+   "Potwierdzenie zawiera link do Microsoft Teams",
+   "Kontakt i odpowiedzi trafiają do HubSpot"
+  ],
+  "related": [
+   "outlook",
+   "microsoft-teams",
+   "cal-com"
+  ],
+  "lead": "Łączymy Microsoft Bookings z CRM, stroną i asystentem AI: klienci rezerwują wizyty sami, terminy trafiają do kalendarzy Outlook, a dane z rezerwacji płyną do Twoich systemów.",
+  "uses": [
+   {
+    "t": "Rezerwacja w rozmowie z asystentem",
+    "d": "Asystent na czacie sprawdza dostępność pracowników w Bookings i proponuje klientowi wolne terminy."
+   },
+   {
+    "t": "Kilka oddziałów",
+    "d": "Każdy oddział ma osobną stronę rezerwacji, a raport zbiera wizyty ze wszystkich w jednym miejscu."
+   },
+   {
+    "t": "Pytania przy rezerwacji",
+    "d": "Własne pytania w formularzu, np. o model urządzenia lub temat rozmowy, trafiają do CRM razem z wizytą."
+   },
+   {
+    "t": "Czas przed i po spotkaniu",
+    "d": "Bookings dolicza bufor przed i po wizycie, więc pracownik ma czas na przygotowanie lub dojazd."
+   },
+   {
+    "t": "Odwołania widoczne w CRM",
+    "d": "Odwołanie lub zmiana terminu aktualizuje spotkanie w CRM i informuje opiekuna klienta."
+   },
+   {
+    "t": "Zajętość z Outlooka",
+    "d": "Spotkania wewnętrzne w kalendarzu Outlook blokują terminy w Bookings, więc nie kolidują z wizytami."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Bookings jest w naszym planie Microsoft 365?",
+    "a": "Bookings jest dostępny w wybranych planach Microsoft 365 dla firm, a administrator może go włączyć lub wyłączyć dla organizacji. Sprawdzamy to na starcie. Licencje opłacasz bezpośrednio w Microsoft."
+   },
+   {
+    "q": "Jakie uprawnienia dostaje aplikacja?",
+    "a": "Tylko te, których wymaga zadanie, np. odczyt dostępności i zapis wizyt w Bookings. Zgodę nadaje administrator Microsoft 365 w Microsoft Entra ID i może ją w każdej chwili cofnąć."
+   },
+   {
+    "q": "Czy klienci muszą mieć konto Microsoft?",
+    "a": "Nie. Klient rezerwuje przez stronę rezerwacji jak przez zwykły formularz i dostaje potwierdzenie e-mailem. Konto Microsoft 365 mają tylko pracownicy, którzy przyjmują wizyty."
+   },
+   {
+    "q": "Bookings czy Calendly albo Cal.com?",
+    "a": "Bookings sprawdza się, gdy firma pracuje w Microsoft 365, bo działa w tym samym środowisku co Outlook i Teams. Calendly i Cal.com dają więcej opcji dla sprzedaży i płatności. Pomagamy wybrać po rozmowie o Twoim procesie."
+   }
+  ],
+  "scene_type": "cal",
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "10:00",
+     "t": "Doradztwo – P. Górski"
+    },
+    {
+     "d": 1,
+     "h": "14:00",
+     "t": "Serwis – L. Wójcik"
+    },
+    {
+     "d": 2,
+     "h": "09:00",
+     "t": "Konsultacja w Teams"
+    },
+    {
+     "d": 4,
+     "h": "11:00",
+     "t": "Wycena – D. Baran"
+    }
+   ],
+   "new": {
+    "d": 3,
+    "h": "13:00",
+    "t": "Doradztwo – I. Pawlak"
+   },
+   "toast": "Link do spotkania w Teams wysłany klientowi",
+   "toast_app": "microsoft-teams"
+  }
+ },
+ "cal-com": {
+  "name": "Cal.com",
+  "cat": "book",
+  "what": "Otwartoźródłowe narzędzie do umawiania spotkań, w chmurze lub na Twoim serwerze. Integracje działają przez Cal.com API v2 i webhooki o rezerwacjach, zmianach i odwołaniach.",
+  "benefits": [
+   "Klient sam wybiera termin, a rezerwacja trafia do CRM z odpowiedziami z formularza.",
+   "Dane rezerwacji mogą zostać na Twoim serwerze, w wybranym kraju UE.",
+   "Kalendarz rezerwacji osadzony na stronie, w kolorach Twojej marki."
+  ],
+  "how": [
+   "Wdrażamy Cal.com w chmurze lub na Twoim serwerze i łączymy go z kalendarzem Google lub Outlook.",
+   "Konfigurujemy typy spotkań i formularze, a kalendarz osadzamy na stronie.",
+   "Odbieramy webhooki, sprawdzamy ich podpis i kierujemy dane do CRM i komunikatorów."
+  ],
+  "flow": [
+   "Klient rezerwuje konsultację na stronie",
+   "Opłata za spotkanie przechodzi przez Stripe",
+   "Kontakt trafia do Pipedrive z odpowiedziami",
+   "Przed spotkaniem handlowiec dostaje notatkę na Slacku"
+  ],
+  "related": [
+   "calendly",
+   "calendar",
+   "stripe"
+  ],
+  "lead": "Wdrażamy Cal.com w chmurze lub na Twoim serwerze i łączymy go z CRM, płatnościami i komunikatorami: każda rezerwacja, zmiana terminu i odwołanie uruchamia właściwe kroki.",
+  "uses": [
+   {
+    "t": "Opłata przy rezerwacji",
+    "d": "Klient płaci za konsultację przez Stripe już przy rezerwacji, a termin potwierdza się po płatności."
+   },
+   {
+    "t": "Formularz kierujący",
+    "d": "Formularz pyta o potrzebę i kieruje klienta do kalendarza właściwej osoby lub działu."
+   },
+   {
+    "t": "Rezerwacja przez asystenta",
+    "d": "Asystent AI pobiera wolne terminy przez API i rezerwuje spotkanie w trakcie rozmowy z klientem."
+   },
+   {
+    "t": "Spotkania kilku osób",
+    "d": "Spotkanie z kilkoma osobami z zespołu pokazuje tylko terminy, w których wszystkie są wolne."
+   },
+   {
+    "t": "Krok po spotkaniu",
+    "d": "Po zakończeniu spotkania klient dostaje podsumowanie i link do kolejnego kroku, np. oferty."
+   },
+   {
+    "t": "Twoja domena i wygląd",
+    "d": "Na własnym serwerze strona rezerwacji działa pod Twoją domeną i w Twojej identyfikacji wizualnej."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Chmura Cal.com czy własny serwer?",
+    "a": "Chmura to szybki start bez utrzymywania serwera. Własny serwer daje pełną kontrolę nad danymi, ale wymaga aktualizacji i kopii zapasowych, którymi zajmujemy się w ramach opieki. Część funkcji dla firm wymaga licencji także przy instalacji własnej."
+   },
+   {
+    "q": "Czy Cal.com może zastąpić Calendly?",
+    "a": "W wielu firmach tak: typy spotkań, rozdział spotkań w zespole, płatności i webhooki są dostępne w obu narzędziach. Odtwarzamy typy spotkań i integracje, a na stronie podmieniamy linki i widżety."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp przez API?",
+    "a": "Używamy klucza API lub OAuth z dostępem do potrzebnych danych i przechowujemy go zaszyfrowany. Webhooki mają sekret, którym sprawdzamy, że zdarzenie pochodzi z Cal.com. Klucz możesz w każdej chwili usunąć w ustawieniach."
+   },
+   {
+    "q": "Ile kosztuje Cal.com?",
+    "a": "Plan dla jednej osoby jest bezpłatny, a funkcje zespołowe wymagają płatnego planu opłacanego bezpośrednio w Cal.com. Przy instalacji własnej płacisz za serwer jego dostawcy. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "cal",
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "09:30",
+     "t": "Demo – S. Kubacki"
+    },
+    {
+     "d": 1,
+     "h": "15:00",
+     "t": "Konsultacja – O. Lis"
+    },
+    {
+     "d": 3,
+     "h": "10:00",
+     "t": "Onboarding – T. Bury"
+    },
+    {
+     "d": 4,
+     "h": "12:00",
+     "t": "Wdrożenie – K. Wrona"
+    }
+   ],
+   "new": {
+    "d": 2,
+    "h": "11:00",
+    "t": "Konsultacja – N. Kos"
+   },
+   "toast": "Opłacone w Stripe, kontakt dodany do Pipedrive",
+   "toast_app": "stripe"
+  }
+ },
+ "google-business": {
+  "name": "Profil Firmy w Google",
+  "cat": "book",
+  "what": "Bezpłatny profil firmy w wyszukiwarce i Mapach Google. Business Profile API wymaga wniosku i akceptacji Google, a o nowych opiniach powiadamia przez Pub/Sub.",
+  "benefits": [
+   "Każda nowa opinia trafia do zespołu, a szkic odpowiedzi przygotowuje się w Twoim tonie.",
+   "Godziny, także świąteczne, aktualizują się w wielu lokalizacjach naraz.",
+   "Wyniki profilu, np. telefony i prośby o trasę, trafiają do raportu obok sprzedaży."
+  ],
+  "how": [
+   "Składamy wniosek o dostęp do Business Profile API i łączymy profil przez OAuth kontem z rolą menedżera.",
+   "Ustawiamy powiadomienia Pub/Sub o nowych opiniach i zdjęciach od klientów.",
+   "Odpowiedzi publikujemy przez API po akceptacji człowieka, a wyniki profilu trafiają do raportu."
+  ],
+  "flow": [
+   "Klient zostawia opinię w Mapach Google",
+   "Powiadomienie trafia do zespołu na Slacku",
+   "AI przygotowuje odpowiedź w tonie firmy",
+   "Po akceptacji odpowiedź publikuje się w profilu"
+  ],
+  "related": [
+   "booksy",
+   "google-analytics",
+   "looker-studio"
+  ],
+  "lead": "Łączymy Profil Firmy w Google z Twoim zespołem i raportami: nowe opinie trafiają tam, gdzie ktoś je zauważy, odpowiedzi przygotowują się w Twoim tonie, a dane profilu zasilają raporty.",
+  "uses": [
+   {
+    "t": "Prośba o opinię po usłudze",
+    "d": "Po zakończonej usłudze każdy klient dostaje link do opinii, na tych samych zasadach, zgodnie z regułami Google."
+   },
+   {
+    "t": "Opinie z kilku lokalizacji",
+    "d": "Opinie ze wszystkich oddziałów trafiają do jednej skrzynki, z oznaczeniem lokalizacji i oceną."
+   },
+   {
+    "t": "Szybka reakcja na niską ocenę",
+    "d": "Opinia z jedną lub dwiema gwiazdkami od razu trafia do kierownika, z historią klienta, jeśli jest w CRM."
+   },
+   {
+    "t": "Przycisk rezerwacji w profilu",
+    "d": "Link do rezerwacji w profilu prowadzi do Twojego kalendarza albo systemu, np. Booksy przez Reserve with Google."
+   },
+   {
+    "t": "Zdjęcia dodane przez klientów",
+    "d": "Gdy klient doda zdjęcie do profilu, zespół dostaje powiadomienie i może sprawdzić, jak pokazuje firmę."
+   },
+   {
+    "t": "Spójne dane we wszystkich kanałach",
+    "d": "Adres, telefon i godziny z jednego miejsca trafiają do profilu, na stronę i do asystenta AI."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy API Profilu Firmy jest dostępne dla każdego?",
+    "a": "Nie od razu. Google wymaga wniosku o dostęp do Business Profile API i dopiero po akceptacji nadaje limity zapytań. W tym czasie przygotowujemy resztę procesu. Profil musi być zweryfikowany, a my potrzebujemy w nim roli menedżera."
+   },
+   {
+    "q": "Czy AI będzie odpowiadać na opinie samo?",
+    "a": "Domyślnie nie. AI przygotowuje szkic odpowiedzi, a człowiek go sprawdza i publikuje. Automatyczną odpowiedź możemy włączyć dla prostych, pozytywnych opinii, jeśli wcześniej zatwierdzisz jej wzory."
+   },
+   {
+    "q": "Czy możemy prosić o opinię tylko zadowolonych klientów?",
+    "a": "Nie. Zasady Google zabraniają wybiórczego zbierania pozytywnych opinii i nagradzania za nie. Dlatego link do opinii wysyłamy wszystkim klientom na tych samych zasadach, bez wcześniejszego filtrowania."
+   },
+   {
+    "q": "Co z czatem oraz pytaniami i odpowiedziami w profilu?",
+    "a": "Czat w profilu (Business Messages) Google wyłączył w 2024 roku, a pytań i odpowiedzi nie można już obsługiwać przez API. Klientów, którzy chcą napisać, kierujemy na WhatsApp lub formularz na stronie."
+   }
+  ],
+  "scene_type": "mail",
+  "scene": {
+   "box": "Opinie w profilu",
+   "rows": [
+    {
+     "f": "Magdalena Kruk",
+     "s": "★★★★★ Szybki termin i rzetelna wycena",
+     "d": "09:14"
+    },
+    {
+     "f": "Tomasz Wilk",
+     "s": "★★★★☆ Dobra obsługa, chwilę czekałem",
+     "d": "Wczoraj"
+    },
+    {
+     "f": "Agnieszka Duda",
+     "s": "★★★★★ Wszystko jasno opisane",
+     "d": "Pon"
+    }
+   ],
+   "new": {
+    "f": "Rafał Szczepański",
+    "s": "★★☆☆☆ Nikt nie oddzwonił w sprawie wyceny",
+    "p": "Zapytanie wysłałem w poniedziałek i nikt nie oddzwonił. Liczyłem na szybszy kontakt.",
+    "d": "10:42"
+   },
+   "label": "Niska ocena",
+   "draft": "Dzień dobry, przepraszamy za brak kontaktu. Sprawdziliśmy zapytanie i kierownik zadzwoni do Pana dziś do 14:00. Dziękujemy, że dał nam Pan znać.",
+   "toast": "Kierownik dostał opinię i zadanie na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "power-automate": {
+  "name": "Power Automate",
+  "cat": "ai",
+  "what": "Platforma Microsoft do automatyzacji w Microsoft 365: przepływy w chmurze z gotowymi konektorami i przepływy pulpitu (RPA), które obsługują programy bez API.",
+  "benefits": [
+   "Procesy w Outlooku, Teams, SharePoint i Excelu działają same, w narzędziach, które firma już ma.",
+   "Akceptacje faktur, urlopów i zakupów jednym kliknięciem w Teams lub w e-mailu.",
+   "Starsze programy na komputerze, bez API, też mogą być częścią procesu."
+  ],
+  "how": [
+   "Rozpisujemy proces i sprawdzamy, które kroki obsłużą konektory standardowe, a które premium.",
+   "Budujemy przepływy w osobnym środowisku i rozwiązaniu, z obsługą błędów i kontem serwisowym.",
+   "Przenosimy je na produkcję, ustawiamy alerty o błędach i zostawiamy instrukcję dla zespołu."
+  ],
+  "flow": [
+   "Faktura kosztowa przychodzi do Outlooka",
+   "PDF zapisuje się w SharePoint",
+   "Kierownik akceptuje kwotę w Microsoft Teams",
+   "Pozycja trafia do rejestru w Excelu"
+  ],
+  "related": [
+   "sharepoint",
+   "microsoft-teams",
+   "make"
+  ],
+  "lead": "Budujemy przepływy Power Automate dla firm pracujących w Microsoft 365: e-maile, pliki, akceptacje i dane przechodzą między Outlookiem, Teams, SharePoint i Twoimi systemami bez przepisywania.",
+  "uses": [
+   {
+    "t": "Program księgowy bez API",
+    "d": "Przepływ pulpitu przepisuje dane do starszego programu na komputerze, klikając w jego oknach tak jak pracownik."
+   },
+   {
+    "t": "Odczyt faktur przez AI",
+    "d": "Model AI odczytuje z PDF numer, NIP, kwotę i termin płatności, a przepływ zapisuje je w Excelu lub na liście."
+   },
+   {
+    "t": "Start nowego pracownika",
+    "d": "Nowa osoba dostaje dostęp do zespołów w Teams, folderów i listę zadań na pierwszy dzień."
+   },
+   {
+    "t": "Odpowiedzi z Microsoft Forms",
+    "d": "Odpowiedzi z formularza trafiają na listę SharePoint, a osoba odpowiedzialna dostaje zadanie w Plannerze."
+   },
+   {
+    "t": "Systemy spoza Microsoft",
+    "d": "Konektor HTTP lub własny konektor łączy przepływ z API sklepu, CRM czy bramki płatności."
+   },
+   {
+    "t": "Poranne podsumowanie w Teams",
+    "d": "Codziennie rano kanał zespołu dostaje podsumowanie: nowe zamówienia, zaległe płatności, otwarte zgłoszenia."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Power Automate jest w naszym Microsoft 365?",
+    "a": "Większość planów Microsoft 365 dla firm obejmuje Power Automate z konektorami standardowymi, np. Outlook, Teams i SharePoint. Konektory premium, np. HTTP, oraz uruchamianie przepływów pulpitu z chmury wymagają licencji Power Automate Premium, opłacanej w Microsoft."
+   },
+   {
+    "q": "Power Automate czy Make lub n8n?",
+    "a": "Power Automate, gdy procesy toczą się głównie w Microsoft 365, a administrator chce mieć je pod kontrolą w jednym miejscu. Make lub n8n, gdy łączysz wiele usług spoza Microsoft. Często łączymy oba podejścia, a wybór podejmujemy po przeglądzie procesów."
+   },
+   {
+    "q": "Na czyim koncie działają przepływy?",
+    "a": "W Twojej dzierżawie Microsoft 365, na koncie serwisowym, a nie na koncie pracownika. Dzięki temu przepływ działa dalej, gdy ktoś odchodzi z firmy. Dostęp do środowiska nadaje i odbiera Twój administrator."
+   },
+   {
+    "q": "Czy administrator kontroluje, co łączą przepływy?",
+    "a": "Tak. Zasady ochrony przed utratą danych (DLP) w Power Platform określają, które konektory mogą ze sobą współpracować, np. blokują wysyłkę danych z SharePoint do prywatnych usług. Uwzględniamy je przy projektowaniu."
+   }
+  ],
+  "scene_type": "flow",
+  "scene": {
+   "name": "Faktury kosztowe → akceptacja",
+   "nodes": [
+    {
+     "app": "outlook",
+     "t": "E-mail z fakturą"
+    },
+    {
+     "app": "sharepoint",
+     "t": "PDF w bibliotece"
+    },
+    {
+     "app": "microsoft-teams",
+     "t": "Akceptacja kierownika"
+    },
+    {
+     "app": "microsoft-excel",
+     "t": "Rejestr faktur"
+    }
+   ],
+   "log": [
+    "08:14:02 e-mail: FV/1207/2026, 4 920 zł",
+    "08:14:05 PDF zapisany: Koszty/Grudzień",
+    "08:31:40 akceptacja: Jan Wiśniewski"
+   ],
+   "toast": "Przepływ wykonany: faktura zaakceptowana",
+   "toast_app": "microsoft-excel"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+<svg width="26" height="24" viewBox="0 0 26 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .letter-dash { fill: #1872E7; }
+    .letter { fill: #29333D; }
+    @media (prefers-color-scheme: dark) {
+      .letter-dash { fill: #4D9AFF; }
+      .letter { fill: #fff; }
+    }
+  </style>
+  <path class="letter-dash" d="M17.1682 15.8819L13.0005 23.8248L9.35864 16.8953H13.0005L15.3472 12.4191L17.1682 15.8819Z" fill="#1872E7"/>
+  <path class="letter" d="M21.3395 23.8248L13.0157 7.92381L4.68047 23.8248H0.48999L13.0157 0L25.5224 23.8248H21.3395Z" fill="#29333D"/>
+</svg>

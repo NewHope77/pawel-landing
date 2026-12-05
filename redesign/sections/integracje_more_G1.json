@@ -1,0 +1,1922 @@
+{
+ "viber": {
+  "name": "Viber",
+  "cat": "kom",
+  "what": "Komunikator Rakuten Viber, popularny m.in. wśród klientów z Ukrainy i Europy Środkowo-Wschodniej. Firmy łączą go przez Viber REST Bot API (chatboty) albo Viber Business Messages, dostępne przez oficjalnych partnerów Vibera.",
+  "benefits": [
+   "Klienci, którzy na co dzień piszą na Viberze, dostają odpowiedzi i powiadomienia tam, gdzie już są.",
+   "Chatbot odpowiada na powtarzalne pytania, a sprawy wymagające człowieka przekazuje zespołowi.",
+   "Statusy zamówień i przypomnienia o wizytach wychodzą automatycznie, z nazwą i logo firmy."
+  ],
+  "how": [
+   "Dobieramy kanał: chatbot do rozmów z subskrybentami albo wiadomości biznesowe przez partnera Vibera.",
+   "Łączymy go z Twoimi systemami przez API i webhooki, a token przechowujemy bezpiecznie po stronie serwera.",
+   "Przygotowujemy treści i przyciski, ustawiamy przekazanie rozmowy człowiekowi i testujemy na telefonach."
+  ],
+  "flow": [
+   "Klient pyta na Viberze o status zamówienia",
+   "Bot sprawdza zamówienie w WooCommerce",
+   "Podaje status i numer przesyłki InPost",
+   "Pytanie o zwrot trafia do zespołu"
+  ],
+  "related": [
+   "whatsapp",
+   "telegram",
+   "smsapi"
+  ],
+  "lead": "Łączymy Vibera z Twoją firmą: chatbot odpowiada klientom i przyjmuje zgłoszenia, a powiadomienia o zamówieniach i wizytach wychodzą automatycznie, także po ukraińsku.",
+  "uses": [
+   {
+    "t": "Obsługa w języku klienta",
+    "d": "Asystent odpowiada po polsku, ukraińsku lub angielsku, zależnie od języka, w którym klient napisał."
+   },
+   {
+    "t": "Menu z przyciskami",
+    "d": "Klawiatura bota prowadzi klienta przez najczęstsze sprawy: status zamówienia, godziny otwarcia, kontakt z konsultantem."
+   },
+   {
+    "t": "Zapis na wizytę w rozmowie",
+    "d": "Bot proponuje wolne terminy z kalendarza, a po wyborze zapisuje wizytę i wysyła potwierdzenie."
+   },
+   {
+    "t": "Zgłoszenia ze zdjęciem",
+    "d": "Klient wysyła zdjęcie usterki lub dokumentu, a plik trafia do zgłoszenia w Twoim systemie."
+   },
+   {
+    "t": "SMS, gdy nie ma Vibera",
+    "d": "Przy wiadomościach biznesowych partner może wysłać SMS zamiast wiadomości na Viberze, gdy odbiorca nie ma aplikacji."
+   },
+   {
+    "t": "Zapis na powiadomienia przez QR",
+    "d": "Kod QR w sklepie lub na paragonie otwiera rozmowę z botem, a klient sam zapisuje się na powiadomienia."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Chatbot czy wiadomości biznesowe: co wybrać?",
+    "a": "Chatbot pisze do osób, które same otworzyły z nim rozmowę lub go zasubskrybowały. Wiadomości biznesowe wysyłasz na numer telefonu klienta, z nazwą i logo firmy, przez partnera Vibera. Wybór zależy od tego, kto zaczyna rozmowę: klient czy firma."
+   },
+   {
+    "q": "Czy możemy pisać do każdego klienta na Viberze?",
+    "a": "Nie. Wiadomości marketingowe wysyłamy tylko do osób, które wyraziły na nie zgodę, a chatbot pisze wyłącznie do swoich subskrybentów. Każdy odbiorca może w każdej chwili się wypisać. Zapisujemy tylko dane potrzebne do obsługi."
+   },
+   {
+    "q": "Ile kosztuje Viber dla firm?",
+    "a": "Opłaty za wiadomości biznesowe i chatboty ustala Viber, a płacisz je bezpośrednio Viberowi lub jego partnerowi, według aktualnego cennika. Sprawdzamy go przed startem. Koszt naszej integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy zespół może przejąć rozmowę od bota?",
+    "a": "Tak. Gdy bot nie zna odpowiedzi albo klient prosi o konsultanta, rozmowa trafia do zespołu, np. do skrzynki w CRM lub na kanał na Slacku, a odpowiedź wraca do klienta na Viberze."
+   }
+  ],
+  "scene_type": "chat",
+  "scene": {
+   "title": "Sklep · Viber",
+   "sub": "bot · odpowiada od razu",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, kiedy dotrze moje zamówienie 2291?"
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry. Paczka InPost z zamówieniem #2291 będzie w paczkomacie jutro, w środę 9 grudnia."
+    },
+    {
+     "in": true,
+     "t": "Dziękuję. A da się dobrać jeszcze jedną poduszkę lnianą?"
+    },
+    {
+     "in": false,
+     "t": "Ta paczka jest już nadana, ale mogę od razu przygotować nowe zamówienie do tego samego paczkomatu."
+    },
+    {
+     "in": false,
+     "t": "Poduszka lniana 50×50 cm, 89 zł, płatność BLIK. Potwierdzić zamówienie?"
+    }
+   ],
+   "btns": [
+    "Potwierdź",
+    "Anuluj"
+   ],
+   "toast": "Zamówienie #2304 opłacone BLIK-iem",
+   "toast_app": "blik"
+  }
+ },
+ "smsapi": {
+  "name": "SMSAPI",
+  "cat": "kom",
+  "what": "Polska bramka SMS dla firm. Przez REST API z tokenem OAuth, biblioteki dla popularnych języków i gotowe wtyczki sklepów systemy wysyłają SMS-y z nazwą firmy, odbierają odpowiedzi i raporty doręczeń.",
+  "benefits": [
+   "SMS dociera także do osób, które nie korzystają z komunikatorów i nie mają internetu w telefonie.",
+   "Przypomnienia o wizytach i płatnościach wychodzą same, o ustalonej porze.",
+   "Raporty doręczeń pokazują, kto dostał wiadomość, a odpowiedzi klientów trafiają do Twojego systemu."
+  ],
+  "how": [
+   "Zakładamy token API tylko z potrzebnymi uprawnieniami i rejestrujemy pole nadawcy z nazwą firmy.",
+   "Podłączamy wysyłkę do sklepu, CRM lub kalendarza przez REST API albo gotową wtyczkę.",
+   "Raporty doręczeń i odpowiedzi SMS odbieramy na adres callback i zapisujemy przy kliencie."
+  ],
+  "flow": [
+   "Wizyta w kalendarzu na jutro, 10:00",
+   "SMSAPI wysyła przypomnienie z nazwą gabinetu",
+   "Klient odpisuje, że nie przyjdzie",
+   "Termin w Google Calendar wraca jako wolny"
+  ],
+  "related": [
+   "woo",
+   "baselinker",
+   "viber"
+  ],
+  "lead": "Podłączamy SMSAPI do Twoich systemów: potwierdzenia, przypomnienia i kody wychodzą same z nazwą firmy jako nadawcą, a raporty doręczeń i odpowiedzi klientów wracają do CRM.",
+  "uses": [
+   {
+    "t": "Kody jednorazowe do logowania",
+    "d": "Kod SMS przy logowaniu do panelu klienta lub potwierdzaniu ważnej operacji, z krótkim czasem ważności."
+   },
+   {
+    "t": "Status paczki w SMS-ie",
+    "d": "Gdy zamówienie jest wysłane, klient dostaje SMS z numerem przesyłki i linkiem do śledzenia."
+   },
+   {
+    "t": "Odwołanie wizyty odpowiedzią",
+    "d": "Klient odpisuje na przypomnienie, a odwołany termin wraca do kalendarza jako wolny dla innych."
+   },
+   {
+    "t": "Przypomnienie o płatności",
+    "d": "Gdy termin faktury minie, klient dostaje uprzejmy SMS z kwotą i linkiem do płatności."
+   },
+   {
+    "t": "Alerty dla ekipy w terenie",
+    "d": "Pilne zlecenia i zmiany w grafiku trafiają SMS-em do pracowników, którzy nie siedzą przy komputerze."
+   },
+   {
+    "t": "Kampanie do osób ze zgodą",
+    "d": "Promocje wysyłamy tylko do kontaktów ze zgodą marketingową, z podziałem na grupy i obsługą wypisów."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy SMS może przyjść z nazwą naszej firmy?",
+    "a": "Tak. Pole nadawcy z nazwą firmy rejestrujesz w panelu SMSAPI i przechodzi ono weryfikację. Na wiadomość z nazwą nadawcy nie da się odpisać, dlatego tam, gdzie potrzebne są odpowiedzi klientów, używamy numeru do komunikacji dwustronnej."
+   },
+   {
+    "q": "Kto płaci za wysłane SMS-y?",
+    "a": "Wiadomości opłacasz bezpośrednio w SMSAPI, według cennika na Twoim koncie. Długie SMS-y i polskie znaki mogą liczyć się jako kilka części, więc treści piszemy z myślą o długości. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy wysyłka SMS jest zgodna z RODO?",
+    "a": "Przetwarzamy tylko numer i dane potrzebne do wiadomości. Powiadomienia o zamówieniu lub wizycie wysyłamy w ramach obsługi klienta, a marketing wyłącznie po zgodzie. Z SMSAPI zawierasz umowę powierzenia danych."
+   },
+   {
+    "q": "Co, gdy SMS nie dotrze?",
+    "a": "Raport doręczenia pokazuje status każdej wiadomości. Gdy SMS nie dotrze, np. przez błędny numer, system oznacza to przy kliencie i może wysłać e-mail albo powiadomić zespół."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Wysyłki SMS · dziś",
+   "cols": [
+    "Odbiorca",
+    "Treść",
+    "Godz.",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Anna Kowalczyk",
+     "Przypomnienie",
+     "09:00",
+     "Doręczony"
+    ],
+    [
+     "Tomasz Wrona",
+     "Kod weryfikacyjny",
+     "09:12",
+     "Doręczony"
+    ],
+    [
+     "Ewa Sikora",
+     "Status paczki",
+     "09:40",
+     "Wysłany"
+    ]
+   ],
+   "new": [
+    "Jan Wieczorek",
+    "Przypomnienie",
+    "10:05",
+    "Wysłany"
+   ],
+   "st0": "Wysłany",
+   "st1": "Doręczony",
+   "toast": "Raport doręczenia zapisany w HubSpot",
+   "toast_app": "hubspot"
+  }
+ },
+ "twilio": {
+  "name": "Twilio",
+  "cat": "kom",
+  "what": "Platforma komunikacji w chmurze: SMS, połączenia głosowe, WhatsApp i weryfikacja kodem (Verify). Systemy łączą się przez API Twilio, a nowe wiadomości i połączenia przychodzą do nich webhookami.",
+  "benefits": [
+   "Telefon, SMS i WhatsApp w jednej integracji, z historią kontaktu w jednym miejscu.",
+   "Asystent głosowy AI odbiera połączenia, gdy zespół jest zajęty, i po godzinach pracy.",
+   "Kody weryfikacyjne i powiadomienia wychodzą z Twojej aplikacji bez własnej centrali telefonicznej."
+  ],
+  "how": [
+   "Zakładamy numer i przechodzimy wymagania regulacyjne Twilio dla Polski: dokumenty firmy i adres.",
+   "Łączymy webhooki z Twoim systemem i sprawdzamy podpis każdego zapytania od Twilio.",
+   "Rozmowy kierujemy do asystenta AI przez Media Streams albo budujemy menu w TwiML lub Twilio Studio."
+  ],
+  "flow": [
+   "Klient dzwoni na numer serwisu",
+   "Asystent AI pyta o urządzenie i usterkę",
+   "Zgłoszenie z transkrypcją trafia do Zendesk",
+   "Klient dostaje SMS z numerem zgłoszenia"
+  ],
+  "related": [
+   "elevenlabs",
+   "smsapi",
+   "whatsapp"
+  ],
+  "lead": "Budujemy na Twilio kanały kontaktu z klientem: infolinię z asystentem AI, SMS-y i WhatsApp z jednego systemu oraz weryfikację kodem w Twojej aplikacji.",
+  "uses": [
+   {
+    "t": "Menu głosowe z przekierowaniem",
+    "d": "Klient wybiera dział lub mówi, czego potrzebuje, a połączenie trafia do właściwej osoby albo asystenta AI."
+   },
+   {
+    "t": "Weryfikacja numeru przy rejestracji",
+    "d": "Twilio Verify wysyła kod SMS lub głosowy i sprawdza go, zanim konto w Twojej aplikacji zostanie aktywowane."
+   },
+   {
+    "t": "Oddzwonienie zamiast kolejki",
+    "d": "Gdy wszyscy konsultanci są zajęci, klient zostawia prośbę o kontakt, a system dopisuje ją do zadań zespołu."
+   },
+   {
+    "t": "Nagrania i transkrypcje rozmów",
+    "d": "Za wiedzą rozmówców rozmowy są nagrywane, a AI przygotowuje z nich transkrypcję i krótką notatkę."
+   },
+   {
+    "t": "WhatsApp przez to samo API",
+    "d": "Wiadomości WhatsApp wysyłamy i odbieramy przez API Twilio, z szablonami zatwierdzonymi przez Meta."
+   },
+   {
+    "t": "Alarm głosowy dla dyżuru",
+    "d": "Krytyczny alert z systemu dzwoni do osoby na dyżurze i odczytuje komunikat, aż ktoś potwierdzi go klawiszem."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy używać polskiego numeru?",
+    "a": "Tak, ale dla numerów w Polsce Twilio wymaga dokumentów potwierdzających firmę i adres. Przygotowujemy je razem z Tobą. Dostępne typy numerów i ich funkcje, np. połączenia czy SMS, zależą od kraju, więc sprawdzamy je przed startem."
+   },
+   {
+    "q": "Ile kosztuje Twilio i kto za to płaci?",
+    "a": "Twilio rozlicza się za zużycie: wiadomości, minuty połączeń i miesięczną opłatę za numer. Płacisz bezpośrednio Twilio. Koszt naszej integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy rozmowy z asystentem AI są nagrywane?",
+    "a": "Tylko jeśli tego chcesz, i zawsze z informacją dla rozmówcy na początku połączenia. Ustalamy, jak długo przechowywać nagrania i transkrypcje, a dostęp do nich mają tylko wskazane osoby."
+   },
+   {
+    "q": "Jak chronicie integrację przed fałszywymi zapytaniami?",
+    "a": "Każdy webhook od Twilio ma podpis, który weryfikujemy przed przetworzeniem. Klucze API przechowujemy po stronie serwera, osobne dla każdej integracji, a każdy z nich możesz unieważnić w konsoli Twilio."
+   }
+  ],
+  "scene_type": "voice",
+  "scene": {
+   "name": "Infolinia · serwis AGD",
+   "voice": "Asystent AI · PL",
+   "lines": [
+    "Dzień dobry, tu asystent AI serwisu. Jakiego urządzenia dotyczy zgłoszenie?",
+    "Rozumiem: zmywarka nie odpompowuje wody. Technik może przyjechać w czwartek.",
+    "Zgłoszenie zapisane. Numer i potwierdzenie przyjdą SMS-em. Dziękuję."
+   ],
+   "toast": "Zgłoszenie #5120 w Zendesk, SMS wysłany",
+   "toast_app": "zendesk"
+  }
+ },
+ "microsoft-teams": {
+  "name": "Microsoft Teams",
+  "cat": "kom",
+  "what": "Komunikator i miejsce pracy zespołowej w Microsoft 365. Firmy łączą go z innymi systemami przez boty Teams (Bot Framework), Microsoft Graph API oraz przepływy Workflows oparte na Power Automate.",
+  "benefits": [
+   "Nowe zamówienia, leady i alerty trafiają na właściwy kanał Teams, bez przełączania się między systemami.",
+   "Akceptacje jednym kliknięciem: rabat, urlop albo faktura zatwierdzane z karty w czacie.",
+   "Asystent AI w Teams odpowiada zespołowi na podstawie firmowych dokumentów i procedur."
+  ],
+  "how": [
+   "Rejestrujemy aplikację w Microsoft Entra ID i bota w Azure, z minimalnymi uprawnieniami.",
+   "Wysyłamy wiadomości jako karty Adaptive Cards z przyciskami, które uruchamiają akcje w Twoich systemach.",
+   "Administrator Microsoft 365 zatwierdza aplikację w centrum administracyjnym Teams i decyduje, kto ją widzi."
+  ],
+  "flow": [
+   "Handlowiec prosi o rabat powyżej limitu",
+   "Karta z prośbą trafia do kierownika w Teams",
+   "Kierownik klika „Zatwierdź”",
+   "Rabat zapisuje się w Salesforce, oferta idzie do klienta"
+  ],
+  "related": [
+   "outlook",
+   "sharepoint",
+   "power-automate"
+  ],
+  "lead": "Robimy z Teams miejsce, w którym zespół dowiaduje się o ważnych sprawach i od razu na nie reaguje: powiadomienia, akceptacje i asystent AI działają w kanałach i czatach, z których zespół już korzysta.",
+  "uses": [
+   {
+    "t": "Zgłoszenia IT i administracyjne",
+    "d": "Pracownik opisuje problem w czacie z botem, a zgłoszenie trafia do właściwej osoby z priorytetem i terminem."
+   },
+   {
+    "t": "Asystent wiedzy o procedurach",
+    "d": "Bot odpowiada na pytania o regulaminy, cenniki i instrukcje, podając link do dokumentu źródłowego w SharePoint."
+   },
+   {
+    "t": "Ustalenia po spotkaniu",
+    "d": "Z transkrypcji spotkania w Teams, jeśli jest włączona, AI przygotowuje ustalenia i zadania dla uczestników."
+   },
+   {
+    "t": "Codzienny raport na kanale",
+    "d": "O stałej porze bot publikuje podsumowanie: sprzedaż, otwarte zgłoszenia i sprawy, które czekają na decyzję."
+   },
+   {
+    "t": "Kanał wspólny z partnerem",
+    "d": "Kanał współdzielony z firmą partnerską dostaje automatyczne statusy zleceń, bez wymiany e-maili."
+   },
+   {
+    "t": "Powitanie nowego pracownika",
+    "d": "Nowa osoba w zespole dostaje od bota listę pierwszych kroków, kontakty i dokumenty do przeczytania."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy zwykłe webhooki w Teams dalej działają?",
+    "a": "Microsoft wycofuje starsze konektory Office 365 w Teams. Nowe powiadomienia budujemy na bocie albo na przepływach Workflows w Power Automate, a istniejące konektory przenosimy, zanim przestaną działać."
+   },
+   {
+    "q": "Jakich uprawnień potrzebujecie w Microsoft 365?",
+    "a": "Konta administratora, który zarejestruje aplikację i udzieli zgody, oraz listy zespołów i kanałów objętych integracją. Uprawnienia ograniczamy do minimum, np. bot w kanale dostaje tylko wiadomości skierowane do niego."
+   },
+   {
+    "q": "Czy treści z czatów trafiają do modeli AI?",
+    "a": "Tylko fragmenty potrzebne do zadania, np. pytanie do asystenta, przez API dostawców, którzy domyślnie nie trenują modeli na tych danych. Firmom na Microsoft 365 możemy zaproponować Azure OpenAI w regionie UE."
+   },
+   {
+    "q": "Czy zespół musi instalować coś nowego?",
+    "a": "Nie. Aplikacja pojawia się w Teams po zatwierdzeniu przez administratora, a zespół korzysta z niej w tych samych kanałach i czatach, na komputerze i telefonie."
+   }
+  ],
+  "scene_type": "chat",
+  "scene": {
+   "title": "Sprzedaż · akceptacje",
+   "sub": "bot i 6 osób",
+   "msgs": [
+    {
+     "in": false,
+     "t": "Prośba o rabat 12% od Krzysztofa: wyposażenie sali konferencyjnej, oferta 48 300 zł netto."
+    },
+    {
+     "in": true,
+     "t": "Jaki rabat handlowiec może dać bez mojej zgody?"
+    },
+    {
+     "in": false,
+     "t": "Do 8%. Klient zamawia u nas trzeci raz, poprzednie zamówienie: 31 200 zł netto."
+    },
+    {
+     "in": true,
+     "t": "A termin dostawy?"
+    },
+    {
+     "in": false,
+     "t": "Dostawa w piątek, 11 grudnia. Zatwierdzić rabat 12% i wysłać ofertę?"
+    }
+   ],
+   "btns": [
+    "Zatwierdź",
+    "Odrzuć"
+   ],
+   "toast": "Rabat w Salesforce, oferta wysłana klientowi",
+   "toast_app": "salesforce"
+  }
+ },
+ "aircall": {
+  "name": "Aircall",
+  "cat": "kom",
+  "what": "Telefonia w chmurze dla zespołów sprzedaży i obsługi klienta. Aircall Public API i webhooki informują inne systemy o połączeniach, a gotowe integracje łączą go m.in. z HubSpot, Pipedrive, Salesforce i Zendesk.",
+  "benefits": [
+   "Każde połączenie zapisuje się przy kliencie w CRM, bez ręcznego wpisywania.",
+   "Nieodebrane połączenie od razu zamienia się w zadanie „Oddzwoń” dla właściwej osoby.",
+   "Po rozmowie AI przygotowuje krótką notatkę i kolejny krok, a handlowiec tylko ją sprawdza."
+  ],
+  "how": [
+   "Sprawdzamy gotowe integracje Aircall z Twoim CRM i włączamy te, które wystarczą.",
+   "Resztę budujemy na Aircall Public API i webhookach, z tokenem przechowywanym po stronie serwera.",
+   "Ustalamy, które rozmowy trafiają do transkrypcji i notatek AI, i informujemy o tym rozmówców."
+  ],
+  "flow": [
+   "Klient dzwoni, nikt nie odbiera",
+   "Aircall wysyła webhook o nieodebranym połączeniu",
+   "W Pipedrive powstaje zadanie „Oddzwoń” z numerem",
+   "Handlowiec dostaje powiadomienie na Slacku"
+  ],
+  "related": [
+   "hubspot",
+   "pipedrive",
+   "zendesk"
+  ],
+  "lead": "Łączymy Aircall z CRM, helpdeskiem i komunikatorami: połączenia, nagrania i notatki zapisują się przy kliencie, a nieodebrane telefony same zamieniają się w zadania.",
+  "uses": [
+   {
+    "t": "Karta klienta w trakcie rozmowy",
+    "d": "W aplikacji Aircall pojawia się karta (Insight Card) z danymi z Twojego systemu: ostatnie zamówienie, saldo, opiekun."
+   },
+   {
+    "t": "Stały klient do opiekuna",
+    "d": "Połączenie od stałego klienta trafia do jego opiekuna, a nowy numer na ogólną linię sprzedaży."
+   },
+   {
+    "t": "Statystyki połączeń w raporcie",
+    "d": "Liczba połączeń, czas oczekiwania i nieodebrane trafiają do arkusza lub Looker Studio."
+   },
+   {
+    "t": "Poczta głosowa jako zgłoszenie",
+    "d": "Wiadomość nagrana na poczcie głosowej trafia do Zendesk jako zgłoszenie z nagraniem i transkrypcją."
+   },
+   {
+    "t": "Tagi rozmów",
+    "d": "Rozmowy dostają tagi, np. reklamacja albo oferta, więc widać, z jakimi sprawami dzwonią klienci."
+   },
+   {
+    "t": "Podsumowanie e-mailem",
+    "d": "Po rozmowie handlowiec zatwierdza krótkie podsumowanie, które wychodzi do klienta z Gmaila lub Outlooka."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy wystarczą gotowe integracje Aircall?",
+    "a": "Często tak, np. dla HubSpot czy Pipedrive. Własną integrację przez API budujemy, gdy potrzebne są dane z innych systemów, niestandardowe reguły lub notatki AI. Zaczynamy od sprawdzenia, ile daje integracja gotowa."
+   },
+   {
+    "q": "Jaki plan Aircall jest potrzebny?",
+    "a": "Dostęp do części integracji i funkcji, np. analityki czy AI, zależy od planu Aircall. Sprawdzamy to przed startem. Licencje i połączenia opłacasz bezpośrednio w Aircall, a koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy nagrywanie rozmów jest zgodne z RODO?",
+    "a": "Nagrywamy tylko wtedy, gdy jest do tego podstawa, i zawsze z komunikatem na początku rozmowy. Ustalamy okres przechowywania nagrań i transkrypcji oraz to, kto ma do nich dostęp."
+   },
+   {
+    "q": "Czy Aircall API ma limity?",
+    "a": "Tak, API ma limit zapytań na minutę. Dlatego opieramy integrację na webhookach o zdarzeniach zamiast ciągłego odpytywania, a przy większych synchronizacjach kolejkujemy zapytania."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Połączenia · sprzedaż",
+   "cols": [
+    "Klient",
+    "Linia",
+    "Czas",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Iwona Grabowska",
+     "Sprzedaż",
+     "4:12",
+     "Notatka w CRM"
+    ],
+    [
+     "Robert Michalski",
+     "Serwis",
+     "2:47",
+     "Notatka w CRM"
+    ],
+    [
+     "Nowy numer",
+     "Sprzedaż",
+     "0:00",
+     "Nieodebrane"
+    ]
+   ],
+   "new": [
+    "Paweł Kozłowski",
+    "Sprzedaż",
+    "6:31",
+    "Zakończone"
+   ],
+   "st0": "Zakończone",
+   "st1": "Notatka w CRM",
+   "toast": "Notatka i kolejny krok zapisane w HubSpot",
+   "toast_app": "hubspot"
+  }
+ },
+ "linkedin": {
+  "name": "LinkedIn",
+  "cat": "kom",
+  "what": "Serwis dla profesjonalistów i firm. Jego API jest ograniczone: logowanie i posty z własnego konta są otwarte, strony firmowe, reklamy i leady z formularzy wymagają zgody LinkedIn, a wiadomości prywatne są poza API.",
+  "benefits": [
+   "Leady z formularzy reklamowych trafiają do CRM od razu, a nie z ręcznego eksportu.",
+   "Posty na stronie firmy wychodzą według planu treści, po akceptacji, gdy LinkedIn przyzna dostęp.",
+   "Tylko oficjalne drogi: bez botów do zaproszeń i wiadomości, które grożą blokadą konta."
+  ],
+  "how": [
+   "Sprawdzamy, które produkty API LinkedIn są potrzebne, i składamy wniosek o dostęp dla aplikacji Twojej firmy.",
+   "Gdy dostępu nie ma, korzystamy z oficjalnych integracji, np. synchronizacji Lead Gen Forms z HubSpot.",
+   "Leady i statystyki kierujemy do CRM i arkusza, a rozmowy z kontaktami zostawiamy ludziom."
+  ],
+  "flow": [
+   "Ktoś wypełnia formularz reklamy na LinkedIn",
+   "Lead trafia do HubSpot z nazwą kampanii",
+   "Handlowiec dostaje powiadomienie na Slacku",
+   "Klient dostaje e-mail z materiałem, o który prosił"
+  ],
+  "related": [
+   "hubspot",
+   "salesforce",
+   "zapier"
+  ],
+  "lead": "Łączymy LinkedIn z Twoim CRM i marketingiem wyłącznie przez oficjalne API i integracje: leady z reklam, publikacja na stronie firmy i statystyki, bez ryzykownej automatyzacji konta.",
+  "uses": [
+   {
+    "t": "Logowanie kontem LinkedIn",
+    "d": "Na stronie lub w panelu klienta logowanie przez LinkedIn (OpenID Connect) uzupełnia imię, nazwisko i e-mail."
+   },
+   {
+    "t": "Źródło leada w CRM",
+    "d": "Każdy lead ma nazwę kampanii i formularza, więc w CRM widać, która reklama go przyniosła."
+   },
+   {
+    "t": "Statystyki strony firmy",
+    "d": "Obserwujący, zasięgi i reakcje na posty trafiają co tydzień do raportu, jeśli LinkedIn przyzna dostęp do API."
+   },
+   {
+    "t": "Konwersje z Twojej strony",
+    "d": "Conversions API przekazuje LinkedIn zdarzenia z Twojej strony, np. wysłane zapytanie, żeby lepiej ocenić kampanie."
+   },
+   {
+    "t": "Szybki kontakt z nowym leadem",
+    "d": "Handlowiec dostaje dane leada i zadanie w CRM, żeby odezwać się, póki temat jest świeży."
+   },
+   {
+    "t": "Leady na liście mailingowej",
+    "d": "Osoby, które zgodziły się na kontakt, trafiają na listę mailingową z informacją o kampanii, z której przyszły."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możecie zautomatyzować zaproszenia i wiadomości?",
+    "a": "Nie. Regulamin LinkedIn zabrania automatyzacji konta, a API nie daje dostępu do prywatnych wiadomości. Narzędzia, które to robią, narażają profil na blokadę. Automatyzujemy to, co dzieje się po kontakcie: CRM, zadania i e-maile."
+   },
+   {
+    "q": "Czy LinkedIn zawsze przyzna dostęp do API?",
+    "a": "Nie zawsze. Dostęp do API stron firmowych i reklam LinkedIn przyznaje po weryfikacji wniosku i firmy. Jeśli go nie ma, korzystamy z oficjalnych integracji, np. synchronizacji leadów z HubSpot, albo z eksportu danych z panelu."
+   },
+   {
+    "q": "Jak chronione są dane leadów?",
+    "a": "Leady przenosimy tylko do systemów, które wskażesz, razem z informacją o zgodach zaznaczonych w formularzu. Dostęp aplikacji opiera się na tokenie OAuth, który możesz cofnąć w ustawieniach LinkedIn."
+   },
+   {
+    "q": "Ile to kosztuje?",
+    "a": "LinkedIn nie pobiera opłat za samo API, ale reklamy z formularzami opłacasz bezpośrednio w LinkedIn. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Leady · Lead Gen Forms",
+   "cols": [
+    "Osoba",
+    "Firma",
+    "Kampania",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Agnieszka Wróbel",
+     "Biuro rachunkowe",
+     "Webinar KSeF",
+     "W CRM"
+    ],
+    [
+     "Marcin Lis",
+     "Producent mebli",
+     "E-book ofertowy",
+     "W CRM"
+    ],
+    [
+     "Kamila Duda",
+     "Agencja HR",
+     "Demo produktu",
+     "W CRM"
+    ]
+   ],
+   "new": [
+    "Tomasz Zieliński",
+    "Firma transportowa",
+    "Demo produktu",
+    "Nowy"
+   ],
+   "st0": "Nowy",
+   "st1": "W CRM",
+   "toast": "Lead w HubSpot, handlowiec dostał zadanie",
+   "toast_app": "hubspot"
+  }
+ },
+ "salesforce": {
+  "name": "Salesforce",
+  "cat": "crm",
+  "what": "Jeden z największych systemów CRM na świecie: sprzedaż, obsługa klienta i marketing. Integracje działają przez REST API, Bulk API 2.0 oraz zdarzenia (Platform Events, Change Data Capture), z autoryzacją OAuth 2.0.",
+  "benefits": [
+   "Zapytania z formularzy, czatów i telefonów trafiają do Salesforce jako leady z pełnym kontekstem.",
+   "Faktury, płatności i zamówienia z innych systemów widoczne przy koncie klienta.",
+   "AI przygotowuje podsumowanie konta i proponuje handlowcowi kolejny krok."
+  ],
+  "how": [
+   "Tworzymy osobnego użytkownika integracyjnego z dostępem tylko do potrzebnych obiektów i pól.",
+   "Łączymy przez REST API, a duże ilości danych przenosimy przez Bulk API 2.0.",
+   "Zmiany odbieramy przez Change Data Capture lub Platform Events i testujemy całość w sandboksie."
+  ],
+  "flow": [
+   "Szansa sprzedaży wygrana w Salesforce",
+   "Change Data Capture wysyła zdarzenie",
+   "Faktura powstaje w Fakturowni",
+   "Zespół realizacji dostaje zadanie w Teams"
+  ],
+  "related": [
+   "outlook",
+   "microsoft-teams",
+   "docusign"
+  ],
+  "lead": "Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.",
+  "uses": [
+   {
+    "t": "Przeniesienie z poprzedniego CRM",
+    "d": "Przy starcie przenosimy kontakty i historię z poprzedniego systemu, łącząc duplikaty i ujednolicając pola."
+   },
+   {
+    "t": "Umowa do podpisu z szansy",
+    "d": "Wygrana szansa tworzy umowę z szablonu i wysyła ją do podpisu w DocuSign, a status wraca do Salesforce."
+   },
+   {
+    "t": "Zgłoszenia serwisowe z e-maila",
+    "d": "Wiadomości od klientów tworzą zgłoszenia (Cases) przypisane do konta, z priorytetem nadanym przez AI."
+   },
+   {
+    "t": "Dane z ERP przy koncie",
+    "d": "Saldo, limit kredytowy i ostatnie zamówienia z ERP synchronizują się z kontem klienta."
+   },
+   {
+    "t": "Cennik z jednego źródła",
+    "d": "Katalog produktów i ceny z ERP aktualizują się w Salesforce, więc oferty mają zawsze aktualne ceny."
+   },
+   {
+    "t": "Raport dla zarządu",
+    "d": "Co poniedziałek kierownictwo dostaje zestawienie lejka, wygranych i zagrożonych szans, e-mailem lub w Teams."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy nasza edycja Salesforce ma dostęp do API?",
+    "a": "Dostęp do API jest m.in. w edycjach Enterprise i Unlimited. W niższych edycjach może wymagać dodatku albo nie być dostępny. Sprawdzamy to na początku, razem z dziennym limitem zapytań, który zależy od edycji i liczby licencji."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp integracji?",
+    "a": "Integracja działa na osobnym użytkowniku z uprawnieniami tylko do potrzebnych obiektów i pól, z autoryzacją OAuth 2.0. Jej działania widać w historii zmian, a dostęp możesz w każdej chwili odebrać."
+   },
+   {
+    "q": "Czy testujecie na naszych danych produkcyjnych?",
+    "a": "Nie. Budujemy i testujemy w sandboksie, a na produkcję przenosimy gotową, sprawdzoną konfigurację. Jeśli Twoja edycja nie ma sandboksa, używamy osobnego środowiska deweloperskiego."
+   },
+   {
+    "q": "Kto płaci za licencje i integrację?",
+    "a": "Licencje Salesforce opłacasz bezpośrednio w Salesforce. Koszt integracji zależy od liczby systemów, obiektów i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "kanban",
+  "scene": {
+   "name": "Szanse sprzedaży · B2B",
+   "stages": [
+    "Propozycja",
+    "Negocjacje",
+    "Wygrana"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Wózki widłowe – Lisowski",
+     "v": "186 000 zł"
+    },
+    {
+     "s": 0,
+     "t": "Regały magazynowe",
+     "v": "42 500 zł"
+    },
+    {
+     "s": 1,
+     "t": "Serwis floty – Kubiak",
+     "v": "68 000 zł"
+    },
+    {
+     "s": 1,
+     "t": "Leasing 3 wózków – Baran",
+     "v": "124 800 zł"
+    },
+    {
+     "s": 2,
+     "t": "Części zamienne – Sowa",
+     "v": "15 300 zł"
+    }
+   ],
+   "move": 3,
+   "toast": "Szansa wygrana, faktura w Fakturowni",
+   "toast_app": "fakturownia"
+  }
+ },
+ "zoho-crm": {
+  "name": "Zoho CRM",
+  "cat": "crm",
+  "what": "CRM z pakietu Zoho dla małych i średnich firm. Ma REST API z autoryzacją OAuth 2.0, webhooki w regułach workflow i własny język skryptów Deluge. Konto może działać w centrum danych Zoho w UE.",
+  "benefits": [
+   "Leady ze strony, komunikatorów i reklam trafiają do Zoho CRM z kompletem danych.",
+   "Kolejne kroki sprzedaży i przypomnienia tworzą się same, według Twoich reguł.",
+   "Dane ze sklepu, fakturowania i poczty widoczne w jednej karcie klienta."
+  ],
+  "how": [
+   "Rejestrujemy klienta API w Zoho API Console, z zakresami tylko do potrzebnych modułów.",
+   "Łączymy się z adresami API Twojego centrum danych, np. zohoapis.eu, i dbamy o odnawianie tokenów.",
+   "Zmiany odbieramy webhookami z reguł workflow, a logikę wewnątrz CRM piszemy w Deluge."
+  ],
+  "flow": [
+   "Formularz na stronie WordPress",
+   "W Zoho CRM powstaje lead ze źródłem",
+   "Reguła przypisuje handlowca według regionu",
+   "Klient dostaje e-mail, handlowiec zadanie w CRM"
+  ],
+  "related": [
+   "gmail",
+   "make",
+   "whatsapp"
+  ],
+  "lead": "Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.",
+  "uses": [
+   {
+    "t": "Proces sprzedaży krok po kroku",
+    "d": "Blueprint w Zoho CRM pilnuje kolejności etapów, np. bez wysłanej oferty transakcja nie przejdzie do negocjacji."
+   },
+   {
+    "t": "Rozmowy z komunikatorów",
+    "d": "Wiadomości z WhatsAppa lub czatu na stronie zapisują się w historii kontaktu w Zoho CRM."
+   },
+   {
+    "t": "Oferty z produktów w CRM",
+    "d": "Moduł ofert (Quotes) tworzy PDF z produktami i cenami, a zaakceptowana oferta zamienia się w zamówienie."
+   },
+   {
+    "t": "Faktury z polskiego systemu",
+    "d": "Wygrana transakcja wystawia fakturę w Fakturowni lub wFirmie, a status płatności wraca do CRM."
+   },
+   {
+    "t": "Ocena leadów przez AI",
+    "d": "AI ocenia nowe zapytania pod kątem budżetu i pilności i ustawia priorytet w polu leada."
+   },
+   {
+    "t": "Raport aktywności zespołu",
+    "d": "Co tydzień kierownik dostaje liczbę rozmów, spotkań i nowych transakcji każdej osoby."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Zoho CRM ma limity API?",
+    "a": "Tak. Dzienny limit zapytań, liczony w kredytach API, zależy od edycji i liczby licencji. Sprawdzamy go przed startem i projektujemy integrację tak, żeby się w nim mieściła, np. odbierając zmiany webhookami zamiast ciągłego odpytywania."
+   },
+   {
+    "q": "Gdzie są przechowywane nasze dane?",
+    "a": "Zoho ma centrum danych w UE. Jeśli Twoje konto w nim działa, integracja łączy się z europejskimi adresami API, a serwery automatyzacji też wybieramy w UE. Do modeli AI przekazujemy tylko pola potrzebne do zadania."
+   },
+   {
+    "q": "Czy zostaną nasze obecne pola i reguły?",
+    "a": "Tak. Zaczynamy od przeglądu modułów, pól i reguł workflow. Integrację dopasowujemy do nich, a nowe pola dodajemy tylko tam, gdzie brakuje danych. Niczego nie usuwamy bez Twojej zgody."
+   },
+   {
+    "q": "Kto płaci za Zoho i ile kosztuje integracja?",
+    "a": "Licencje Zoho CRM opłacasz bezpośrednio w Zoho. Koszt integracji zależy od liczby źródeł danych i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "kanban",
+  "scene": {
+   "name": "Transakcje · szkolenia",
+   "stages": [
+    "Kwalifikacja",
+    "Oferta",
+    "Wygrana"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Szkolenie BHP – Kubiak",
+     "v": "4 800 zł"
+    },
+    {
+     "s": 0,
+     "t": "Excel dla działu – Mazur",
+     "v": "6 200 zł"
+    },
+    {
+     "s": 1,
+     "t": "Kurs Power BI – Sikora",
+     "v": "9 900 zł"
+    },
+    {
+     "s": 1,
+     "t": "Coaching kadry – Wilk",
+     "v": "14 500 zł"
+    },
+    {
+     "s": 2,
+     "t": "Onboarding – Pietrzak",
+     "v": "7 300 zł"
+    }
+   ],
+   "move": 1,
+   "toast": "Oferta PDF wysłana klientowi z Gmaila",
+   "toast_app": "gmail"
+  }
+ },
+ "bitrix24": {
+  "name": "Bitrix24",
+  "cat": "crm",
+  "what": "Platforma do pracy firmy: CRM, zadania, czat zespołu i otwarte linie z komunikatorami, w chmurze lub na własnym serwerze. Integracje działają przez REST API Bitrix24: webhookiem dla jednego portalu albo aplikacją z OAuth 2.0.",
+  "benefits": [
+   "Leady z formularzy, komunikatorów i telefonów trafiają do jednego CRM z historią kontaktu.",
+   "Kolejne kroki, zadania i przypomnienia tworzą się same po zmianie etapu deala.",
+   "Faktury, płatności i stany z innych systemów widoczne przy kliencie w Bitrix24."
+  ],
+  "how": [
+   "Tworzymy webhook przychodzący lub lokalną aplikację z uprawnieniami tylko do CRM i zadań.",
+   "Zdarzenia, np. nowy deal lub zmianę etapu, odbieramy webhookami wychodzącymi.",
+   "Mapujemy etapy, pola i osoby odpowiedzialne zgodnie z Twoim procesem sprzedaży."
+  ],
+  "flow": [
+   "Klient pisze na Telegramie przez otwartą linię",
+   "W Bitrix24 powstaje lead z historią rozmowy",
+   "Po wygraniu deala faktura trafia do Fakturowni",
+   "Magazyn dostaje zadanie w Bitrix24"
+  ],
+  "related": [
+   "telegram",
+   "n8n",
+   "fakturownia"
+  ],
+  "lead": "Porządkujemy Bitrix24 tak, żeby był centrum pracy firmy: leady z każdego kanału, deale, zadania i dokumenty łączą się z Twoim sklepem, fakturowaniem i komunikatorami.",
+  "uses": [
+   {
+    "t": "Roboty na etapach deala",
+    "d": "Roboty i wyzwalacze Bitrix24 ustawiają zadania i wiadomości na każdym etapie, a my dodajemy kroki w innych systemach."
+   },
+   {
+    "t": "Zamówienia ze sklepu jako deale",
+    "d": "Zamówienia z WooCommerce lub BaseLinkera trafiają do Bitrix24 jako deale z produktami i kwotą."
+   },
+   {
+    "t": "Czat na stronie w CRM",
+    "d": "Widżet czatu Bitrix24 na stronie zapisuje rozmowy w otwartej linii, a nowy kontakt od razu w CRM."
+   },
+   {
+    "t": "Bot na otwartej linii",
+    "d": "Asystent AI odpowiada na częste pytania w otwartej linii i przekazuje rozmowę konsultantowi, gdy trzeba."
+   },
+   {
+    "t": "Raport sprzedaży bez eksportu",
+    "d": "Deale, kwoty i źródła trafiają co tydzień do Google Sheets lub Looker Studio, bez ręcznego eksportu."
+   },
+   {
+    "t": "Przeniesienie z innego CRM",
+    "d": "Kontakty, firmy i historia z poprzedniego systemu trafiają do Bitrix24 z zachowaniem powiązań."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Webhook czy aplikacja: co wybieracie?",
+    "a": "Dla jednej firmy zwykle wystarcza webhook przychodzący z ograniczonymi uprawnieniami. Aplikację z OAuth 2.0 budujemy, gdy integracja ma mieć własne okna w Bitrix24 albo działać na kilku portalach. Klucze przechowujemy po stronie serwera."
+   },
+   {
+    "q": "Czy REST API jest w każdym planie Bitrix24?",
+    "a": "Dostęp do REST API, webhooków i części aplikacji zależy od planu Bitrix24. Sprawdzamy to przed startem. Plan opłacasz bezpośrednio w Bitrix24, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy to działa z Bitrix24 na naszym serwerze?",
+    "a": "Tak. Wersja na własnym serwerze też ma REST API, a integracja łączy się z adresem Twojego portalu. Dbamy wtedy także o to, żeby serwer był osiągalny dla webhooków."
+   },
+   {
+    "q": "Czy zespół będzie pracował jak dotąd?",
+    "a": "Tak. Automatyzacja uzupełnia deale, zadania i kontakty w tym samym portalu, a ludzie pracują w znanych widokach. Pola wypełniane automatycznie oznaczamy, żeby było jasne, skąd pochodzą."
+   }
+  ],
+  "scene_type": "kanban",
+  "scene": {
+   "name": "Deale · meble na wymiar",
+   "stages": [
+    "Nowy lead",
+    "Wycena",
+    "Wygrany"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Kuchnia – Kowalska",
+     "v": "23 400 zł"
+    },
+    {
+     "s": 0,
+     "t": "Szafa wnękowa – Bąk",
+     "v": "6 800 zł"
+    },
+    {
+     "s": 1,
+     "t": "Garderoba – Zawadzki",
+     "v": "11 900 zł"
+    },
+    {
+     "s": 1,
+     "t": "Zabudowa biura – Rogala",
+     "v": "38 200 zł"
+    },
+    {
+     "s": 2,
+     "t": "Łazienka – Wójcicka",
+     "v": "9 600 zł"
+    }
+   ],
+   "move": 2,
+   "toast": "Faktura zaliczkowa wystawiona w Fakturowni",
+   "toast_app": "fakturownia"
+  }
+ },
+ "monday": {
+  "name": "monday.com",
+  "cat": "crm",
+  "what": "Platforma do zarządzania pracą: tablice z projektami, zadaniami i lejkiem sprzedaży (monday CRM). Integracje działają przez monday.com API oparte na GraphQL, webhooki tablic i aplikacje z autoryzacją OAuth.",
+  "benefits": [
+   "Zlecenia z formularzy, sklepu i e-maila same tworzą elementy na właściwej tablicy.",
+   "Zmiana statusu uruchamia działanie w innym systemie: fakturę, e-mail, wiadomość dla klienta.",
+   "Zespół pracuje na tablicy, a raport dla kierownika powstaje z tych samych danych."
+  ],
+  "how": [
+   "Łączymy się tokenem konta technicznego, które widzi tylko potrzebne tablice, albo aplikacją z OAuth.",
+   "Nowe elementy i zmiany w kolumnach odbieramy webhookami tablicy.",
+   "Projektujemy kolumny i statusy tak, żeby automatyzacje i zespół rozumieli je tak samo."
+  ],
+  "flow": [
+   "Klient wypełnia formularz zlecenia",
+   "Na tablicy monday.com powstaje element z terminem",
+   "Status „Gotowe” wystawia fakturę w inFakt",
+   "Klient dostaje e-mail z fakturą i podsumowaniem"
+  ],
+  "related": [
+   "slack",
+   "gmail",
+   "make"
+  ],
+  "lead": "Łączymy monday.com z resztą firmy: zlecenia, leady i zadania trafiają na tablice same, a zmiana statusu uruchamia faktury, e-maile i powiadomienia w innych systemach.",
+  "uses": [
+   {
+    "t": "Zlecenia z e-maila na tablicę",
+    "d": "Wiadomość na adres zleceń tworzy element z klientem, terminem i załącznikami, a AI uzupełnia kategorię."
+   },
+   {
+    "t": "Powiązane tablice",
+    "d": "Kolumny powiązań łączą klientów, projekty i faktury, więc te same dane nie są wpisywane dwa razy."
+   },
+   {
+    "t": "Czas pracy do rozliczenia",
+    "d": "Czas z kolumny śledzenia czasu sumuje się przy projekcie i trafia do faktury lub raportu dla klienta."
+   },
+   {
+    "t": "Status dla klienta bez konta",
+    "d": "Klient dostaje e-mail ze statusem swojego zlecenia, bez zakładania konta w monday.com."
+   },
+   {
+    "t": "Pulpit dla zarządu",
+    "d": "Pulpity zbierają dane z kilku tablic: obciążenie zespołu, terminy i wartość lejka sprzedaży."
+   },
+   {
+    "t": "Przypomnienia o terminach",
+    "d": "Dzień przed terminem osoba odpowiedzialna dostaje przypomnienie na Slacku lub w Teams."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy wbudowane automatyzacje monday.com nie wystarczą?",
+    "a": "Do prostych reguł często tak, i wtedy z nich korzystamy. Mają jednak miesięczne limity akcji zależne od planu i ograniczony wybór aplikacji. Integrację przez API budujemy, gdy potrzebne są inne systemy, AI lub więcej akcji."
+   },
+   {
+    "q": "Czy API monday.com ma limity?",
+    "a": "Tak. API oparte na GraphQL ma limity złożoności zapytań na minutę. Dlatego pobieramy tylko potrzebne kolumny, a zmiany odbieramy webhookami zamiast ciągłego odpytywania."
+   },
+   {
+    "q": "Co, gdy monday.com zmieni API?",
+    "a": "monday.com regularnie wydaje nowe wersje API i zapowiada wycofanie starszych z wyprzedzeniem. W ramach opieki przełączamy integrację na nową wersję i sprawdzamy ją na tablicy testowej."
+   },
+   {
+    "q": "Kto płaci za monday.com i za integrację?",
+    "a": "Plan monday.com opłacasz bezpośrednio w monday.com, według liczby miejsc. Koszt integracji zależy od liczby tablic, systemów i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Zlecenia · grudzień",
+   "cols": [
+    "Zlecenie",
+    "Klient",
+    "Termin",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Strona produktu",
+     "Joanna Krawiec",
+     "07.12",
+     "Gotowe"
+    ],
+    [
+     "Sesja zdjęciowa",
+     "Adam Pawłowski",
+     "10.12",
+     "W toku"
+    ],
+    [
+     "Baner na targi",
+     "Michał Czarnecki",
+     "11.12",
+     "W toku"
+    ]
+   ],
+   "new": [
+    "Katalog PDF",
+    "Natalia Gajewska",
+    "09.12",
+    "W toku"
+   ],
+   "st0": "W toku",
+   "st1": "Gotowe",
+   "toast": "Faktura wystawiona w inFakt, klient dostał e-mail",
+   "toast_app": "infakt"
+  }
+ },
+ "activecampaign": {
+  "name": "ActiveCampaign",
+  "cat": "crm",
+  "what": "Platforma do e-mail marketingu i automatyzacji z wbudowanym CRM. Integracje działają przez ActiveCampaign API (v3) z kluczem API, webhooki i gotowe integracje ze sklepami, np. WooCommerce i Shopify.",
+  "benefits": [
+   "Każdy nowy kontakt dostaje właściwą serię e-maili, zależnie od tego, skąd przyszedł i czego szuka.",
+   "Zachowanie klienta na stronie i w sklepie podpowiada, kiedy handlowiec powinien zadzwonić.",
+   "Dane kontaktów zgodne z CRM, sklepem i fakturowaniem, bez ręcznych importów."
+  ],
+  "how": [
+   "Łączymy się przez API v3 kluczem API i adresem Twojego konta, przechowywanymi po stronie serwera.",
+   "Dane ze sklepu i strony przekazujemy jako pola, tagi i zdarzenia (event tracking).",
+   "Webhooki informują inne systemy o nowych kontaktach, wypisach i zmianach w dealach."
+  ],
+  "flow": [
+   "Klient pobiera poradnik ze strony",
+   "Kontakt trafia do ActiveCampaign z tagiem tematu",
+   "Automatyzacja wysyła serię trzech e-maili",
+   "Po kliknięciu w ofertę handlowiec dostaje deal"
+  ],
+  "related": [
+   "woo",
+   "pipedrive",
+   "calendly"
+  ],
+  "lead": "Wdrażamy ActiveCampaign tak, żeby marketing i sprzedaż działały na tych samych danych: zapisy, zakupy i zachowania klientów uruchamiają automatyzacje, a gorące kontakty trafiają do handlowców.",
+  "uses": [
+   {
+    "t": "Porzucony koszyk",
+    "d": "Klient, który nie dokończył zakupu w sklepie, dostaje przypomnienie z produktami z koszyka."
+   },
+   {
+    "t": "Punktacja kontaktów",
+    "d": "Punkty za kliknięcia i odwiedziny strony wskazują, kto jest gotowy na rozmowę. Punktacja jest w wybranych planach."
+   },
+   {
+    "t": "Seria po pierwszym zakupie",
+    "d": "Nowy klient dostaje e-maile z instrukcją, poradami i prośbą o opinię, w ustalonych odstępach."
+   },
+   {
+    "t": "Segmenty z danych zakupowych",
+    "d": "Klienci są dzieleni według kategorii i wartości zakupów, więc oferty trafiają tylko do osób, których dotyczą."
+   },
+   {
+    "t": "Spotkanie z automatu",
+    "d": "E-mail zawiera link do Calendly, a rezerwacja przesuwa deal na etap „Spotkanie” w ActiveCampaign."
+   },
+   {
+    "t": "Zgody i wypisy w jednym miejscu",
+    "d": "Wypis z newslettera aktualizuje zgody w CRM i sklepie, więc nikt nie dostaje niechcianych wiadomości."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy ActiveCampaign zastąpi nasz CRM?",
+    "a": "Nie musi. Przy prostym procesie wystarcza wbudowany CRM z dealami. Jeśli używasz już Pipedrive lub HubSpot, synchronizujemy kontakty i zdarzenia, a ActiveCampaign zostaje narzędziem do e-maili i automatyzacji."
+   },
+   {
+    "q": "Jak liczony jest koszt ActiveCampaign?",
+    "a": "Cena planu zależy od liczby kontaktów i wybranych funkcji. Płacisz bezpośrednio ActiveCampaign, dlatego dbamy o czystą listę bez duplikatów i martwych adresów. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak dbacie o zgody i RODO?",
+    "a": "Zapisy zbieramy z wyraźną zgodą i datą, a wypis działa w każdym e-mailu. Z ActiveCampaign zawierasz umowę powierzenia danych, a do platformy przekazujemy tylko pola potrzebne do komunikacji."
+   },
+   {
+    "q": "Czy e-maile nie będą trafiać do spamu?",
+    "a": "Konfigurujemy uwierzytelnienie domeny nadawcy (SPF, DKIM i DMARC) i wysyłamy z Twojej domeny. Dostarczalność zależy też od jakości listy i treści, więc pomagamy ustawić rozsądne zasady wysyłki."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Kontakty · punktacja",
+   "cols": [
+    "Kontakt",
+    "Źródło",
+    "Punkty",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Karolina Mazur",
+     "Poradnik PDF",
+     "72",
+     "Do handlowca"
+    ],
+    [
+     "Piotr Sadowski",
+     "Webinar",
+     "35",
+     "Lead"
+    ],
+    [
+     "Alicja Krajewska",
+     "Newsletter",
+     "18",
+     "Lead"
+    ]
+   ],
+   "new": [
+    "Damian Wysocki",
+    "Cennik na stronie",
+    "64",
+    "Lead"
+   ],
+   "st0": "Lead",
+   "st1": "Do handlowca",
+   "toast": "Gorący lead: powiadomienie na #sprzedaż",
+   "toast_app": "slack"
+  }
+ },
+ "mailchimp": {
+  "name": "Mailchimp",
+  "cat": "crm",
+  "what": "Platforma e-mail marketingu firmy Intuit: listy odbiorców, kampanie i automatyczne ścieżki (Customer Journeys). Integracje działają przez Mailchimp Marketing API, webhooki listy i oficjalne wtyczki, np. do WooCommerce.",
+  "benefits": [
+   "Nowi klienci i zapisy z formularzy trafiają na listę od razu, z tagami i zgodą.",
+   "Wiadomości trafiają do właściwych osób, według zakupów i zainteresowań, a nie do wszystkich.",
+   "Wypisy i zmiany danych synchronizują się z CRM, więc listy się nie rozjeżdżają."
+  ],
+  "how": [
+   "Łączymy się przez Marketing API kluczem API lub OAuth, przechowywanym po stronie serwera.",
+   "Ustalamy pola, tagi i zgody marketingowe na liście, zgodne z RODO.",
+   "Wypisy i zmiany danych odbieramy webhookami listy i przenosimy do CRM."
+  ],
+  "flow": [
+   "Klient kupuje w sklepie WooCommerce",
+   "Kontakt trafia do Mailchimp z tagiem kategorii",
+   "Startuje ścieżka powitalna z trzema e-mailami",
+   "Wypis z listy aktualizuje zgodę w HubSpot"
+  ],
+  "related": [
+   "woo",
+   "klaviyo",
+   "sheets"
+  ],
+  "lead": "Łączymy Mailchimp ze sklepem, CRM i formularzami: lista odbiorców uzupełnia się sama, ze zgodami i tagami, a kampanie i ścieżki trafiają do osób, których naprawdę dotyczą.",
+  "uses": [
+   {
+    "t": "Podwójne potwierdzenie zapisu",
+    "d": "Nowy subskrybent potwierdza zapis w e-mailu, a Mailchimp zapisuje czas i źródło zgody."
+   },
+   {
+    "t": "Zapis przy zakupie",
+    "d": "Zgoda na newsletter zaznaczona w koszyku zapisuje klienta na listę z tagiem pierwszego zakupu."
+   },
+   {
+    "t": "Powrót nieaktywnych klientów",
+    "d": "Klienci, którzy dawno nie kupowali, dostają ścieżkę z przypomnieniem i ofertą."
+   },
+   {
+    "t": "E-maile transakcyjne",
+    "d": "Potwierdzenia i powiadomienia z aplikacji wychodzą przez Mailchimp Transactional, płatny dodatek do Mailchimp."
+   },
+   {
+    "t": "Wyniki kampanii obok sprzedaży",
+    "d": "Otwarcia, kliknięcia i wypisy trafiają do arkusza Google, obok sprzedaży z tego samego okresu."
+   },
+   {
+    "t": "Porządek na liście",
+    "d": "Odbite adresy i nieaktywne kontakty są oznaczane i archiwizowane, żeby nie płacić za puste rekordy."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak liczony jest koszt Mailchimp?",
+    "a": "Cena planu zależy od liczby kontaktów na koncie, także tych, które się wypisały, dopóki ich nie zarchiwizujesz. Plan opłacasz bezpośrednio w Mailchimp. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Gdzie Mailchimp przechowuje dane?",
+    "a": "Mailchimp przechowuje dane na serwerach w USA i udostępnia umowę powierzenia danych (DPA). Na listę przekazujemy tylko pola potrzebne do komunikacji, a zgody zbieramy z datą i źródłem."
+   },
+   {
+    "q": "Czy wysyłka będzie z naszej domeny?",
+    "a": "Tak. Weryfikujemy domenę nadawcy i konfigurujemy jej uwierzytelnienie (SPF, DKIM i DMARC), dzięki czemu wiadomości wychodzą z Twojego adresu i rzadziej trafiają do spamu."
+   },
+   {
+    "q": "Co z kontaktami, które już mamy?",
+    "a": "Przed importem łączymy duplikaty i sprawdzamy, kto ma zgodę marketingową. Do Mailchimp trafiają tylko osoby, do których możesz legalnie pisać, z informacją o źródle zgody."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Lista · newsletter sklepu",
+   "cols": [
+    "Kontakt",
+    "Źródło",
+    "Tag",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Monika Szewczyk",
+     "Koszyk",
+     "Kawa",
+     "Subskrybent"
+    ],
+    [
+     "Łukasz Pawlak",
+     "Formularz",
+     "Herbata",
+     "Subskrybent"
+    ],
+    [
+     "Ewelina Kubacka",
+     "Konkurs",
+     "Kawa",
+     "Oczekuje"
+    ]
+   ],
+   "new": [
+    "Bartosz Wilczek",
+    "Koszyk",
+    "Akcesoria",
+    "Oczekuje"
+   ],
+   "st0": "Oczekuje",
+   "st1": "Subskrybent",
+   "toast": "Zapis potwierdzony, zgoda zapisana w HubSpot",
+   "toast_app": "hubspot"
+  }
+ },
+ "klaviyo": {
+  "name": "Klaviyo",
+  "cat": "crm",
+  "what": "Platforma marketingowa dla sklepów internetowych: e-maile i automatyczne przepływy (flows) oparte na zachowaniu klientów. Integracje działają przez Klaviyo API z kluczami o zawężonych uprawnieniach i oficjalne integracje sklepów.",
+  "benefits": [
+   "Wiadomości reagują na to, co klient robi w sklepie: ogląda, dodaje do koszyka, kupuje.",
+   "Profil klienta łączy zakupy, kliknięcia i zgody w jednym miejscu.",
+   "Dane z innych systemów, np. sklepu stacjonarnego, wzbogacają segmenty i przepływy."
+  ],
+  "how": [
+   "Podłączamy oficjalną integrację Twojego sklepu, np. Shopify, WooCommerce lub Magento.",
+   "Brakujące zdarzenia wysyłamy przez Events API, kluczem prywatnym tylko z potrzebnymi uprawnieniami.",
+   "Projektujemy przepływy i segmenty, a całość testujemy na profilach testowych."
+  ],
+  "flow": [
+   "Klient zaczyna zamówienie w Shopify i nie kończy",
+   "Klaviyo uruchamia przepływ porzuconego koszyka",
+   "Po godzinie wychodzi e-mail z produktami z koszyka",
+   "Zakup zatrzymuje kolejne przypomnienia"
+  ],
+  "related": [
+   "shopify",
+   "woo",
+   "google-analytics"
+  ],
+  "lead": "Wdrażamy Klaviyo w sklepach internetowych: dane o zakupach i zachowaniu klientów płyną ze sklepu i innych systemów, a przepływy e-mail reagują na to, co klient naprawdę robi.",
+  "uses": [
+   {
+    "t": "Produkt znowu dostępny",
+    "d": "Klient zapisuje się na powiadomienie przy niedostępnym produkcie, a e-mail wychodzi, gdy towar wraca."
+   },
+   {
+    "t": "Ponowny zakup we właściwym czasie",
+    "d": "Przy produktach, które się kończą, np. kawie czy kosmetykach, przypomnienie wychodzi, gdy zwykle przychodzi pora na kolejny zakup."
+   },
+   {
+    "t": "Zakupy ze sklepu stacjonarnego",
+    "d": "Zakupy z kasy w sklepie stacjonarnym trafiają do profilu klienta, więc e-maile uwzględniają oba kanały."
+   },
+   {
+    "t": "Prośba o opinię po dostawie",
+    "d": "Gdy przesyłka jest doręczona, klient dostaje prośbę o opinię o produkcie, który kupił."
+   },
+   {
+    "t": "Segmenty według wartości klienta",
+    "d": "Najlepsi klienci, nowi i ci, którzy dawno nie kupowali, dostają osobne kampanie i oferty."
+   },
+   {
+    "t": "Formularze zapisu na stronie",
+    "d": "Formularze Klaviyo zbierają zapisy ze zgodą, a nowy subskrybent od razu dostaje wiadomość powitalną."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Klaviyo działa z każdą platformą sklepową?",
+    "a": "Oficjalne integracje Klaviyo obejmują m.in. Shopify, WooCommerce i Magento. Gdy platforma nie ma gotowej integracji, przesyłamy zdarzenia i katalog produktów przez Klaviyo API."
+   },
+   {
+    "q": "Jak liczony jest koszt Klaviyo?",
+    "a": "Cena planu zależy od liczby aktywnych profili i limitu wysyłek. Płacisz bezpośrednio Klaviyo. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak dbacie o RODO w Klaviyo?",
+    "a": "Zapisy zbieramy z wyraźną zgodą, a Klaviyo przechowuje w profilu jej źródło i datę. Z Klaviyo zawierasz umowę powierzenia danych, a przez API przekazujemy tylko dane potrzebne do komunikacji."
+   },
+   {
+    "q": "Co, gdy Klaviyo zmieni API?",
+    "a": "Klaviyo oznacza wersje API datami i zapowiada wycofanie starszych z wyprzedzeniem. W ramach opieki przełączamy integrację na nowszą wersję i sprawdzamy zdarzenia na profilach testowych."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Porzucone koszyki",
+   "cols": [
+    "Klient",
+    "Koszyk",
+    "Wartość",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Zuzanna Malinowska",
+     "Krem i serum",
+     "238 zł",
+     "Zakup"
+    ],
+    [
+     "Kacper Jabłoński",
+     "Szampon",
+     "64 zł",
+     "E-mail wysłany"
+    ],
+    [
+     "Oliwia Ostrowska",
+     "Zestaw prezentowy",
+     "189 zł",
+     "Zakup"
+    ]
+   ],
+   "new": [
+    "Weronika Stępień",
+    "Balsam i olejek",
+    "152 zł",
+    "E-mail wysłany"
+   ],
+   "st0": "E-mail wysłany",
+   "st1": "Zakup",
+   "toast": "Zamówienie #3317 opłacone, przypomnienia wstrzymane",
+   "toast_app": "shopify"
+  }
+ },
+ "intercom": {
+  "name": "Intercom",
+  "cat": "crm",
+  "what": "Platforma obsługi klienta z czatem na stronie (Messenger), wspólną skrzynką zespołu i agentem AI Fin. Integracje działają przez REST API Intercom, webhooki i aplikacje z autoryzacją OAuth.",
+  "benefits": [
+   "Agent AI Fin odpowiada na częste pytania od razu, a trudniejsze sprawy przekazuje zespołowi.",
+   "Konsultant widzi w rozmowie dane klienta z Twojego sklepu lub CRM, bez szukania.",
+   "Rozmowy z czatu, e-maila i komunikatorów trafiają do jednej skrzynki."
+  ],
+  "how": [
+   "Tworzymy aplikację w Intercom Developer Hub z dostępem tylko do potrzebnych danych.",
+   "Łączymy Fin i przepływy (Workflows) z Twoim sklepem lub CRM przez konektory danych.",
+   "Odbieramy webhooki o rozmowach i przekazujemy zgłoszenia oraz leady do Twoich systemów."
+  ],
+  "flow": [
+   "Klient pyta w Messengerze o zwrot",
+   "Fin sprawdza zamówienie w Shopify",
+   "Podaje termin i instrukcję zwrotu",
+   "Nietypową sprawę przekazuje zespołowi z podsumowaniem"
+  ],
+  "related": [
+   "openai",
+   "hubspot",
+   "zendesk"
+  ],
+  "lead": "Wdrażamy Intercom tak, żeby obsługa klienta była szybka i spójna: Fin odpowiada na podstawie Twojej wiedzy i danych o zamówieniach, a zespół dostaje sprawy z pełnym kontekstem.",
+  "uses": [
+   {
+    "t": "Wiedza, z której korzysta Fin",
+    "d": "Porządkujemy artykuły centrum pomocy i odpowiedzi, z których korzysta Fin, żeby odpowiadał zgodnie z Twoją ofertą."
+   },
+   {
+    "t": "Leady z czatu do CRM",
+    "d": "Pytania o ofertę zamieniają się w leady w HubSpot lub Pipedrive, z historią rozmowy."
+   },
+   {
+    "t": "Rozpoznanie zalogowanych klientów",
+    "d": "Zalogowany klient jest rozpoznawany w Messengerze, więc nie podaje ponownie e-maila ani numeru zamówienia."
+   },
+   {
+    "t": "Pomoc w odpowiednim momencie",
+    "d": "Klient, który długo stoi na stronie cennika lub w koszyku, dostaje w Messengerze pomocną wiadomość."
+   },
+   {
+    "t": "Ocena po rozmowie",
+    "d": "Po zamknięciu rozmowy klient ocenia obsługę, a wyniki trafiają do raportu dla zespołu."
+   },
+   {
+    "t": "Błędy do zespołu technicznego",
+    "d": "Błąd zgłoszony na czacie trafia jako zadanie do ClickUp, a klient dostaje informację, gdy zostanie naprawiony."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ile kosztuje Fin i kto za to płaci?",
+    "a": "Intercom rozlicza licencje zespołu, a Fin osobno, za rozwiązane rozmowy. Płacisz bezpośrednio Intercom. Ustawiamy Fin tak, żeby przekazywał ludziom sprawy, których nie powinien zamykać sam. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Gdzie Intercom przechowuje dane?",
+    "a": "Intercom oferuje przechowywanie danych w regionie UE. Sprawdzamy, w jakim regionie działa Twoje konto, a do Fin i innych modeli przekazujemy tylko dane potrzebne do odpowiedzi."
+   },
+   {
+    "q": "Czy Fin może podać błędną informację?",
+    "a": "Fin odpowiada na podstawie treści, które mu udostępnisz, i można zawęzić go do wybranych źródeł. Testujemy go na prawdziwych pytaniach przed startem, a w sprawach o pieniądze, zwroty i reklamacje decyduje człowiek."
+   },
+   {
+    "q": "Czy zespół będzie pracował jak dotąd?",
+    "a": "Tak. Konsultanci pracują w skrzynce Intercom, a integracja dodaje im dane klienta i porządkuje przydział rozmów. Jeśli Twoja firma używa innego helpdesku, Fin może działać razem z nim."
+   }
+  ],
+  "scene_type": "chat",
+  "scene": {
+   "title": "Messenger · sklep",
+   "sub": "Fin · agent AI",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, chcę zwrócić buty z zamówienia 5832, są za małe."
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry. Zamówienie #5832 dotarło 3 grudnia i mieści się w terminie zwrotu."
+    },
+    {
+     "in": true,
+     "t": "A mogę od razu wymienić na rozmiar 42?"
+    },
+    {
+     "in": false,
+     "t": "Rozmiar 42 jest dostępny. Kurier odbierze obecną parę, a nowa wyjdzie po skanie paczki zwrotnej."
+    },
+    {
+     "in": false,
+     "t": "Wysłać etykietę zwrotną na e-mail podany w zamówieniu?"
+    }
+   ],
+   "btns": [
+    "Tak, wyślij",
+    "Konsultant"
+   ],
+   "toast": "Wymiana zapisana, etykieta InPost wysłana",
+   "toast_app": "inpost"
+  }
+ },
+ "zendesk": {
+  "name": "Zendesk",
+  "cat": "crm",
+  "what": "System obsługi klienta: zgłoszenia (tickety) z e-maila, czatu, telefonu i komunikatorów w jednym miejscu. Integracje działają przez Zendesk API, webhooki uruchamiane regułami (triggers) i aplikacje w panelu agenta.",
+  "benefits": [
+   "Zgłoszenia trafiają od razu do właściwej osoby, z priorytetem i kategorią nadanymi automatycznie.",
+   "Agent widzi przy zgłoszeniu zamówienia i płatności klienta, bez logowania do innych systemów.",
+   "AI przygotowuje szkic odpowiedzi na podstawie historii i bazy wiedzy, a agent go sprawdza."
+  ],
+  "how": [
+   "Łączymy się tokenem API lub przez OAuth, z kontem o ograniczonej roli.",
+   "Reguły (triggers) wysyłają webhooki przy nowym zgłoszeniu lub zmianie statusu.",
+   "W panelu agenta pokazujemy dane z Twojego sklepu lub CRM w aplikacji bocznej."
+  ],
+  "flow": [
+   "Klient pisze e-mail o uszkodzonej przesyłce",
+   "Zendesk tworzy zgłoszenie, AI nadaje kategorię",
+   "Agent widzi zamówienie z BaseLinkera",
+   "Agent zatwierdza szkic, klient dostaje odpowiedź"
+  ],
+  "related": [
+   "aircall",
+   "shopify",
+   "claude"
+  ],
+  "lead": "Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.",
+  "uses": [
+   {
+    "t": "Zwroty i reklamacje według reguł",
+    "d": "Zgłoszenie zwrotu dostaje formularz z numerem zamówienia, a status zwrotu aktualizuje się z systemu sklepu."
+   },
+   {
+    "t": "Terminy odpowiedzi pod kontrolą",
+    "d": "Zasady SLA pilnują czasu odpowiedzi, a zagrożone zgłoszenia trafiają do kierownika zmiany."
+   },
+   {
+    "t": "Rozmowy telefoniczne jako zgłoszenia",
+    "d": "Połączenia z Aircall lub Zendesk Talk zapisują się jako zgłoszenia z nagraniem i notatką."
+   },
+   {
+    "t": "Baza wiedzy z rozwiązanych spraw",
+    "d": "AI wskazuje pytania, które wracają najczęściej, i przygotowuje projekty artykułów do centrum pomocy."
+   },
+   {
+    "t": "Obsługa w języku klienta",
+    "d": "Zgłoszenia w innych językach są tłumaczone dla agenta, a odpowiedź wraca do klienta w jego języku."
+   },
+   {
+    "t": "Raport tematów zgłoszeń",
+    "d": "Co tydzień kierownik widzi, z jakimi sprawami piszą klienci i ile trwa odpowiedź w każdej kategorii."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakiego dostępu do Zendesk potrzebujecie?",
+    "a": "Konta administratora na czas konfiguracji, a dla integracji osobnego tokenu API lub klienta OAuth. Uprawnienia ograniczamy do potrzebnych zgłoszeń i pól. Dostęp możesz w każdej chwili cofnąć w Centrum administracyjnym."
+   },
+   {
+    "q": "Czy wbudowane AI Zendesk nie wystarczy?",
+    "a": "Zendesk ma własne funkcje AI, część z nich w płatnych dodatkach. Korzystamy z nich, gdy pasują, a własne kroki AI dodajemy tam, gdzie potrzebne są dane z Twoich systemów lub inny model."
+   },
+   {
+    "q": "Gdzie Zendesk przechowuje dane?",
+    "a": "Zendesk pozwala wybrać lokalizację danych, np. w UE, w ramach dodatku do wybranych planów. Do modeli AI przekazujemy tylko treść potrzebną do odpowiedzi, przez API dostawców, którzy domyślnie nie trenują na tych danych."
+   },
+   {
+    "q": "Kto płaci za Zendesk i ile kosztuje integracja?",
+    "a": "Licencje agentów i dodatki opłacasz bezpośrednio w Zendesk. Koszt integracji zależy od liczby kanałów, systemów i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "mail",
+  "scene": {
+   "box": "Zgłoszenia · otwarte",
+   "rows": [
+    {
+     "f": "Grażyna Kowalewska",
+     "s": "Faktura korygująca do zamówienia",
+     "d": "09:41"
+    },
+    {
+     "f": "Hubert Nowicki",
+     "s": "Re: Termin dostawy regału",
+     "d": "08:57"
+    },
+    {
+     "f": "Sylwia Pawlik",
+     "s": "Nie mogę zalogować się do konta",
+     "d": "Wczoraj"
+    }
+   ],
+   "new": {
+    "f": "Dariusz Kołodziej",
+    "s": "Uszkodzona paczka, zamówienie 7714",
+    "p": "Karton był zgnieciony, a jedna półka pęknięta. Zdjęcia w załączniku. Co dalej?",
+    "d": "10:12"
+   },
+   "label": "Reklamacja · pilne",
+   "draft": "Dzień dobry, bardzo przepraszamy. Nową półkę wyślemy w czwartek, 10 grudnia, bez odsyłania uszkodzonej. Numer przesyłki przyjdzie e-mailem.",
+   "toast": "Wysyłka nowej półki dodana w BaseLinkerze",
+   "toast_app": "baselinker"
+  }
+ },
+ "clickup": {
+  "name": "ClickUp",
+  "cat": "crm",
+  "what": "Platforma do zarządzania projektami i zadaniami: listy, tablice, dokumenty i czat zespołu w jednym miejscu. Integracje działają przez ClickUp API, webhooki i aplikacje z autoryzacją OAuth.",
+  "benefits": [
+   "Zgłoszenia z formularzy, e-maila i czatu same zamieniają się w zadania z terminem i osobą.",
+   "Statusy zadań informują klienta i resztę systemów, bez dopytywania zespołu.",
+   "Czas pracy i postęp projektów trafiają do raportu i rozliczenia z klientem."
+  ],
+  "how": [
+   "Łączymy się tokenem konta technicznego albo aplikacją z OAuth, z dostępem do wybranych przestrzeni.",
+   "Nowe zadania, zmiany statusów i komentarze odbieramy webhookami ClickUp.",
+   "Ustalamy strukturę przestrzeni, list, statusów i pól własnych pod Twój proces."
+  ],
+  "flow": [
+   "Klient zgłasza błąd przez formularz na stronie",
+   "W ClickUp powstaje zadanie z priorytetem",
+   "Programista zmienia status na „Gotowe”",
+   "Klient dostaje e-mail, że poprawka jest wdrożona"
+  ],
+  "related": [
+   "slack",
+   "drive",
+   "calendar"
+  ],
+  "lead": "Łączymy ClickUp z narzędziami, z których korzysta Twoja firma: zgłoszenia i zlecenia same zamieniają się w zadania, a zmiany statusów informują klientów, zespół i inne systemy.",
+  "uses": [
+   {
+    "t": "Projekt z szablonu po umowie",
+    "d": "Podpisana umowa tworzy w ClickUp projekt z szablonu: listy zadań, terminy i osoby odpowiedzialne."
+   },
+   {
+    "t": "Zadania z wiadomości e-mail",
+    "d": "Wiadomość wysłana na adres listy tworzy zadanie z treścią i załącznikami."
+   },
+   {
+    "t": "Pola własne z innych systemów",
+    "d": "Numer zamówienia, kwota czy adres klienta uzupełniają się w polach własnych zadania, prosto z CRM lub sklepu."
+   },
+   {
+    "t": "Podsumowanie tygodnia dla klienta",
+    "d": "Co tydzień klient dostaje krótkie podsumowanie: co zrobione, co w toku i jakie decyzje czekają po jego stronie."
+   },
+   {
+    "t": "Obciążenie zespołu",
+    "d": "Kierownik widzi, kto ma ile zadań w tym tygodniu, i przenosi pracę, zanim coś się opóźni."
+   },
+   {
+    "t": "Alerty o przekroczonych terminach",
+    "d": "Zadania po terminie trafiają rano do osoby odpowiedzialnej i kierownika na Slacku."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy wbudowane automatyzacje ClickUp nie wystarczą?",
+    "a": "Do reguł wewnątrz ClickUp często tak, i wtedy z nich korzystamy. Mają jednak miesięczne limity zależne od planu. Integrację przez API budujemy, gdy proces obejmuje inne systemy, AI albo większą liczbę akcji."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do ClickUp?",
+    "a": "Integracja działa na osobnym koncie lub aplikacji OAuth, z dostępem tylko do potrzebnych przestrzeni. Tokeny przechowujemy zaszyfrowane, a dostęp możesz w każdej chwili odebrać w ustawieniach ClickUp."
+   },
+   {
+    "q": "Czy API ClickUp ma limity?",
+    "a": "Tak, dopuszczalna liczba zapytań na minutę zależy od planu. Dlatego zmiany odbieramy webhookami, a większe synchronizacje rozkładamy w czasie, żeby przy chwilowych błędach nic nie zginęło."
+   },
+   {
+    "q": "Kto płaci za ClickUp i ile kosztuje integracja?",
+    "a": "Plan ClickUp opłacasz bezpośrednio w ClickUp. Koszt integracji zależy od liczby systemów, list i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "kanban",
+  "scene": {
+   "name": "Projekt · nowa strona",
+   "stages": [
+    "Do zrobienia",
+    "W toku",
+    "Gotowe"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Formularz kontaktowy",
+     "v": "Ola · 09.12"
+    },
+    {
+     "s": 0,
+     "t": "Tłumaczenie na EN",
+     "v": "Kuba · 11.12"
+    },
+    {
+     "s": 1,
+     "t": "Strona cennika",
+     "v": "Marta · 08.12"
+    },
+    {
+     "s": 1,
+     "t": "Poprawka menu mobilnego",
+     "v": "Piotr · dziś"
+    },
+    {
+     "s": 2,
+     "t": "Projekt strony głównej",
+     "v": "Ola · 04.12"
+    }
+   ],
+   "move": 3,
+   "toast": "Klient dostał e-mail: poprawka wdrożona",
+   "toast_app": "gmail"
+  }
+ },
+ "trello": {
+  "name": "Trello",
+  "cat": "crm",
+  "what": "Tablice kanban firmy Atlassian: listy, karty i etykiety pokazują stan pracy całego zespołu. Integracje działają przez Trello REST API, webhooki i Power-Upy, a proste reguły przez wbudowaną automatyzację.",
+  "benefits": [
+   "Zgłoszenia z formularzy i e-maili same pojawiają się jako karty na właściwej liście.",
+   "Przeniesienie karty uruchamia działanie: e-mail do klienta, fakturę albo wiadomość dla zespołu.",
+   "Tablica zostaje prosta dla zespołu, a dane z kart trafiają do raportów."
+  ],
+  "how": [
+   "Zakładamy klucz API w panelu Power-Upów i konto techniczne dodane tylko do potrzebnych tablic.",
+   "Zmiany na tablicy odbieramy webhookami: nową kartę, przeniesienie, komentarz.",
+   "Proste reguły zostawiamy w automatyzacji Trello, a resztę budujemy przez API."
+  ],
+  "flow": [
+   "Klient wysyła zlecenie przez formularz",
+   "Na liście „Nowe” pojawia się karta z danymi",
+   "Zespół przenosi kartę do „Gotowe”",
+   "Faktura powstaje w wFirmie, klient dostaje e-mail"
+  ],
+  "related": [
+   "slack",
+   "gmail",
+   "make"
+  ],
+  "lead": "Łączymy Trello z formularzami, pocztą i systemami firmy: zgłoszenia same zamieniają się w karty, a przeniesienie karty uruchamia kolejne kroki poza tablicą.",
+  "uses": [
+   {
+    "t": "Karta z e-maila",
+    "d": "Wiadomość na adres tablicy tworzy kartę z treścią i załącznikami, a AI dodaje etykietę i termin."
+   },
+   {
+    "t": "Lista kontrolna z szablonu",
+    "d": "Każde nowe zlecenie dostaje listę kontrolną z kroków, które zespół zawsze musi wykonać."
+   },
+   {
+    "t": "Terminy w kalendarzu",
+    "d": "Terminy kart pojawiają się w Google Calendar osób, które są do nich przypisane."
+   },
+   {
+    "t": "Klient widzi postęp",
+    "d": "Klient dostaje e-mail przy każdej ważnej zmianie na swojej karcie, bez dostępu do tablicy."
+   },
+   {
+    "t": "Archiwum zamkniętych zleceń",
+    "d": "Zakończone karty trafiają do arkusza z datami, osobami i czasem realizacji, a tablica zostaje czysta."
+   },
+   {
+    "t": "Przycisk akcji na karcie",
+    "d": "Przycisk naszego Power-Upu, np. „Wyślij wycenę”, uruchamia akcję w CRM lub systemie do faktur."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy wbudowana automatyzacja Trello nie wystarczy?",
+    "a": "Do reguł wewnątrz tablicy często tak. Automatyzacja Trello ma jednak miesięczne limity uruchomień zależne od planu i nie łączy się z każdym systemem. Integrację przez API budujemy, gdy potrzebne są inne systemy lub AI."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do tablic?",
+    "a": "Integracja działa na koncie technicznym, które jest członkiem tylko potrzebnych tablic. Token przechowujemy zaszyfrowany po stronie serwera, a dostęp możesz w każdej chwili cofnąć w ustawieniach Trello."
+   },
+   {
+    "q": "Czy to działa na darmowym planie Trello?",
+    "a": "API i webhooki działają także na darmowym planie, ale ma on ograniczenia, np. liczby osób w przestrzeni roboczej i uruchomień automatyzacji. Plan opłacasz bezpośrednio w Trello, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy zespół będzie pracował jak dotąd?",
+    "a": "Tak. Tablice, listy i karty zostają takie same, a automatyzacja tylko dodaje karty i reaguje na ich przeniesienie. Karty utworzone automatycznie oznaczamy etykietą, żeby było jasne, skąd pochodzą."
+   }
+  ],
+  "scene_type": "kanban",
+  "scene": {
+   "name": "Zlecenia · druk i reklama",
+   "stages": [
+    "Nowe",
+    "W realizacji",
+    "Gotowe"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Wizytówki – Jankowski",
+     "v": "500 szt."
+    },
+    {
+     "s": 0,
+     "t": "Roll-up na targi",
+     "v": "termin 10.12"
+    },
+    {
+     "s": 1,
+     "t": "Ulotki A5 – Kwiatkowska",
+     "v": "2 000 szt."
+    },
+    {
+     "s": 1,
+     "t": "Oklejenie auta – Mróz",
+     "v": "termin 09.12"
+    },
+    {
+     "s": 2,
+     "t": "Banery – Sikorski",
+     "v": "odebrane 04.12"
+    }
+   ],
+   "move": 2,
+   "toast": "Faktura w wFirmie, klient dostał e-mail",
+   "toast_app": "wfirma"
+  }
+ },
+ "gemini": {
+  "name": "Google Gemini",
+  "cat": "ai",
+  "what": "Rodzina modeli AI Google, mocna w pracy z tekstem, zdjęciami, dźwiękiem, wideo i bardzo długimi dokumentami. Firmy korzystają z niej przez Gemini API (Google AI Studio) albo Vertex AI w Google Cloud.",
+  "benefits": [
+   "Dokumenty, skany i zdjęcia zamienione na uporządkowane dane, gotowe dla Twoich systemów.",
+   "Analiza długich materiałów naraz: umów, nagrań spotkań i dokumentacji, bez dzielenia na kawałki.",
+   "Naturalne połączenie z Google Workspace i Google Cloud, z których Twoja firma może już korzystać."
+  ],
+  "how": [
+   "Dobieramy model i środowisko: Gemini API na szybki start albo Vertex AI z regionem w UE.",
+   "Łączymy go z Twoimi danymi i narzędziami przez wywoływanie funkcji i odpowiedzi w ustalonym formacie JSON.",
+   "Testujemy jakość na Twoich przykładach i ustalamy, które decyzje wymagają akceptacji człowieka."
+  ],
+  "flow": [
+   "Faktura od dostawcy w PDF trafia na Dysk Google",
+   "Gemini odczytuje NIP, kwoty i termin płatności",
+   "Dane trafiają do arkusza Google Sheets",
+   "Księgowość dostaje przypomnienie przed terminem"
+  ],
+  "related": [
+   "drive",
+   "sheets",
+   "claude"
+  ],
+  "lead": "Wykorzystujemy modele Gemini w procesach Twojej firmy: odczyt dokumentów, zdjęć i nagrań, analiza długich materiałów i asystenci pracujący na Twoich danych, z kontrolą jakości i kosztów.",
+  "uses": [
+   {
+    "t": "Notatki z nagrań spotkań",
+    "d": "Gemini analizuje nagranie rozmowy lub spotkania i przygotowuje ustalenia, zadania i terminy."
+   },
+   {
+    "t": "Odczyt zdjęć z terenu",
+    "d": "Ekipa wysyła zdjęcie licznika lub usterki, a model odczytuje wartości i opisuje problem w formularzu."
+   },
+   {
+    "t": "Odpowiedzi z wyszukiwarką Google",
+    "d": "Grounding z wyszukiwarką Google pozwala odpowiadać na pytania o aktualne informacje, ze wskazaniem źródeł."
+   },
+   {
+    "t": "Duże zbiory w trybie wsadowym",
+    "d": "Kategoryzację tysięcy dokumentów lub rekordów wysyłamy przez Batch API: taniej i bez obciążania bieżącej pracy."
+   },
+   {
+    "t": "Streszczenia filmów",
+    "d": "Model streszcza nagrania wideo, np. szkolenia lub inspekcje, i wskazuje momenty, które warto obejrzeć."
+   },
+   {
+    "t": "Niższy koszt przy długich plikach",
+    "d": "Przy wielu pytaniach do tej samej dokumentacji korzystamy z buforowania kontekstu, co obniża koszt kolejnych zapytań."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Google trenuje modele na naszych danych?",
+    "a": "W płatnym Gemini API i w Vertex AI Google nie wykorzystuje Twoich zapytań do ulepszania swoich modeli. W bezpłatnym planie Gemini API może, dlatego w projektach firmowych używamy wyłącznie płatnego dostępu."
+   },
+   {
+    "q": "Gemini API czy Vertex AI: co wybrać?",
+    "a": "Gemini API to najszybszy start z kluczem z Google AI Studio. Vertex AI działa w Google Cloud: daje wybór regionu, także w UE, kontrolę dostępu przez IAM i rozliczenie na firmowym koncie Google Cloud. Wybór zależy od danych i skali."
+   },
+   {
+    "q": "Kto płaci za korzystanie z Gemini?",
+    "a": "Opłaty za API pobiera Google bezpośrednio od Twojej firmy, według zużycia tokenów. Ustawiamy limity i alerty budżetu, a do prostych zadań dobieramy tańsze modele. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co, gdy Google wycofa model?",
+    "a": "Google zapowiada wycofanie wersji modeli z wyprzedzeniem. W ramach opieki przełączamy integrację na następcę i sprawdzamy jakość na zestawie Twoich przykładów, zanim zmiana trafi na produkcję."
+   }
+  ],
+  "scene_type": "ai",
+  "scene": {
+   "src": "Skan faktury · PDF",
+   "input": "FAKTURA VAT nr FV/2026/12/084. Sprzedawca: hurtownia elektryczna, NIP 547-210-33-19. Przewody YDY 3×2,5, 400 m. Netto 3 120,00 zł, VAT 23% 717,60 zł, brutto 3 837,60 zł. Termin płatności: 21.12.2026, przelew.",
+   "fields": [
+    {
+     "k": "Sprzedawca",
+     "v": "Hurtownia elektryczna"
+    },
+    {
+     "k": "NIP",
+     "v": "547-210-33-19"
+    },
+    {
+     "k": "Brutto",
+     "v": "3 837,60 zł"
+    },
+    {
+     "k": "Termin płatności",
+     "v": "21.12.2026"
+    }
+   ],
+   "toast": "Faktura dopisana do arkusza „Koszty 12/2026”",
+   "toast_app": "sheets"
+  }
+ }
+}

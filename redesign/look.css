@@ -1,0 +1,70 @@
+/* ===== Paul, 2026-12-04: headings in the current font but solid black, no lime plate, smaller home headline;
+   all text black; white background instead of the warm one (light theme only; dark theme unchanged) ===== */
+:root:not([data-theme="dark"]){--bg:#ffffff;--bg-2:#f6f6f6;--text:var(--ink);--muted:#6b6b6b;
+  --line:rgba(17,17,17,.12);--line-2:rgba(17,17,17,.06);--glass:rgba(255,255,255,.72);--glass-2:rgba(255,255,255,.9);--glass-bd:rgba(17,17,17,.1);--glass-hl:rgba(255,255,255,.95)}
+:is(h1,h2,h3,h4) em,.h2 em,.dt-h em,.pf-h1 em,.ax-h1 em,.hero h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+.lead,.hero-sub,.dt-lead,.pf-lead,.ax-lead{color:var(--ink)}
+.work-sec .lead{color:var(--on-navy-2)}
+/* home headline: no lime plate behind "24/7.", smaller */
+.hero .mk,.hero .mark::before{display:none!important}
+.js .hero.is-in h1 .mark.w,.hero h1 .mark{color:var(--ink)!important}
+.js .hero h1 .mark.w{opacity:.14!important;transition:opacity 1s var(--ease) calc(.15s + var(--k) * .14s)!important}
+.js .hero.is-in h1 .mark.w{opacity:1!important}
+.hero-clean h1{font-size:clamp(38px,7vw,96px)}
+/* no warm glow behind the hero in the light theme */
+:root:not([data-theme="dark"]) .hero::before{background:radial-gradient(44% 62% at 5% 82%,color-mix(in srgb,var(--a3) 12%,transparent),transparent 72%)!important}
+:root:not([data-theme="dark"]) .nav::before{background:rgba(255,255,255,.8)!important}
+:root:not([data-theme="dark"]) .rbtn{background:rgba(255,255,255,.06)}
+.menu a{color:var(--ink)}
+.hero h1 .mark{padding:0!important;margin-left:0!important}
+/* Paul, 2026-12-05: only the first-block headline on the home page is bold (all languages); every other heading keeps its weight */
+.pg-home .hero h1{font-weight:600;letter-spacing:-.035em}
+/* headline lines rise into place together with the existing word fade */
+.js .hero h1 .l1,.js .hero h1 .l2{transform:translateY(.28em);transition:transform 1.2s var(--ease) .15s}
+.js .hero h1 .l2{transition-delay:.32s}
+.js .hero.is-in h1 .l1,.js .hero.is-in h1 .l2{transform:none}
+/* section and page headings: words rise one after another when the heading scrolls into view (split in v2_template.html) */
+.js .hw{display:inline-block;opacity:0;transform:translateY(.42em);transition:opacity .6s ease calc(var(--k) * 55ms),transform .9s var(--ease) calc(var(--k) * 55ms)}
+.js .hw-in .hw{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .hero h1 .l1,.js .hero h1 .l2,.js .hw{opacity:1;transform:none;transition:none}}
+/* Paul, 2026-12-05: WhatsApp and Telegram buttons (header + floating) are the original logos in their own colours, no plate */
+.nav a.wa,html a.fab{background:none!important;box-shadow:none!important;border:0!important;overflow:visible!important;text-shadow:none!important;padding:0!important;isolation:auto}
+.nav a.wa::before,.nav a.wa::after,html a.fab::before,html a.fab::after{display:none!important}
+.nav a.wa svg,html a.fab svg{width:100%!important;height:100%!important;display:block}
+.nav a.wa:hover,html a.fab:hover{transform:scale(1.07)}
+/* Paul, 2026-12-05: text and button sizes like atomify.ai (measured there at 1440 / 390 px: headline 54 / 28, section headings 42 / 29,
+   text 15, card text 13, menu 14, buttons 48 px high with 14 px text). Font-size only; colours, shapes and weights stay ours. */
+body{font-size:15px}
+.hero h1,.hero-clean h1,.pf-h1,.ax-h1{font-size:clamp(28px,3.72vw,54px)!important;line-height:1.12!important}
+.h2{font-size:clamp(28px,2.9vw,42px)!important;line-height:1.25!important;letter-spacing:-.02em}
+section h3:not([class*="sol-"]):not([class*="ax-"]):not([class*="ap-"]),.br-pt{font-size:17px!important;line-height:1.3!important}
+.lead,.hero-sub,.dt-lead,.pf-lead,.ax-lead,.on-lead,.on-founder,section p:not([class]){font-size:15px!important;line-height:1.55!important}
+.sol-card p,.br-sum,.cs-sum,.q-a,.faq dd,section dd,section li:not([class]){font-size:14px!important;line-height:1.55!important}
+.sol-ex,.sol-ex b{font-size:13px!important}
+summary{font-size:16px!important}
+.sol-tab-t{font-size:15px!important}.sol-tab-s{font-size:13px!important}
+.band-track span{font-size:clamp(14px,1.2vw,16px)!important}
+.eyebrow{font-size:13px!important}
+.menu a{font-size:14px!important;padding:6px 12px!important}
+.btn{font-size:14px!important;min-height:48px!important;gap:10px!important;padding:6px 6px 6px 22px!important}
+.btn .arr{width:36px!important;height:36px!important;font-size:15px!important}
+.btn-line,.btn:not(:has(.arr)){padding:14px 24px!important}
+.dt-more,.int-chip,.br-chip{font-size:13px!important}
+/* Paul, 2026-12-05: new logo mark: a glass 3D cube with a glowing core, slowly turning (AI style). Header and footer. */
+.lg3{--s:17px;display:inline-block;width:var(--s);height:var(--s);flex:none;perspective:110px;margin-right:3px}
+.lg3-c{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-28deg) rotateY(38deg);animation:lg3Spin 10s linear infinite}
+.lg3-c i{position:absolute;inset:0;border-radius:3px;border:1.5px solid color-mix(in srgb,var(--or) 88%,#fff);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--or) 34%,transparent),color-mix(in srgb,var(--a3) 30%,transparent));box-shadow:inset 0 0 5px color-mix(in srgb,var(--or) 40%,transparent)}
+.lg3-c i:nth-child(1){transform:translateZ(calc(var(--s) / 2))}
+.lg3-c i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.lg3-c i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.lg3-c i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.lg3-c i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}
+.lg3-c i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
+/* the core counter-rotates, so it always faces the viewer */
+.lg3-c b{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#fff 0 12%,var(--or) 52%,color-mix(in srgb,var(--or) 30%,transparent) 76%);box-shadow:0 0 7px var(--or);
+  transform:rotateY(-38deg) rotateX(28deg);animation:lg3Core 10s linear infinite}
+@keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
+@keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
+@media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}

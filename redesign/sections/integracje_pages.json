@@ -1,0 +1,2424 @@
+{
+ "telegram": {
+  "lead": "Budujemy boty Telegram, które informują zespół o tym, co dzieje się w firmie, i pozwalają reagować jednym przyciskiem. Dla klientów: statusy zamówień, zapisy i odpowiedzi w czacie.",
+  "uses": [
+   {
+    "t": "Raport dnia o stałej porze",
+    "d": "Bot co rano wysyła podsumowanie: sprzedaż, nowe zapytania i sprawy, które czekają z poprzedniego dnia."
+   },
+   {
+    "t": "Osobne wątki w grupie zespołu",
+    "d": "W grupie z tematami (Topics) zamówienia, płatności i błędy trafiają do osobnych wątków, więc nic się nie miesza."
+   },
+   {
+    "t": "Zdjęcia i dokumenty z terenu",
+    "d": "Ekipa wysyła botowi zdjęcie protokołu lub usterki, a plik trafia do właściwego zlecenia w Twoim systemie."
+   },
+   {
+    "t": "Kanał z komunikatami dla klientów",
+    "d": "Bot publikuje na kanale firmy nowości, zmiany godzin otwarcia i informacje o przerwach w działaniu."
+   },
+   {
+    "t": "Formularz w Mini App",
+    "d": "Prosty formularz zamówienia lub zapisu otwiera się wewnątrz Telegrama jako Mini App, z danymi od razu w Twoim systemie."
+   },
+   {
+    "t": "Alert o awarii dla dyżuru",
+    "d": "Gdy strona, sklep lub integracja przestaje odpowiadać, bot od razu pisze do osoby, która ma dyżur."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie od nas, żeby uruchomić bota?",
+    "a": "Konta Telegram osoby, która będzie właścicielem bota, listy osób lub grup do powiadomień i dostępu do systemów, z których mają płynąć dane. Token bota przechowujemy po stronie serwera, nigdy w kodzie strony."
+   },
+   {
+    "q": "Czy Telegram pobiera opłaty za Bot API?",
+    "a": "Nie, Bot API jest bezpłatne. Płacisz ewentualnie za serwer lub usługę, na której działa bot. Koszt samej integracji zależy od zakresu: liczby zdarzeń, systemów i reguł. Wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy bot może sam napisać do klienta?",
+    "a": "Tylko do osoby, która wcześniej rozpoczęła z nim rozmowę, albo w grupie, do której go dodano. Dlatego zapis na powiadomienia dajemy klientom jako link lub kod QR, który otwiera rozmowę z botem."
+   },
+   {
+    "q": "Czy bot w grupie czyta wszystkie wiadomości?",
+    "a": "Domyślnie nie: w trybie prywatności widzi głównie komendy i wiadomości skierowane do niego. Ustawiamy to świadomie, zależnie od zadania bota, i zapisujemy tylko dane potrzebne do działania."
+   }
+  ],
+  "scene": {
+   "title": "Zespół · zamówienia",
+   "sub": "bot i 4 osoby z zespołu",
+   "msgs": [
+    {
+     "in": false,
+     "t": "Raport za wczoraj: 14 zamówień na 9 860 zł, 2 zwroty do sprawdzenia."
+    },
+    {
+     "in": true,
+     "t": "Zwroty biorę ja."
+    },
+    {
+     "in": false,
+     "t": "Nowe zamówienie #1048: Anna Nowak, 2 × krzesło dębowe, 1 280 zł. BLIK, opłacone."
+    },
+    {
+     "in": true,
+     "t": "Mamy oba na magazynie?"
+    },
+    {
+     "in": false,
+     "t": "Tak, 6 sztuk. Kurier odbiera dziś o 15:00. Przyjąć zamówienie?"
+    }
+   ],
+   "btns": [
+    "Przyjmij",
+    "Wstrzymaj"
+   ],
+   "toast": "Zamówienie #1048 przyjęte, klient dostał e-mail",
+   "toast_app": "gmail"
+  }
+ },
+ "whatsapp": {
+  "lead": "Podłączamy WhatsApp Twojej firmy przez Cloud API: asystent odpowiada klientom, zbiera dane i wysyła powiadomienia, a zespół przejmuje rozmowy w jednym panelu, gdy potrzebny jest człowiek.",
+  "uses": [
+   {
+    "t": "Wycena na podstawie zdjęcia",
+    "d": "Klient wysyła zdjęcie, np. uszkodzonej szyby czy drzwi, a asystent dopytuje o wymiary i przekazuje komplet danych do wyceny."
+   },
+   {
+    "t": "Przyciski i listy wyboru",
+    "d": "Zamiast pisać, klient wybiera z listy usługę, lokalizację lub godzinę. Mniej pomyłek, krótsza rozmowa."
+   },
+   {
+    "t": "Wiadomości głosowe od klientów",
+    "d": "Asystent zamienia nagranie głosowe na tekst, rozumie prośbę i odpowiada na piśmie albo przekazuje sprawę dalej."
+   },
+   {
+    "t": "Jeden numer dla całego zespołu",
+    "d": "Kilka osób obsługuje rozmowy z jednego numeru firmy w panelu lub CRM, a każda rozmowa ma przypisanego opiekuna."
+   },
+   {
+    "t": "Ocena po wykonanej usłudze",
+    "d": "Po zakończonej usłudze klient dostaje krótką prośbę o ocenę, a niska ocena od razu trafia do kierownika."
+   },
+   {
+    "t": "Kody jednorazowe",
+    "d": "Kod do logowania w panelu klienta lub potwierdzenia rezerwacji wysyłamy szablonem uwierzytelniającym WhatsApp."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy pisać do klientów w dowolnym momencie?",
+    "a": "W ciągu 24 godzin od ostatniej wiadomości klienta odpowiadasz dowolnym tekstem. Poza tym oknem wysyłasz tylko szablony zatwierdzone przez Meta, np. przypomnienie o wizycie, i tylko do osób, które zgodziły się na taki kontakt."
+   },
+   {
+    "q": "Kto płaci za wiadomości?",
+    "a": "Opłaty za wiadomości szablonowe pobiera Meta, bezpośrednio od Twojej firmy, według swojego cennika. Odpowiedzi w oknie obsługi klienta są co do zasady bezpłatne. Koszt samej integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy zostajemy przy aplikacji WhatsApp Business?",
+    "a": "Rozmowy z numeru podłączonego do Cloud API Twój zespół prowadzi zwykle w panelu lub CRM, gdzie widać wszystkie rozmowy i przypisania. Czy obecny numer może równolegle działać w aplikacji, sprawdzamy przed startem: zależy to od numeru i konfiguracji konta."
+   },
+   {
+    "q": "Czego potrzebujecie od nas na start?",
+    "a": "Dostępu do konta firmy w Meta Business (albo założymy je razem z Tobą), numeru telefonu do weryfikacji, danych firmy oraz treści, na których ma pracować asystent: oferty, cennika i godzin pracy."
+   }
+  ],
+  "scene": {
+   "title": "Gabinet stomatologiczny",
+   "sub": "asystent AI · online",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, czy jest wolny termin na przegląd w tym tygodniu?"
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry. Mamy wolne: czwartek 10:30, czwartek 16:00 lub piątek 12:15. Który pasuje?"
+    },
+    {
+     "in": true,
+     "t": "Czwartek 16:00. Piotr Wiśniewski."
+    },
+    {
+     "in": false,
+     "t": "Zapisane: czwartek, 16:00, przegląd. Dzień wcześniej wyślemy przypomnienie."
+    },
+    {
+     "in": true,
+     "t": "Dziękuję, do zobaczenia."
+    }
+   ],
+   "btns": [],
+   "toast": "Wizyta w kalendarzu: czw. 16:00, P. Wiśniewski",
+   "toast_app": "calendar"
+  }
+ },
+ "instagram": {
+  "lead": "Łączymy wiadomości z Instagrama z asystentem AI i CRM: odpowiedzi na wiadomości prywatne, komentarze i reakcje na relacje według Twojej oferty, a gotowe kontakty trafiają do zespołu.",
+  "uses": [
+   {
+    "t": "Komentarz zamieniony w rozmowę",
+    "d": "Ktoś pyta o cenę pod postem, a asystent odpisuje mu w wiadomości prywatnej, zamiast podawać szczegóły publicznie."
+   },
+   {
+    "t": "Odpowiedzi na relacje i oznaczenia",
+    "d": "Odpowiedź na relację albo oznaczenie firmy w relacji trafia do tej samej skrzynki i dostaje odpowiedź jak zwykła wiadomość."
+   },
+   {
+    "t": "Pytania na start rozmowy",
+    "d": "Gotowe pytania do wyboru (ice breakers), np. „Cennik”, „Wolne terminy”, „Dojazd”, prowadzą klienta od pierwszej wiadomości."
+   },
+   {
+    "t": "Hasło z posta i kod rabatowy",
+    "d": "Kto napisze w wiadomości hasło z posta, dostaje kod rabatowy lub link, a my zapisujemy kampanię jako źródło kontaktu."
+   },
+   {
+    "t": "Spam i oferty współpracy osobno",
+    "d": "Spam, prośby o obserwowanie i oferty współpracy asystent oznacza osobno, żeby nie zasłaniały wiadomości od klientów."
+   },
+   {
+    "t": "Odpowiedzi w języku klienta",
+    "d": "Gdy klient pisze po angielsku lub ukraińsku, asystent odpowiada w jego języku, zgodnie z tą samą ofertą i cennikiem."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie konto na Instagramie jest potrzebne?",
+    "a": "Konto profesjonalne: firmowe lub twórcy. Wiadomości obsługujemy przez oficjalne API Meta, więc nie potrzebujemy Twojego hasła do Instagrama. Dostęp nadajesz aplikacji i możesz go w każdej chwili cofnąć."
+   },
+   {
+    "q": "Czym jest weryfikacja aplikacji przez Meta?",
+    "a": "Żeby aplikacja mogła odpowiadać wszystkim klientom, Meta sprawdza ją i zatwierdza potrzebne uprawnienia (App Review). Przygotowujemy opis i nagranie działania, a do czasu akceptacji testujemy na kontach z rolą w aplikacji."
+   },
+   {
+    "q": "Czy asystent może odpisać po kilku dniach?",
+    "a": "Meta ogranicza czas na odpowiedź po ostatniej wiadomości klienta, standardowo do 24 godzin. Dlatego asystent odpowiada od razu, a sprawy dla zespołu oznaczamy tak, żeby nikt nie przegapił tego okna."
+   },
+   {
+    "q": "Czy zespół dalej odpisuje w aplikacji Instagram?",
+    "a": "Tak. Rozmowy widać w aplikacji i w skrzynce Meta Business Suite, jak dotąd. Ustalamy, kiedy asystent przestaje odpowiadać, np. gdy odpisze człowiek, żeby klient nie dostawał podwójnych odpowiedzi."
+   }
+  ],
+  "scene": {
+   "title": "Karolina Mazur",
+   "sub": "wiadomość prywatna · teraz",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, ile kosztuje manicure hybrydowy i czy jest termin w sobotę?"
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry. Manicure hybrydowy to 120 zł, ok. 75 minut. W sobotę wolne są 10:00 i 13:30."
+    },
+    {
+     "in": true,
+     "t": "13:30 poproszę."
+    },
+    {
+     "in": false,
+     "t": "Dziękujemy. Prosimy o numer telefonu, wyślemy na niego potwierdzenie wizyty."
+    },
+    {
+     "in": true,
+     "t": "604 218 337"
+    }
+   ],
+   "btns": [],
+   "toast": "Nowy lead w Pipedrive: Karolina Mazur, sob. 13:30",
+   "toast_app": "pipedrive"
+  }
+ },
+ "messenger": {
+  "lead": "Wdrażamy asystenta w Messengerze Twojej strony na Facebooku: odpowiada na pytania, zbiera zgłoszenia i przekazuje rozmowy zespołowi, a całość zapisuje się w CRM.",
+  "uses": [
+   {
+    "t": "Rozmowy z reklam",
+    "d": "Reklama z przyciskiem „Wyślij wiadomość” otwiera rozmowę z asystentem, który od razu pyta o potrzebę i kwalifikuje zapytanie."
+   },
+   {
+    "t": "Stałe menu w rozmowie",
+    "d": "Menu z pozycjami „Cennik”, „Umów wizytę” i „Rozmowa z człowiekiem” jest zawsze pod ręką, także w starszej rozmowie."
+   },
+   {
+    "t": "Link m.me na ulotce i stronie",
+    "d": "Link lub kod QR otwiera rozmowę z właściwym tematem, np. „reklamacja” albo „wycena”, więc asystent wie, od czego zacząć."
+   },
+   {
+    "t": "Kompletne zgłoszenia reklamacyjne",
+    "d": "Asystent zbiera numer zamówienia, opis i zdjęcia, a zespół dostaje jedno uporządkowane zgłoszenie zamiast kilku wiadomości."
+   },
+   {
+    "t": "Zapisy na wydarzenia",
+    "d": "Klient zapisuje się w rozmowie na warsztaty lub dzień otwarty, a lista uczestników aktualizuje się sama."
+   },
+   {
+    "t": "Pilne sprawy po godzinach",
+    "d": "Gdy ktoś zgłasza awarię wieczorem, asystent powiadamia osobę dyżurną, a zwykłe pytania zostawia zespołowi na rano."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakich uprawnień potrzebuje aplikacja?",
+    "a": "Dostępu tylko do Twojej strony i jej wiadomości, m.in. uprawnienia pages_messaging, które Meta zatwierdza w procesie App Review. Nie potrzebujemy hasła do Facebooka: dostęp nadaje osoba z rolą administratora strony."
+   },
+   {
+    "q": "Czy Meta pobiera opłaty za wiadomości w Messengerze?",
+    "a": "Odpowiedzi na wiadomości klientów przez Messenger Platform nie są płatne. Reklamy kierujące do Messengera rozliczasz z Meta jak każdą kampanię. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Ile czasu mamy na odpowiedź?",
+    "a": "Standardowo 24 godziny od ostatniej wiadomości klienta. Później Meta dopuszcza tylko określone wiadomości, np. odpowiedź pracownika obsługi w dłuższym terminie (tag human agent). Asystent odpowiada od razu, więc to okno rzadko jest problemem."
+   },
+   {
+    "q": "Co, jeśli klient chce rozmawiać z człowiekiem?",
+    "a": "Asystent przekazuje rozmowę do skrzynki w Meta Business Suite i przestaje odpowiadać, dopóki zespół nie zamknie sprawy. Klient dostaje informację, kiedy może spodziewać się odpowiedzi."
+   }
+  ],
+  "scene": {
+   "title": "Tomasz Kowalczyk",
+   "sub": "przez stronę na Facebooku",
+   "msgs": [
+    {
+     "in": true,
+     "t": "Dzień dobry, ile kosztuje montaż klimatyzacji w mieszkaniu 50 m²?"
+    },
+    {
+     "in": false,
+     "t": "Dzień dobry. Cena zależy od urządzeń i trasy instalacji. Ile pomieszczeń chce Pan chłodzić?"
+    },
+    {
+     "in": true,
+     "t": "Salon i sypialnię. Trzecie piętro w bloku."
+    },
+    {
+     "in": false,
+     "t": "Dziękujemy. Przygotujemy wycenę dwóch jednostek. Pod jaki numer możemy zadzwonić?"
+    },
+    {
+     "in": true,
+     "t": "501 330 214, najlepiej po 16:00."
+    }
+   ],
+   "btns": [],
+   "toast": "Kontakt w HubSpot: T. Kowalczyk, wycena 2 jednostek",
+   "toast_app": "hubspot"
+  }
+ },
+ "gmail": {
+  "lead": "Porządkujemy pocztę w Gmailu i Google Workspace: wiadomości dostają etykiety, dane trafiają do Twoich systemów, a odpowiedzi i przypomnienia przygotowują się same, z akceptacją człowieka.",
+  "uses": [
+   {
+    "t": "Przypomnienie o braku odpowiedzi",
+    "d": "Jeśli klient nie dostał odpowiedzi w ustalonym czasie, opiekun sprawy dostaje przypomnienie z linkiem do wątku."
+   },
+   {
+    "t": "Wysyłka z szablonów z danymi",
+    "d": "Potwierdzenia, oferty i przypomnienia wychodzą z Twojego adresu, z danymi klienta wstawionymi z CRM lub arkusza."
+   },
+   {
+    "t": "Dane z powiadomień systemowych",
+    "d": "Powiadomienia od kurierów, banków i platform sprzedażowych zamieniamy na dane: numer przesyłki, kwotę, termin."
+   },
+   {
+    "t": "Etykieta „Pilne” dla ważnych spraw",
+    "d": "Reklamacje, awarie i zagrożone terminy dostają etykietę „Pilne”, a osoba odpowiedzialna powiadomienie na telefon."
+   },
+   {
+    "t": "Cała korespondencja przy kliencie",
+    "d": "Wymiana e-maili z klientem jest dopięta do jego karty w CRM, także gdy pisał do kilku osób w firmie."
+   },
+   {
+    "t": "Trafna odpowiedź po godzinach",
+    "d": "Po godzinach klient dostaje odpowiedź dopasowaną do pytania, np. link do statusu zamówienia, a nie ogólne „odpiszemy”."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja ma dostęp do całej naszej poczty?",
+    "a": "Zakres dostępu OAuth ustalamy pod zadanie, np. czytanie i etykiety, bez usuwania wiadomości. Przetwarzanie możemy też ograniczyć do wybranych etykiet lub nadawców. Dostęp cofasz w ustawieniach konta Google w każdej chwili."
+   },
+   {
+    "q": "Czy to działa ze zwykłym Gmailem, czy tylko z Workspace?",
+    "a": "Z obydwoma. W Google Workspace administrator może zarejestrować integrację jako wewnętrzną dla domeny firmy, co upraszcza zgody. Przy zwykłym koncie Gmail autoryzację przeprowadza właściciel skrzynki."
+   },
+   {
+    "q": "Gdzie trafiają treści e-maili przetwarzane przez AI?",
+    "a": "Do modelu wysyłamy tylko fragmenty potrzebne do zadania, przez API dostawców, którzy domyślnie nie trenują modeli na tych danych. Z dostawcą AI zawierasz umowę powierzenia, a pełnych treści nie przechowujemy w logach."
+   },
+   {
+    "q": "Czy AI wysyła odpowiedzi samo?",
+    "a": "Domyślnie nie. AI zapisuje szkic w Gmailu, a człowiek sprawdza go i wysyła. Automatyczną wysyłkę włączamy tylko dla prostych, powtarzalnych wiadomości, których treść wcześniej razem zatwierdzimy."
+   }
+  ],
+  "scene": {
+   "box": "Odebrane",
+   "rows": [
+    {
+     "f": "Marta Lewandowska",
+     "s": "Re: Oferta na catering firmowy",
+     "d": "09:12"
+    },
+    {
+     "f": "Biuro rachunkowe",
+     "s": "Dokumenty za listopad",
+     "d": "08:30"
+    },
+    {
+     "f": "Jan Zieliński",
+     "s": "Pytanie o termin dostawy",
+     "d": "Wczoraj"
+    }
+   ],
+   "new": {
+    "f": "Ewa Dąbrowska",
+    "s": "Catering na 40 osób, 12 grudnia",
+    "p": "Planujemy spotkanie świąteczne dla 40 osób. Czy 12 grudnia jest wolny i macie opcje wege?",
+    "d": "10:04"
+   },
+   "label": "Zapytanie ofertowe",
+   "draft": "Dzień dobry, 12 grudnia mamy wolny termin. W załączniku menu z opcjami wegetariańskimi. Czy możemy zadzwonić jutro, żeby ustalić szczegóły?",
+   "toast": "Zapytanie dopisane do arkusza „Zapytania 2026”",
+   "toast_app": "sheets"
+  }
+ },
+ "outlook": {
+  "lead": "Integrujemy Outlook i Microsoft 365 przez Microsoft Graph: poczta, kalendarze i pliki współpracują z CRM i asystentem AI, a dostęp aplikacji ograniczamy do wybranych skrzynek.",
+  "uses": [
+   {
+    "t": "Status sprawy w kategoriach",
+    "d": "Kategorie Outlooka pokazują stan sprawy: „Nowe”, „W toku”, „Czeka na klienta”, a automatyzacja zmienia je sama."
+   },
+   {
+    "t": "Wspólny termin kilku osób",
+    "d": "Gdy klient prosi o spotkanie, system sprawdza kalendarze kilku osób i proponuje okna, w których wszyscy są wolni."
+   },
+   {
+    "t": "Rezerwacja sal i sprzętu",
+    "d": "Spotkanie z klientem od razu rezerwuje salę konferencyjną lub auto służbowe zapisane w Microsoft 365 jako zasób."
+   },
+   {
+    "t": "Kontakty zespołu zgodne z CRM",
+    "d": "Nowy klient z CRM pojawia się w kontaktach Outlooka osób, które go obsługują, z telefonem, adresem i firmą."
+   },
+   {
+    "t": "Zastępstwo w czasie urlopu",
+    "d": "Gdy pracownik jest na urlopie, wiadomości od jego klientów trafiają do osoby zastępującej, z krótkim podsumowaniem wątku."
+   },
+   {
+    "t": "Tygodniowy raport skrzynki",
+    "d": "Kierownik widzi, ile zapytań wpłynęło, ile czeka na odpowiedź i które tematy wracają najczęściej."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy aplikacja zobaczy wszystkie skrzynki w firmie?",
+    "a": "Nie musi. Uprawnienia aplikacji w Microsoft Entra ID ograniczamy do minimum, a w Exchange Online zawężamy jej dostęp tylko do wskazanych skrzynek. Zgodę nadaje administrator Microsoft 365 i może ją w każdej chwili cofnąć."
+   },
+   {
+    "q": "Czego potrzebujecie od naszego administratora IT?",
+    "a": "Konta z rolą, która pozwala zarejestrować aplikację i udzielić zgody administratora, listy skrzynek i kalendarzy objętych integracją oraz informacji o zasadach bezpieczeństwa w firmie, np. dostępie warunkowym."
+   },
+   {
+    "q": "Czy to działa w Outlooku na komputerze i telefonie?",
+    "a": "Tak. Integracja działa po stronie Microsoft 365, nie w samym programie, więc kategorie, szkice i wydarzenia widać w każdym Outlooku. Warunek: skrzynki są w Exchange Online, a nie na lokalnym serwerze pocztowym."
+   },
+   {
+    "q": "Co się dzieje, gdy Microsoft zmienia API?",
+    "a": "Microsoft Graph ma wersjonowane API i zapowiada zmiany z wyprzedzeniem. W ramach opieki śledzimy te komunikaty, odnawiamy subskrypcje powiadomień i aktualizujemy integrację, zanim coś przestanie działać."
+   }
+  ],
+  "scene": {
+   "box": "biuro@ (wspólna)",
+   "rows": [
+    {
+     "f": "Adam Kamiński",
+     "s": "Protokół odbioru – budynek C",
+     "d": "10:21"
+    },
+    {
+     "f": "Joanna Wójcik",
+     "s": "Re: Harmonogram prac na grudzień",
+     "d": "09:02"
+    },
+    {
+     "f": "Kancelaria notarialna",
+     "s": "Projekt aktu do wglądu",
+     "d": "08:15"
+    }
+   ],
+   "new": {
+    "f": "Michał Szymański",
+    "s": "Prośba o wycenę: instalacja fotowoltaiki",
+    "p": "Dom 140 m², dach od południa. Proszę o wycenę i termin oględzin w przyszłym tygodniu.",
+    "d": "10:38"
+   },
+   "label": "Wycena · priorytet",
+   "draft": "Dzień dobry, dziękujemy za zapytanie. Proponujemy oględziny we wtorek o 10:00 lub w czwartek o 14:00. Wycenę przygotujemy po wizycie.",
+   "toast": "Lead w Pipedrive, oględziny w kalendarzu Outlook",
+   "toast_app": "pipedrive"
+  }
+ },
+ "sheets": {
+  "lead": "Robimy z Google Sheets uporządkowane źródło danych dla zespołu: wiersze spływają z formularzy, sklepu i płatności, a zmiany w arkuszu uruchamiają kolejne kroki w innych systemach.",
+  "uses": [
+   {
+    "t": "Zestawienie dla księgowości",
+    "d": "Na koniec miesiąca arkusz z płatnościami i numerami faktur jest gotowy do wysłania biuru rachunkowemu."
+   },
+   {
+    "t": "Grafik dyżurów z przypomnieniami",
+    "d": "Zespół wpisuje dyżury w arkuszu, a osoby dyżurne dostają przypomnienie dzień wcześniej."
+   },
+   {
+    "t": "Cennik, który zasila stronę",
+    "d": "Ceny zmieniasz w arkuszu, a strona, sklep i asystent AI od razu korzystają z aktualnej wersji."
+   },
+   {
+    "t": "Raport w Looker Studio",
+    "d": "Dane z arkusza zasilają czytelny raport w Looker Studio, który kierownictwo otwiera w przeglądarce."
+   },
+   {
+    "t": "Kalkulator wyceny w arkuszu",
+    "d": "Formuły w arkuszu liczą wycenę z parametrów zapytania, a gotowa kwota wraca do formularza lub oferty."
+   },
+   {
+    "t": "Stany magazynowe od dostawcy",
+    "d": "Plik od dostawcy codziennie trafia do arkusza, a różnice w stanach przechodzą do sklepu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy arkusz wystarczy, gdy danych przybywa?",
+    "a": "Do pewnej skali tak. Plik Google Sheets ma limit 10 milionów komórek, a Sheets API ma limity zapytań na minutę. Gdy dane rosną, przenosimy je do Airtable lub Supabase, a arkusz zostaje jako wygodny widok."
+   },
+   {
+    "q": "Kto ma dostęp do arkusza z danymi klientów?",
+    "a": "Tylko osoby, którym go udostępnisz. Integracja działa na koncie serwisowym z dostępem do konkretnego pliku, a nie do całego Dysku. Wrażliwe kolumny chronimy zakresami chronionymi albo trzymamy w osobnym pliku."
+   },
+   {
+    "q": "Czy zespół może dalej ręcznie edytować arkusz?",
+    "a": "Tak. Ustalamy, które kolumny wypełnia automatyzacja, a które ludzie, i zabezpieczamy te pierwsze przed przypadkową zmianą. Ręczne poprawki w kolumnach zespołu nie psują integracji."
+   },
+   {
+    "q": "Czy potrzebujemy płatnego Google Workspace?",
+    "a": "Nie zawsze. Sheets API działa także na zwykłym koncie Google. Workspace przydaje się przy dyskach współdzielonych, zarządzaniu dostępem w firmie i wyższych limitach. Koszt integracji wyceniamy po krótkiej rozmowie."
+   }
+  ],
+  "scene": {
+   "name": "Zapytania ze strony",
+   "cols": [
+    "Data",
+    "Klient",
+    "Usługa",
+    "Status"
+   ],
+   "rows": [
+    [
+     "03.12 09:14",
+     "Anna Nowak",
+     "Remont łazienki",
+     "Oferta wysłana"
+    ],
+    [
+     "03.12 11:40",
+     "Piotr Wiśniewski",
+     "Wymiana drzwi",
+     "Umówiony"
+    ],
+    [
+     "04.12 08:05",
+     "Katarzyna Wójcik",
+     "Malowanie",
+     "W kontakcie"
+    ]
+   ],
+   "new": [
+    "04.12 10:32",
+    "Marek Zając",
+    "Glazura 20 m²",
+    "Nowy"
+   ],
+   "st0": "Nowy",
+   "st1": "Przypisany",
+   "toast": "Handlowiec dostał zapytanie na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "calendar": {
+  "lead": "Łączymy Google Calendar z czatem, formularzami i CRM: system sprawdza dostępność, zapisuje wizyty u właściwych osób i pilnuje odwołań, zmian terminów oraz przypomnień.",
+  "uses": [
+   {
+    "t": "Link do Google Meet w zaproszeniu",
+    "d": "Spotkanie online od razu dostaje link do Google Meet, a klient zaproszenie, które doda do swojego kalendarza."
+   },
+   {
+    "t": "Bufor i czas na dojazd",
+    "d": "System dolicza przerwę między wizytami i czas dojazdu do klienta, więc grafik ekipy jest realny."
+   },
+   {
+    "t": "Wizyty cykliczne",
+    "d": "Stałe wizyty, np. co miesiąc, rezerwują się z wyprzedzeniem, a przesunięcie jednej nie zmienia pozostałych."
+   },
+   {
+    "t": "Lista rezerwowa",
+    "d": "Gdy klient odwoła wizytę, system proponuje zwolniony termin kolejnym osobom z listy rezerwowej."
+   },
+   {
+    "t": "Plan dnia na telefon",
+    "d": "Każdy pracownik dostaje rano listę wizyt z adresami, telefonami i notatkami z CRM."
+   },
+   {
+    "t": "Raport wykorzystania czasu",
+    "d": "Zestawienie z kalendarza pokazuje, ile czasu zajęły wizyty, dojazdy i spotkania wewnętrzne."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja widzi szczegóły wszystkich naszych spotkań?",
+    "a": "Do sprawdzania dostępności wystarczy informacja „zajęty/wolny”, bez tytułów i opisów spotkań. Pełny dostęp dajemy tylko do kalendarzy, w których system ma tworzyć wizyty."
+   },
+   {
+    "q": "Co, jeśli ktoś doda spotkanie ręcznie?",
+    "a": "System sprawdza dostępność w chwili rezerwacji, więc ręcznie wpisane spotkania od razu blokują ten czas. Zmiany możemy też śledzić przez powiadomienia Calendar API i reagować na nie, np. informując klienta."
+   },
+   {
+    "q": "Czy możemy wysyłać przypomnienia SMS?",
+    "a": "Tak, przez bramkę SMS podłączoną do integracji, bo Google Calendar sam nie wysyła SMS-ów do klientów. Opłaty za SMS-y płacisz operatorowi bramki według jego cennika, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy to działa z kalendarzami w zwykłych kontach Google?",
+    "a": "Tak, z kontami prywatnymi i Google Workspace. W Workspace administrator może nadać integracji dostęp do kalendarzy całego zespołu w jednym kroku, bez autoryzacji każdej osoby osobno."
+   }
+  ],
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "09:00",
+     "t": "Przegląd – A. Nowak"
+    },
+    {
+     "d": 1,
+     "h": "11:30",
+     "t": "Konsultacja online"
+    },
+    {
+     "d": 2,
+     "h": "14:00",
+     "t": "Pomiar – ul. Polna 4"
+    },
+    {
+     "d": 4,
+     "h": "10:00",
+     "t": "Zebranie zespołu"
+    }
+   ],
+   "new": {
+    "d": 3,
+    "h": "16:00",
+    "t": "Wizyta – P. Wiśniewski"
+   },
+   "toast": "Przypomnienie wyjdzie w środę o 16:00",
+   "toast_app": "whatsapp"
+  }
+ },
+ "drive": {
+  "lead": "Porządkujemy Google Drive pod procesy firmy: foldery, dokumenty z szablonów i uprawnienia powstają automatycznie, a pliki od klientów i zespołu trafiają tam, gdzie powinny.",
+  "uses": [
+   {
+    "t": "Pliki od klienta przez formularz",
+    "d": "Klient wgrywa zdjęcia lub dokumenty przez formularz na stronie, a pliki trafiają do jego folderu, bez dostępu do reszty Dysku."
+   },
+   {
+    "t": "Spis dokumentów w arkuszu",
+    "d": "Arkusz z listą dokumentów klienta (nazwa, data, status) aktualizuje się sam, gdy na Dysku pojawi się nowy plik."
+   },
+   {
+    "t": "Dostęp kończy się ze zleceniem",
+    "d": "Po zamknięciu zlecenia podwykonawcy i klienci tracą dostęp do folderu, a lista aktywnych udostępnień jest zawsze aktualna."
+   },
+   {
+    "t": "Archiwum zamkniętych spraw",
+    "d": "Po zakończeniu projektu folder przenosi się do archiwum, z ustaloną nazwą i ograniczonym dostępem."
+   },
+   {
+    "t": "Procedury jako wiedza dla AI",
+    "d": "Procedury i instrukcje z wybranego folderu zasilają asystenta AI, który odpowiada na ich podstawie pytaniom zespołu."
+   },
+   {
+    "t": "Akceptacja przed wysyłką",
+    "d": "Nowa wersja oferty trafia do osoby akceptującej, a po zatwierdzeniu zapisuje się jako PDF z datą w nazwie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja ma dostęp do całego naszego Dysku?",
+    "a": "Nie powinna i zwykle nie ma. Pracujemy na dysku współdzielonym lub wskazanych folderach, do których dostęp ma konto serwisowe. Zakres uprawnień dobieramy do zadania, np. tylko pliki utworzone przez integrację."
+   },
+   {
+    "q": "Czy potrzebujemy Google Workspace?",
+    "a": "Najlepiej sprawdzają się dyski współdzielone Google Workspace, w których pliki należą do firmy, a nie do pracownika. Ze zwykłym kontem Google integracja też zadziała, ale pliki będą należeć do konkretnej osoby."
+   },
+   {
+    "q": "Co z plikami, gdy pracownik odchodzi z firmy?",
+    "a": "Pliki na dysku współdzielonym zostają w firmie, dlatego integracje zapisują dokumenty właśnie tam. Uprawnienia nadajemy grupom, a nie pojedynczym osobom, więc zmiana w zespole to jedna zmiana w grupie."
+   },
+   {
+    "q": "Ile kosztuje integracja z Dyskiem?",
+    "a": "Zależy od zakresu: liczby typów dokumentów, szablonów i reguł uprawnień. Wyceniamy ją po krótkiej rozmowie. Miejsce na Dysku opłacasz bezpośrednio w Google, w ramach swojego planu."
+   }
+  ],
+  "scene": {
+   "name": "Klienci / 2026 / Umowy",
+   "cols": [
+    "Plik",
+    "Właściciel",
+    "Zmiana",
+    "Dostęp"
+   ],
+   "rows": [
+    [
+     "Umowa_Nowak.pdf",
+     "Biuro",
+     "02.12 14:10",
+     "Klient: podgląd"
+    ],
+    [
+     "Oferta_Zając.docx",
+     "A. Lewandowska",
+     "03.12 09:30",
+     "Zespół"
+    ],
+    [
+     "Protokół_C12.pdf",
+     "Ekipa 2",
+     "03.12 16:45",
+     "Tylko biuro"
+    ]
+   ],
+   "new": [
+    "Umowa_Wójcik.pdf",
+    "Integracja",
+    "04.12 10:12",
+    "Prywatny"
+   ],
+   "st0": "Prywatny",
+   "st1": "Udostępniony",
+   "toast": "Klient dostał link do umowy z dostępem do podglądu",
+   "toast_app": "gmail"
+  }
+ },
+ "notion": {
+  "lead": "Budujemy w Notion wspólne miejsce pracy zespołu, które aktualizuje się samo: bazy projektów, zadań i wiedzy połączone z pocztą, komunikatorem, CRM i AI.",
+  "uses": [
+   {
+    "t": "Start projektu nowego klienta",
+    "d": "Podpisana umowa tworzy w Notion stronę projektu z listą kroków, terminami i osobami odpowiedzialnymi."
+   },
+   {
+    "t": "Treści do akceptacji",
+    "d": "Projekty postów i artykułów czekają w bazie na akceptację, a po zatwierdzeniu trafiają do publikacji."
+   },
+   {
+    "t": "Poniedziałkowy przegląd projektów",
+    "d": "Co tydzień każdy dostaje zestawienie: co jest opóźnione, co zamknięte i co czeka na decyzję."
+   },
+   {
+    "t": "Prosty CRM w Notion",
+    "d": "Dla firm, które nie potrzebują osobnego systemu: kontakty, historia rozmów i kolejne kroki w jednej bazie."
+   },
+   {
+    "t": "Checklisty powtarzalnych zadań",
+    "d": "Zamknięcie miesiąca, przegląd sprzętu czy inwentaryzacja tworzą się same z szablonu, z terminami."
+   },
+   {
+    "t": "Godziny pracy przy projekcie",
+    "d": "Czas wpisywany przez zespół sumuje się przy projekcie, a przekroczenie budżetu godzin wywołuje alert."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja widzi całą przestrzeń Notion?",
+    "a": "Nie. Integracja widzi tylko strony i bazy, które jej wprost udostępnisz. W każdej chwili możesz odebrać jej dostęp do wybranej strony albo całkowicie ją odłączyć."
+   },
+   {
+    "q": "Czy Notion API ma ograniczenia?",
+    "a": "Tak, m.in. limit liczby zapytań na sekundę i rozmiaru pojedynczych żądań. Dlatego większe synchronizacje rozkładamy w czasie i kolejkujemy, żeby przy chwilowych błędach nic nie zginęło."
+   },
+   {
+    "q": "Jaki plan Notion jest potrzebny?",
+    "a": "API działa na wszystkich planach, także darmowym. Wyższy plan przydaje się przy większym zespole, historii zmian i uprawnieniach. Notion opłacasz bezpośrednio w Notion, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy zespół będzie pracował w Notion jak dotąd?",
+    "a": "Tak. Automatyzacja dopisuje i aktualizuje dane w bazach, a ludzie pracują na tych samych stronach i widokach. Pola wypełniane automatycznie oznaczamy, żeby było jasne, skąd pochodzą."
+   }
+  ],
+  "scene": {
+   "name": "Projekty klientów",
+   "stages": [
+    "Do zrobienia",
+    "W toku",
+    "Gotowe"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Wdrożenie – Kowalczyk",
+     "v": "termin 12.12"
+    },
+    {
+     "s": 1,
+     "t": "Umowa – Dąbrowska",
+     "v": "Marta L."
+    },
+    {
+     "s": 1,
+     "t": "Instrukcja dla klienta",
+     "v": "3 z 5 zadań"
+    },
+    {
+     "s": 2,
+     "t": "Notatka ze spotkania",
+     "v": "AI · 03.12"
+    },
+    {
+     "s": 0,
+     "t": "Przegląd kwartalny",
+     "v": "termin 18.12"
+    }
+   ],
+   "move": 1,
+   "toast": "Umowa gotowa, zespół dostał powiadomienie na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "slack": {
+  "lead": "Robimy ze Slacka centrum operacyjne firmy: zdarzenia z CRM, sklepu i płatności trafiają na właściwe kanały, a zespół działa z poziomu wiadomości, bez przełączania się między systemami.",
+  "uses": [
+   {
+    "t": "Komendy do szybkich zadań",
+    "d": "Komenda, np. /oferta, otwiera okno z polami, a po wypełnieniu oferta powstaje w CRM i wychodzi do klienta."
+   },
+   {
+    "t": "Wspólny kanał z partnerem",
+    "d": "Na płatnym planie Slack Connect pozwala pracować z firmą partnerską na wspólnym kanale, gdzie automatyzacja publikuje statusy zleceń."
+   },
+   {
+    "t": "Stand-up bez spotkania",
+    "d": "Rano aplikacja pyta każdego o plan dnia i blokery, a o ustalonej godzinie publikuje zbiorcze podsumowanie."
+   },
+   {
+    "t": "Zadanie z reakcji emoji",
+    "d": "Reakcja wybranym emoji pod wiadomością zamienia ją w zadanie w Notion lub CRM, z linkiem do wątku."
+   },
+   {
+    "t": "Streszczenie długiego wątku",
+    "d": "Na prośbę AI streszcza wątek z kilkudziesięciu wiadomości: ustalenia, otwarte pytania i kto czym się zajmuje."
+   },
+   {
+    "t": "Alerty bez szumu",
+    "d": "Podobne zdarzenia łączymy w jedną wiadomość, a pilne oznaczamy wzmianką, żeby kanał nie zamienił się w szum."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy aplikacja czyta wszystkie nasze kanały?",
+    "a": "Nie. Aplikacja ma tylko uprawnienia (scopes), których potrzebuje, i widzi kanały, do których ją dodasz. Administrator workspace’u zatwierdza instalację i może ją w każdej chwili usunąć."
+   },
+   {
+    "q": "Czy wystarczy darmowy plan Slacka?",
+    "a": "Na start często tak, ale darmowy plan ogranicza m.in. liczbę zainstalowanych aplikacji i dostęp do starszej historii wiadomości. Sprawdzamy to przed wdrożeniem. Plan opłacasz bezpośrednio w Slacku, a koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy wiadomości ze Slacka trafiają do modeli AI?",
+    "a": "Tylko wtedy, gdy wymaga tego zadanie, np. streszczenie wątku, i tylko ten fragment, o który ktoś poprosił. Korzystamy z API dostawców, którzy domyślnie nie trenują modeli na tych danych."
+   },
+   {
+    "q": "Co, jeśli Slack zmieni API?",
+    "a": "Slack ogłasza zmiany i wycofania z wyprzedzeniem. W ramach opieki śledzimy te komunikaty, aktualizujemy aplikację i sprawdzamy, czy przyciski i komendy dalej działają."
+   }
+  ],
+  "scene": {
+   "title": "#sprzedaż",
+   "sub": "aplikacja · 12 osób",
+   "msgs": [
+    {
+     "in": false,
+     "t": "Nowy lead: Grzegorz Pawlak, montaż pompy ciepła, dom 160 m², Bielsko-Biała."
+    },
+    {
+     "in": true,
+     "t": "Jestem w tej okolicy we wtorek, mogę jechać na oględziny."
+    },
+    {
+     "in": false,
+     "t": "Przypisane do Anny. Wolne terminy klienta: wtorek 9:00 lub środa 13:00."
+    },
+    {
+     "in": true,
+     "t": "Wtorek 9:00."
+    },
+    {
+     "in": false,
+     "t": "Wyślę klientowi potwierdzenie oględzin na wtorek, 9:00. Zatwierdzasz?"
+    }
+   ],
+   "btns": [
+    "Zatwierdź",
+    "Zmień termin"
+   ],
+   "toast": "Deal w HubSpot: oględziny wt. 9:00, opiekun Anna",
+   "toast_app": "hubspot"
+  }
+ },
+ "hubspot": {
+  "lead": "Konfigurujemy HubSpot tak, żeby CRM uzupełniał się sam: kontakty, firmy, transakcje i zgłoszenia płyną z formularzy, czatów, sklepu i płatności, a zespół pracuje na czystych danych.",
+  "uses": [
+   {
+    "t": "Porządek w duplikatach",
+    "d": "Ten sam klient z czatu, e-maila i formularza łączy się w jeden kontakt, z całą historią w jednym miejscu."
+   },
+   {
+    "t": "Zamówienia ze sklepu jako transakcje",
+    "d": "Zamówienia z WooCommerce lub Shopify trafiają do HubSpot jako transakcje z produktami i wartością."
+   },
+   {
+    "t": "Reklamacje jako zgłoszenia",
+    "d": "E-mail z reklamacją tworzy zgłoszenie (ticket) przypisane do kontaktu, z osobą odpowiedzialną i terminem odpowiedzi."
+   },
+   {
+    "t": "Etap klienta po płatności",
+    "d": "Opłacona faktura w Stripe zmienia etap cyklu życia kontaktu na „Klient” i uruchamia e-mail powitalny."
+   },
+   {
+    "t": "Dane o firmie bez szukania",
+    "d": "Na podstawie domeny AI uzupełnia branżę, lokalizację i krótki opis firmy, żeby handlowiec nie szukał tego sam."
+   },
+   {
+    "t": "Raport źródeł przychodu",
+    "d": "Każda transakcja ma źródło: reklama, polecenie, czat. Raport pokazuje, które kanały przynoszą przychód, a nie tylko leady."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracja działa na darmowym HubSpot?",
+    "a": "API jest dostępne także w darmowym CRM, więc kontakty, firmy i transakcje możemy synchronizować bez zmiany planu. Część funkcji, np. rozbudowane przepływy pracy (workflows), wymaga płatnych planów. Sprawdzamy to przed startem."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp do naszego CRM?",
+    "a": "Łączymy się aplikacją z tokenem o zawężonych uprawnieniach, np. tylko do kontaktów i transakcji, bez dostępu do ustawień konta. Token przechowujemy zaszyfrowany, a Ty możesz go w każdej chwili unieważnić w HubSpot."
+   },
+   {
+    "q": "Co z polami i etapami, które już mamy?",
+    "a": "Zaczynamy od przeglądu obecnych właściwości i lejka. Integrację dopasowujemy do nich, a nowe pola dodajemy tylko tam, gdzie brakuje danych. Niczego nie usuwamy bez Twojej zgody."
+   },
+   {
+    "q": "Kto płaci za HubSpot i ile kosztuje integracja?",
+    "a": "Licencje HubSpot opłacasz bezpośrednio w HubSpot. Koszt integracji zależy od liczby źródeł danych i reguł. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene": {
+   "name": "Lejek sprzedaży · instalacje",
+   "stages": [
+    "Kwalifikacja",
+    "Oferta wysłana",
+    "Wygrana"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Pompa ciepła – Pawlak",
+     "v": "38 500 zł"
+    },
+    {
+     "s": 0,
+     "t": "Klimatyzacja – biuro",
+     "v": "14 200 zł"
+    },
+    {
+     "s": 1,
+     "t": "Fotowoltaika – Zając",
+     "v": "42 000 zł"
+    },
+    {
+     "s": 1,
+     "t": "Serwis roczny – Nowak",
+     "v": "1 800 zł"
+    },
+    {
+     "s": 2,
+     "t": "Rekuperacja – Wójcik",
+     "v": "27 900 zł"
+    }
+   ],
+   "move": 2,
+   "toast": "Transakcja wygrana, link do płatności wysłany",
+   "toast_app": "stripe"
+  }
+ },
+ "pipedrive": {
+  "lead": "Ustawiamy Pipedrive tak, żeby lejek prowadził się sam: zapytania z każdego kanału trafiają do skrzynki leadów, a działania, oferty i przypomnienia powstają automatycznie.",
+  "uses": [
+   {
+    "t": "Ocena leadów przed lejkiem",
+    "d": "Nowe zapytania trafiają do skrzynki leadów, a AI ocenia budżet i potrzebę, zanim handlowiec zamieni je w deal."
+   },
+   {
+    "t": "Alert o zastygłym dealu",
+    "d": "Gdy deal za długo stoi na jednym etapie, opiekun dostaje przypomnienie z historią ostatniego kontaktu."
+   },
+   {
+    "t": "Oferta z produktów w dealu",
+    "d": "Produkty dodane do deala tworzą ofertę PDF z cenami i rabatem, gotową do wysłania klientowi."
+   },
+   {
+    "t": "Leady z targów i wydarzeń",
+    "d": "Lista kontaktów z targów trafia do Pipedrive jako leady z nazwą wydarzenia, przypisanym handlowcem i zadaniem."
+   },
+   {
+    "t": "Przydział leadów według regionu",
+    "d": "Zapytanie z Krakowa trafia do handlowca z Krakowa, a pozostałe rozdzielają się po kolei w zespole."
+   },
+   {
+    "t": "Prognoza na koniec miesiąca",
+    "d": "Co tydzień kierownik dostaje wartość dealów według etapów i przewidywanych dat zamknięcia."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Token API czy OAuth: co wybieracie?",
+    "a": "Przy integracji dla jednej firmy zwykle wystarcza token API konta technicznego z odpowiednimi uprawnieniami. OAuth stosujemy, gdy dostęp ma być zawężony zakresami lub obejmować kilka kont. Token przechowujemy zaszyfrowany, poza kodem."
+   },
+   {
+    "q": "Czy Pipedrive ma limity zapytań do API?",
+    "a": "Tak, a ich wysokość zależy od planu. Dlatego integrację opieramy na webhookach zamiast ciągłego odpytywania i projektujemy ją tak, żeby mieściła się w limitach także przy dużej liczbie dealów."
+   },
+   {
+    "q": "Czy możemy dalej korzystać z automatyzacji w Pipedrive?",
+    "a": "Tak. Proste reguły zostawiamy we wbudowanych automatyzacjach Pipedrive, a to, co wymaga innych systemów lub AI, budujemy obok. Ustalamy podział tak, żeby reguły się nie dublowały."
+   },
+   {
+    "q": "Ile kosztują licencje i integracja?",
+    "a": "Licencje Pipedrive płacisz bezpośrednio Pipedrive, według planu i liczby użytkowników. Koszt integracji zależy od liczby źródeł leadów i automatyzacji. Wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene": {
+   "name": "Lejek · okna i drzwi",
+   "stages": [
+    "Kwalifikacja",
+    "Spotkanie",
+    "Oferta"
+   ],
+   "cards": [
+    {
+     "s": 0,
+     "t": "Okna PCV – Kaczmarek",
+     "v": "9 400 zł"
+    },
+    {
+     "s": 0,
+     "t": "Drzwi zewnętrzne – Lis",
+     "v": "6 100 zł"
+    },
+    {
+     "s": 1,
+     "t": "Okna i rolety – Nowak",
+     "v": "18 750 zł"
+    },
+    {
+     "s": 1,
+     "t": "Brama garażowa – Zając",
+     "v": "7 300 zł"
+    },
+    {
+     "s": 2,
+     "t": "Fasada szklana – biuro",
+     "v": "64 000 zł"
+    }
+   ],
+   "move": 2,
+   "toast": "Oferta PDF wysłana klientowi z Gmaila",
+   "toast_app": "gmail"
+  }
+ },
+ "stripe": {
+  "lead": "Wdrażamy Stripe od koszyka po rozliczenia: Checkout lub Payment Links, subskrypcje w Stripe Billing, webhooki z weryfikacją podpisu i powiązanie każdej płatności z zamówieniem.",
+  "uses": [
+   {
+    "t": "Panel klienta do subskrypcji",
+    "d": "W Customer Portal klient sam zmienia plan, aktualizuje kartę i pobiera rachunki, bez pisania do Ciebie."
+   },
+   {
+    "t": "Ponawianie nieudanych płatności",
+    "d": "Gdy karta zostanie odrzucona, Stripe ponawia obciążenie, a klient dostaje prośbę o aktualizację danych."
+   },
+   {
+    "t": "Zaliczka przy rezerwacji",
+    "d": "Klient płaci zaliczkę przy rezerwacji terminu, a resztę kwoty dostaje jako link do płatności po usłudze."
+   },
+   {
+    "t": "Płatności w kilku walutach",
+    "d": "Klienci z zagranicy płacą w euro lub dolarach, a Ty widzisz wszystkie rozliczenia w jednym panelu."
+   },
+   {
+    "t": "Ochrona przed nadużyciami",
+    "d": "Reguły Stripe Radar zatrzymują podejrzane płatności kartą, zanim zamówienie trafi do realizacji."
+   },
+   {
+    "t": "Raport przychodów i prowizji",
+    "d": "Co miesiąc zestawienie płatności, zwrotów i prowizji trafia do arkusza lub biura rachunkowego."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kto płaci prowizje Stripe?",
+    "a": "Prowizje od transakcji pobiera Stripe, bezpośrednio z wpływów na Twoim koncie Stripe, według swojego cennika. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy dane kart trafiają na nasz serwer?",
+    "a": "Nie. W Stripe Checkout i Payment Links klient wpisuje dane na stronie Stripe, a Twój system dostaje tylko informację o płatności. Dzięki temu strona nie przetwarza danych kart, co upraszcza wymagania PCI DSS."
+   },
+   {
+    "q": "Czy Stripe wystawia polskie faktury VAT?",
+    "a": "Fakturę VAT najczęściej wystawia Twój program do fakturowania, a integracja przekazuje do niego dane po każdej płatności. Dokumenty ze Stripe mogą służyć klientowi jako potwierdzenie zapłaty."
+   },
+   {
+    "q": "Co jest potrzebne do założenia konta Stripe?",
+    "a": "Konto zakładasz na firmę: dane rejestrowe, rachunek do wypłat i dane osoby reprezentującej firmę. Stripe weryfikuje je przed pierwszymi wypłatami. My dostajemy ograniczony klucz API lub rolę w panelu, nie Twoje hasło."
+   }
+  ],
+  "scene": {
+   "name": "Płatności · grudzień",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "04.12 08:12",
+     "Anna Nowak",
+     "249,00 zł",
+     "Opłacona"
+    ],
+    [
+     "04.12 09:40",
+     "Jan Kowalski",
+     "99,00 zł",
+     "Zwrócona"
+    ],
+    [
+     "04.12 10:05",
+     "Ewa Wójcik",
+     "1 490,00 zł",
+     "Opłacona"
+    ]
+   ],
+   "new": [
+    "04.12 10:31",
+    "Piotr Lis",
+    "349,00 zł",
+    "W toku"
+   ],
+   "st0": "W toku",
+   "st1": "Opłacona",
+   "toast": "Webhook potwierdził płatność, konto klienta aktywne",
+   "toast_app": "supabase"
+  }
+ },
+ "p24": {
+  "lead": "Podłączamy Przelewy24 do sklepu, aplikacji lub systemu rezerwacji przez REST API: rejestracja transakcji, powiadomienia o statusie, weryfikacja i zwroty, bez ręcznego sprawdzania konta.",
+  "uses": [
+   {
+    "t": "Dopłata do zmienionego zamówienia",
+    "d": "Gdy klient dokłada produkt lub zmienia usługę, system rejestruje płatność tylko na różnicę i łączy ją z zamówieniem."
+   },
+   {
+    "t": "Płatności w aplikacji mobilnej",
+    "d": "W Twojej aplikacji mobilnej klient płaci przez Przelewy24 i wraca do aplikacji z potwierdzonym statusem zamówienia."
+   },
+   {
+    "t": "Wpłaty połączone z zamówieniami",
+    "d": "Każda wpłata ma powiązanie z zamówieniem i fakturą, więc rozliczenie miesiąca nie wymaga przeglądania wyciągów."
+   },
+   {
+    "t": "Płatność za fakturę B2B",
+    "d": "Faktura wysłana e-mailem zawiera link do płatności, a po wpłacie oznacza się w Twoim systemie jako opłacona."
+   },
+   {
+    "t": "Raty przy droższych zamówieniach",
+    "d": "Klient może wybrać raty lub płatność odroczoną, jeśli obejmuje je Twoja umowa z Przelewy24."
+   },
+   {
+    "t": "Status bez luk",
+    "d": "Gdy powiadomienie nie dotrze, system sam sprawdza status transakcji w API, więc żadne opłacone zamówienie nie utknie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie, żeby podłączyć Przelewy24?",
+    "a": "Aktywnego konta sprzedawcy w Przelewy24 (operator weryfikuje firmę i stronę) oraz danych dostępowych z panelu: identyfikatora sprzedawcy, klucza CRC i klucza do API. Przechowujemy je po stronie serwera, nigdy w kodzie strony."
+   },
+   {
+    "q": "Kto pobiera prowizje od płatności?",
+    "a": "Prowizje od transakcji pobiera Przelewy24, według Twojej umowy z operatorem. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Dlaczego nie wystarczy powrót klienta na stronę?",
+    "a": "Bo powrót na stronę nie jest dowodem zapłaty: klient może zamknąć kartę albo wrócić bez płatności. Zamówienie oznaczamy jako opłacone dopiero po powiadomieniu od Przelewy24 i weryfikacji transakcji w API."
+   },
+   {
+    "q": "Mamy gotowy sklep. Czy wystarczy wtyczka?",
+    "a": "Często tak, bo dla popularnych platform istnieją oficjalne moduły Przelewy24. Własną integrację przez API robimy, gdy płatność jest częścią aplikacji, rezerwacji lub nietypowego procesu, albo gdy dane mają trafić do kilku systemów."
+   }
+  ],
+  "scene": {
+   "name": "Transakcje Przelewy24",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "04.12 09:02",
+     "Marta Lis",
+     "189,00 zł",
+     "Zweryfikowana"
+    ],
+    [
+     "04.12 09:47",
+     "Adam Kaczmarek",
+     "1 240,00 zł",
+     "Zweryfikowana"
+    ],
+    [
+     "04.12 10:15",
+     "Ola Dąbrowska",
+     "79,00 zł",
+     "Anulowana"
+    ]
+   ],
+   "new": [
+    "04.12 10:36",
+    "Jan Mazur",
+    "459,00 zł",
+    "Oczekuje"
+   ],
+   "st0": "Oczekuje",
+   "st1": "Zweryfikowana",
+   "toast": "Zamówienie #2214 opłacone, zespół powiadomiony",
+   "toast_app": "telegram"
+  }
+ },
+ "payu": {
+  "lead": "Integrujemy PayU ze sklepem lub aplikacją przez REST API: tworzenie zamówień płatności, powiadomienia o statusie z weryfikacją podpisu i zwroty w jednym, spójnym procesie.",
+  "uses": [
+   {
+    "t": "Abonament z zapisanej karty",
+    "d": "Zapisana karta (token PayU) pozwala pobierać opłatę abonamentową co miesiąc, jeśli obejmuje to Twoja umowa z PayU."
+   },
+   {
+    "t": "Lista przerwanych płatności",
+    "d": "Zespół codziennie widzi płatności przerwane lub odrzucone, z kontaktem do klienta, żeby pomóc dokończyć zakup."
+   },
+   {
+    "t": "Kilka sklepów, jedno konto",
+    "d": "Kilka sklepów lub marek rozliczasz na jednym koncie PayU, każdy z osobnym punktem płatności i raportem."
+   },
+   {
+    "t": "Zwolnienie towaru bez płatności",
+    "d": "Zamówienie bez płatności po ustalonym czasie wraca na magazyn, a klient dostaje informację z nowym linkiem."
+   },
+   {
+    "t": "Saldo i wypłaty w arkuszu",
+    "d": "Dzienne saldo i wypłaty z PayU trafiają do arkusza finansowego, więc widzisz, ile pieniędzy jest w drodze."
+   },
+   {
+    "t": "Bilety i miejsca na wydarzenia",
+    "d": "Miejsce na wydarzenie jest zarezerwowane na czas płatności i potwierdza się po powiadomieniu z PayU."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie z panelu PayU?",
+    "a": "Danych punktu płatności: identyfikatora, klucza do weryfikacji podpisu oraz danych OAuth (client_id i client_secret) do API. Przechowujemy je w zaszyfrowanych ustawieniach serwera, nigdy w kodzie strony."
+   },
+   {
+    "q": "Kto pobiera prowizje i opłaty?",
+    "a": "Prowizje od transakcji pobiera PayU, według Twojej umowy. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy klient zapłaci BLIK-iem bez wychodzenia ze sklepu?",
+    "a": "To zależy od wariantów dostępnych w Twojej umowie z PayU. Możliwe jest przekierowanie na stronę płatności albo wpisanie kodu BLIK bezpośrednio w sklepie. Dobieramy wariant do sklepu i testujemy go w sandboksie."
+   },
+   {
+    "q": "Co, jeśli PayU zmieni API lub wymagania?",
+    "a": "W ramach opieki śledzimy komunikaty PayU dla sprzedawców, aktualizujemy integrację i sprawdzamy ją w sandboksie, zanim zmiana trafi na produkcję."
+   }
+  ],
+  "scene": {
+   "name": "PayU · płatności sklepu",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "04.12 08:55",
+     "Kamil Nowicki",
+     "349,00 zł",
+     "Opłacona"
+    ],
+    [
+     "04.12 09:20",
+     "Iwona Krawczyk",
+     "1 099,00 zł",
+     "Opłacona"
+    ],
+    [
+     "04.12 09:58",
+     "Robert Mazur",
+     "129,00 zł",
+     "Anulowana"
+    ]
+   ],
+   "new": [
+    "04.12 10:41",
+    "Natalia Lis",
+    "589,00 zł",
+    "Oczekująca"
+   ],
+   "st0": "Oczekująca",
+   "st1": "Opłacona",
+   "toast": "Zamówienie trafiło na listę magazynu w arkuszu",
+   "toast_app": "sheets"
+  }
+ },
+ "blik": {
+  "lead": "BLIK nie łączy się bezpośrednio ze sklepem: wdrażamy go przez operatora, np. Przelewy24, PayU, Stripe lub innego. Dobieramy wariant płatności i łączymy jej statusy z zamówieniami w Twoim systemie.",
+  "uses": [
+   {
+    "t": "Zakupy bez kodu",
+    "d": "Jeśli operator obsługuje BLIK OneClick, klient zapamiętuje sklep w aplikacji banku i kolejne zakupy potwierdza bez kodu."
+   },
+   {
+    "t": "Abonamenty opłacane BLIK-iem",
+    "d": "U operatorów, którzy to obsługują, klient raz akceptuje płatności cykliczne w aplikacji banku, a kolejne opłaty idą same."
+   },
+   {
+    "t": "Jasny komunikat przy odrzuceniu",
+    "d": "Gdy kod wygaśnie lub bank odrzuci płatność, klient widzi zrozumiały komunikat i może od razu spróbować ponownie."
+   },
+   {
+    "t": "Płatność u klienta po usłudze",
+    "d": "Fachowiec po wykonanej usłudze wysyła klientowi link, a klient płaci BLIK-iem na swoim telefonie, na miejscu."
+   },
+   {
+    "t": "Wpłaty dla fundacji i szkół",
+    "d": "Fundacja lub szkoła przyjmuje wpłaty BLIK-iem na stronie, z automatycznym potwierdzeniem i podziękowaniem."
+   },
+   {
+    "t": "Które metody wybierają klienci",
+    "d": "Raport pokazuje, ile płatności przechodzi BLIK-iem, a ile kartą czy przelewem, co pomaga uprościć koszyk."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy przyjmować BLIK bez operatora płatności?",
+    "a": "Nie. Sklepy i aplikacje przyjmują BLIK przez operatora płatności, np. Przelewy24, PayU czy Stripe. Wybór operatora decyduje o dostępnych wariantach BLIK i o prowizjach, które płacisz bezpośrednio jemu."
+   },
+   {
+    "q": "Ile czasu ma klient na wpisanie kodu?",
+    "a": "Kod BLIK jest ważny przez 2 minuty od wygenerowania w aplikacji banku, a potem klient potwierdza płatność w tej aplikacji. Ekran płatności projektujemy tak, żeby jasno pokazywał, na co czeka system i co zrobić, gdy czas minie."
+   },
+   {
+    "q": "Jak wygląda zwrot płatności BLIK?",
+    "a": "Zwrot zlecasz przez operatora, a pieniądze wracają na rachunek bankowy klienta. Możemy podpiąć zwrot pod przycisk w Twoim panelu, żeby nie trzeba było logować się osobno do operatora."
+   },
+   {
+    "q": "Czy klient musi mieć konto w konkretnym banku?",
+    "a": "Potrzebuje aplikacji banku, który obsługuje BLIK, a oferuje go większość banków w Polsce. Po stronie sklepu nie ma znaczenia, z jakiego banku płaci klient."
+   }
+  ],
+  "scene": {
+   "name": "BLIK przez Przelewy24",
+   "cols": [
+    "Data",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "04.12 09:10",
+     "Agnieszka Lis",
+     "64,90 zł",
+     "Potwierdzona"
+    ],
+    [
+     "04.12 09:32",
+     "Tomasz Nowak",
+     "210,00 zł",
+     "Kod wygasł"
+    ],
+    [
+     "04.12 09:51",
+     "Kamil Zieliński",
+     "35,00 zł",
+     "Potwierdzona"
+    ]
+   ],
+   "new": [
+    "04.12 10:44",
+    "Julia Wróbel",
+    "129,00 zł",
+    "Czeka w banku"
+   ],
+   "st0": "Czeka w banku",
+   "st1": "Potwierdzona",
+   "toast": "Płatność potwierdzona, zamówienie idzie do realizacji",
+   "toast_app": "p24"
+  }
+ },
+ "woo": {
+  "lead": "Łączymy WooCommerce z płatnościami, magazynem, fakturami i komunikatorami przez REST API i webhooki, a cięższą logikę przenosimy poza sklep, żeby strona działała szybko.",
+  "uses": [
+   {
+    "t": "Prośba o opinię po doręczeniu",
+    "d": "Po doręczeniu paczki klient dostaje e-mail z prośbą o opinię o kupionym produkcie, z linkiem prosto do formularza."
+   },
+   {
+    "t": "Przypomnienie o koszyku",
+    "d": "Klient, który zostawił koszyk i zgodził się na kontakt, dostaje przypomnienie z linkiem do dokończenia zakupu."
+   },
+   {
+    "t": "Numer przesyłki w zamówieniu",
+    "d": "Po nadaniu paczki numer przesyłki zapisuje się w WooCommerce, a klient dostaje link do śledzenia."
+   },
+   {
+    "t": "Ceny dla klientów hurtowych",
+    "d": "Klienci B2B po zalogowaniu widzą swoje ceny, a ich zamówienia trafiają do osobnej ścieżki obsługi."
+   },
+   {
+    "t": "Raport marży i bestsellerów",
+    "d": "Co tydzień zestawienie: najlepiej sprzedające się produkty, marża i towary, które przestały się sprzedawać."
+   },
+   {
+    "t": "Powiadomienie o dostępności",
+    "d": "Klient zapisuje się na powiadomienie o niedostępnym produkcie, a po dostawie dostaje e-mail z linkiem."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracje spowolnią sklep?",
+    "a": "Nie powinny. Webhooki i zadania w tle (Action Scheduler) przenoszą pracę poza moment zakupu, a cięższą logikę uruchamiamy w zewnętrznej automatyzacji. Po wdrożeniu mierzymy czas ładowania koszyka i zamówienia."
+   },
+   {
+    "q": "Jakie uprawnienia dostaje integracja?",
+    "a": "Osobne klucze REST API z prawem tylko do odczytu albo do odczytu i zapisu, przypisane do konta technicznego. Integracja nie potrzebuje konta administratora do codziennej pracy, a klucze możesz w każdej chwili unieważnić."
+   },
+   {
+    "q": "Co z aktualizacjami WordPressa i WooCommerce?",
+    "a": "Aktualizacje mogą zmieniać działanie wtyczek, dlatego w ramach opieki sprawdzamy je najpierw na kopii sklepu, a dopiero potem na produkcji. Integracje oparte na REST API i webhookach są na takie zmiany najmniej wrażliwe."
+   },
+   {
+    "q": "Ile kosztuje integracja WooCommerce?",
+    "a": "Zależy od liczby systemów i reguł: płatności, faktury, magazyn, komunikatory. Wyceniamy ją po krótkiej rozmowie. Płatne wtyczki, bramki płatności i hosting opłacasz bezpośrednio u ich dostawców."
+   }
+  ],
+  "scene": {
+   "name": "Zamówienia WooCommerce",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#5120",
+     "Anna Kamińska",
+     "348,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#5121",
+     "Marcin Lis",
+     "1 129,00 zł",
+     "Zrealizowane"
+    ],
+    [
+     "#5122",
+     "Ewelina Wróbel",
+     "89,90 zł",
+     "Wysłane"
+    ]
+   ],
+   "new": [
+    "#5123",
+    "Krzysztof Nowak",
+    "459,00 zł",
+    "Oczekujące"
+   ],
+   "st0": "Oczekujące",
+   "st1": "Opłacone",
+   "toast": "Zespół dostał powiadomienie o zamówieniu #5123",
+   "toast_app": "telegram"
+  }
+ },
+ "shopify": {
+  "lead": "Integrujemy sklepy Shopify z resztą firmy: zamówienia, klienci, stany i zwroty płyną przez Admin API do Twoich systemów, a proste reguły zostają w samym Shopify.",
+  "uses": [
+   {
+    "t": "Shopify Flow i zewnętrzne systemy",
+    "d": "Proste reguły zostają w Shopify Flow, a kroki wymagające CRM, AI lub komunikatora dopinamy przez webhooki."
+   },
+   {
+    "t": "Dodatkowe dane w metapolach",
+    "d": "Wymiary, instrukcje czy czas realizacji trzymamy w metapolach produktów i pokazujemy w sklepie oraz w asystencie."
+   },
+   {
+    "t": "Sprzedaż w kilku krajach",
+    "d": "Ceny, waluty i dostępność dla różnych rynków (Shopify Markets) zgodne z Twoim cennikiem i magazynem."
+   },
+   {
+    "t": "Tagi i segmenty klientów",
+    "d": "Klienci dostają tagi, np. „hurt” czy „stały klient”, na podstawie zamówień, a segmenty zasilają kampanie e-mail."
+   },
+   {
+    "t": "Kontrola nietypowych zamówień",
+    "d": "Zamówienia z wysoką kwotą lub nietypowym adresem czekają na ręczną weryfikację, zanim trafią do wysyłki."
+   },
+   {
+    "t": "Zwrot od razu w magazynie",
+    "d": "Zwrot zgłoszony w Shopify trafia do magazynu i księgowości, z listą produktów i kwotą do oddania."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy potrzebna jest aplikacja z Shopify App Store?",
+    "a": "Nie zawsze. Dla jednego sklepu zwykle wystarcza własna aplikacja z uprawnieniami ograniczonymi do zadania. Gotowe aplikacje z App Store polecamy, gdy dobrze pokrywają potrzebę, i wtedy łączymy je z resztą procesu."
+   },
+   {
+    "q": "Jak chronicie dane klientów sklepu?",
+    "a": "Aplikacja dostaje tylko zakresy, których potrzebuje, a dane osobowe klientów przetwarzamy w minimalnym zakresie. Ustalamy, gdzie i jak długo są przechowywane, a dostęp aplikacji cofasz w panelu Shopify."
+   },
+   {
+    "q": "Czy Shopify pobiera dodatkowe opłaty za API?",
+    "a": "Admin API jest dostępne w ramach planu sklepu. Plan i ewentualne aplikacje opłacasz bezpośrednio w Shopify, a prowizje płatności operatorowi płatności. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co, jeśli Shopify zmieni wersję API?",
+    "a": "Shopify wydaje nowe wersje API co kwartał i wycofuje starsze według harmonogramu. W ramach opieki przenosimy integrację na nowszą wersję i testujemy ją na sklepie deweloperskim."
+   }
+  ],
+  "scene": {
+   "name": "Zamówienia Shopify",
+   "cols": [
+    "Nr",
+    "Klient",
+    "Kwota",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#1092",
+     "Zofia Kowalska",
+     "219,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#1093",
+     "Daniel Wójcik",
+     "64,00 zł",
+     "Wysłane"
+    ],
+    [
+     "#1094",
+     "Hanna Lis",
+     "412,50 zł",
+     "Zwrot"
+    ]
+   ],
+   "new": [
+    "#1095",
+    "Igor Mazur",
+    "158,00 zł",
+    "Do realizacji"
+   ],
+   "st0": "Do realizacji",
+   "st1": "Wysłane",
+   "toast": "Klient dostał link do śledzenia przesyłki",
+   "toast_app": "gmail"
+  }
+ },
+ "wordpress": {
+  "lead": "Łączymy strony WordPress z CRM, komunikatorami i AI: formularze, wpisy i zgłoszenia trafiają tam, gdzie pracuje zespół, a strona pozostaje szybka i bezpieczna.",
+  "uses": [
+   {
+    "t": "Rekrutacja przez stronę",
+    "d": "Formularz „Kariera” zapisuje kandydata w arkuszu lub systemie, a jego CV trafia do folderu danego stanowiska."
+   },
+   {
+    "t": "Zapis na newsletter ze zgodą",
+    "d": "Zapis z formularza trafia do narzędzia mailingowego razem z treścią zgody i datą jej udzielenia."
+   },
+   {
+    "t": "Strefa klienta z dokumentami",
+    "d": "Zalogowany klient widzi swoje dokumenty i statusy zleceń pobierane z CRM, bez osobnej aplikacji."
+   },
+   {
+    "t": "Test formularza kontaktowego",
+    "d": "Automatyczny test regularnie wysyła formularz i sprawdza, czy wiadomość dotarła, więc awaria nie zostanie przeoczona."
+   },
+   {
+    "t": "Oferty publikowane z systemu",
+    "d": "Oferty, np. nieruchomości lub samochody, pojawiają się na stronie z Twojego systemu lub arkusza, bez przepisywania."
+   },
+   {
+    "t": "Formularz wieloetapowy",
+    "d": "Formularz krok po kroku zbiera parametry zlecenia, a kompletne zgłoszenie trafia do CRM z przypisanym opiekunem."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy integracje wymagają dodatkowych wtyczek?",
+    "a": "Zwykle jednej lekkiej wtyczki albo żadnej, bo korzystamy z REST API WordPressa i webhooków formularzy. Unikamy ciężkich wtyczek „do wszystkiego”, które spowalniają stronę i zwiększają ryzyko luk."
+   },
+   {
+    "q": "Jak zabezpieczacie dostęp do strony?",
+    "a": "Integracja loguje się hasłem aplikacji przypisanym do konta z najniższą potrzebną rolą, np. autora. Hasło aplikacji można unieważnić w profilu użytkownika, bez zmiany głównego hasła."
+   },
+   {
+    "q": "Czy WordPress musi stać na konkretnym hostingu?",
+    "a": "Nie. Ważne, żeby hosting obsługiwał aktualne PHP, HTTPS i zadania cykliczne (cron serwera). Jeśli obecny hosting to utrudnia, doradzimy zmianę, ale nie jest ona warunkiem."
+   },
+   {
+    "q": "Kto opiekuje się stroną po wdrożeniu?",
+    "a": "Możemy przejąć opiekę: aktualizacje WordPressa i wtyczek sprawdzane na kopii testowej, kopie zapasowe, monitoring i kontrola działania integracji. Zakres i koszt opieki ustalamy po krótkiej rozmowie."
+   }
+  ],
+  "scene": {
+   "name": "Formularz kontaktowy",
+   "cols": [
+    "Data",
+    "Nadawca",
+    "Temat",
+    "Status"
+   ],
+   "rows": [
+    [
+     "03.12 18:22",
+     "Olga Kowalczyk",
+     "Wycena remontu",
+     "W HubSpot"
+    ],
+    [
+     "04.12 07:50",
+     "Nieznany",
+     "Link w treści",
+     "Spam"
+    ],
+    [
+     "04.12 08:31",
+     "Łukasz Wróbel",
+     "Termin pomiaru",
+     "Odpowiedziano"
+    ]
+   ],
+   "new": [
+    "04.12 10:47",
+    "Beata Lis",
+    "Pytanie o cennik",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "W HubSpot",
+   "toast": "Kontakt w HubSpot, handlowiec powiadomiony",
+   "toast_app": "hubspot"
+  }
+ },
+ "make": {
+  "lead": "Projektujemy scenariusze Make dla procesów, które obejmują kilka aplikacji: od prostych powiadomień po wieloetapową obsługę zapytań i zamówień, z krokami AI i rozgałęzieniami.",
+  "uses": [
+   {
+    "t": "Pamięć przetworzonych rekordów",
+    "d": "Magazyn danych Make (Data Store) zapamiętuje, co już zostało obsłużone, więc ten sam rekord nie wyśle się dwa razy."
+   },
+   {
+    "t": "Dane z systemu bez modułu",
+    "d": "Własny webhook Make przyjmuje dane z formularza, sklepu lub aplikacji, które nie mają gotowego modułu."
+   },
+   {
+    "t": "Osobne ścieżki dla klientów",
+    "d": "Router dzieli proces według warunków, np. inna ścieżka dla firm, a inna dla klientów indywidualnych."
+   },
+   {
+    "t": "Listy, pozycje i załączniki",
+    "d": "Iteratory i agregatory obsługują całe listy: pozycje zamówienia, wiersze pliku czy załączniki z e-maila."
+   },
+   {
+    "t": "Ponowienie po chwilowym błędzie",
+    "d": "Gdy aplikacja chwilowo nie odpowiada, scenariusz zapisuje niedokończone wykonanie i ponawia je, zamiast gubić dane."
+   },
+   {
+    "t": "Kroki AI w środku procesu",
+    "d": "Moduły OpenAI lub Claude klasyfikują wiadomości, streszczają dokumenty i wyciągają dane w trakcie scenariusza."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kto płaci za Make i od czego zależy koszt?",
+    "a": "Plan Make opłacasz bezpośrednio w Make, a koszt rośnie z liczbą kroków wykonanych w scenariuszach w miesiącu. Dlatego projektujemy je oszczędnie: filtry na początku, bez zbędnych wywołań. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Na czyim koncie działają scenariusze?",
+    "a": "Na Twoim koncie, w Twojej organizacji Make. Dostajemy dostęp jako członek zespołu, który możesz w każdej chwili odebrać. Scenariusze można też wyeksportować do pliku (blueprint)."
+   },
+   {
+    "q": "Gdzie Make przechowuje dane?",
+    "a": "Make ma strefy hostingu w Unii Europejskiej i w USA, więc przy zakładaniu organizacji wybieramy strefę europejską. Dodatkowo ograniczamy dane zapisywane w historii wykonań do niezbędnych."
+   },
+   {
+    "q": "Co, gdy aplikacja zmieni swoje API?",
+    "a": "Gotowe moduły aktualizuje Make, a my w ramach opieki pilnujemy alertów o błędach i komunikatów o zmianach. Gdy moduł się zmienia, przełączamy scenariusz na nową wersję i sprawdzamy go na danych testowych."
+   }
+  ],
+  "scene": {
+   "name": "Nowe zapytanie → lead",
+   "nodes": [
+    {
+     "app": "wordpress",
+     "t": "Formularz na stronie"
+    },
+    {
+     "app": "openai",
+     "t": "Kategoria zapytania"
+    },
+    {
+     "app": "pipedrive",
+     "t": "Lead z kategorią"
+    },
+    {
+     "app": "slack",
+     "t": "Wiadomość dla zespołu"
+    }
+   ],
+   "log": [
+    "10:42:03 webhook: 1 nowe zgłoszenie",
+    "10:42:05 kategoria: montaż, priorytet 2",
+    "10:42:06 lead #318 w Pipedrive"
+   ],
+   "toast": "Scenariusz wykonany: 4 moduły, 0 błędów",
+   "toast_app": "slack"
+  }
+ },
+ "n8n": {
+  "lead": "Wdrażamy n8n na Twoim serwerze lub w n8n Cloud i budujemy na nim procesy z AI, kodem i warunkami, z pełną kontrolą nad tym, gdzie trafiają dane.",
+  "uses": [
+   {
+    "t": "Agent AI z dostępem do narzędzi",
+    "d": "Węzeł AI Agent korzysta z CRM, kalendarza i bazy wiedzy, a wybrane działania czekają na akceptację człowieka."
+   },
+   {
+    "t": "Własny kod w procesie",
+    "d": "Gdy gotowy węzeł nie wystarcza, dopisujemy fragment w JavaScript lub Pythonie w węźle Code."
+   },
+   {
+    "t": "Systemy w sieci firmowej",
+    "d": "n8n na Twoim serwerze łączy się z bazą lub programem w sieci firmy, do których usługi w chmurze nie mają dostępu."
+   },
+   {
+    "t": "Workflow jako małe API",
+    "d": "Proces z webhookiem działa jak API: strona lub aplikacja wysyła dane i od razu dostaje odpowiedź."
+   },
+   {
+    "t": "Model AI na Twoim serwerze",
+    "d": "Przy wrażliwych danych możemy podpiąć model AI uruchomiony lokalnie, zamiast wysyłać treści do chmury."
+   },
+   {
+    "t": "Jedno miejsce na awarie",
+    "d": "Wspólny workflow błędów zbiera awarie wszystkich procesów i wysyła na Telegram opis z linkiem do wykonania."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ile kosztuje n8n na własnym serwerze?",
+    "a": "Wersja Community do użytku wewnętrznego w firmie jest bezpłatna, a za serwer, np. VPS, płacisz bezpośrednio jego dostawcy. Funkcje Enterprise, np. SSO czy kontrola wersji, wymagają licencji. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Kto aktualizuje i zabezpiecza instalację?",
+    "a": "My, w ramach opieki: aktualizacje n8n, kopie zapasowe bazy i dane uwierzytelniające szyfrowane kluczem instancji. Panel udostępniamy przez HTTPS z ograniczonym dostępem, a nie publicznie dla każdego."
+   },
+   {
+    "q": "n8n Cloud czy własny serwer?",
+    "a": "Cloud, gdy liczy się szybki start bez utrzymywania serwera. Własny serwer, gdy dane muszą zostać u Ciebie, procesów jest dużo albo n8n ma łączyć się z systemami w sieci firmowej. Decyzję podejmujemy razem po przeglądzie procesów."
+   },
+   {
+    "q": "Co, jeśli serwer z n8n przestanie działać?",
+    "a": "Monitorujemy dostępność instancji i dostajemy alert przy awarii. Workflowy i dane uwierzytelniające są w kopiach zapasowych, więc instancję można odtworzyć na nowym serwerze."
+   }
+  ],
+  "scene": {
+   "name": "Zgłoszenie serwisowe → dyżur",
+   "nodes": [
+    {
+     "app": "whatsapp",
+     "t": "Wiadomość od klienta"
+    },
+    {
+     "app": "claude",
+     "t": "Ocena pilności"
+    },
+    {
+     "app": "supabase",
+     "t": "Zgłoszenie w bazie"
+    },
+    {
+     "app": "telegram",
+     "t": "Alert dla dyżuru"
+    }
+   ],
+   "log": [
+    "14:07:31 wiadomość: brak ogrzewania",
+    "14:07:34 pilność: wysoka, kategoria: CO",
+    "14:07:35 zgłoszenie #4471 zapisane"
+   ],
+   "toast": "Workflow wykonany, technik dyżurny powiadomiony",
+   "toast_app": "telegram"
+  }
+ },
+ "zapier": {
+  "lead": "Budujemy Zapy, które łączą Twoje aplikacje szybko i bez własnego serwera: z filtrami, formatowaniem danych i opóźnionymi krokami, a tam, gdzie brakuje gotowych integracji, z webhookami.",
+  "uses": [
+   {
+    "t": "Formatowanie danych po drodze",
+    "d": "Formatter poprawia daty, numery telefonów i kwoty, zanim trafią do CRM lub arkusza."
+   },
+   {
+    "t": "Prosta baza w Zapier Tables",
+    "d": "Zapier Tables przechowuje proste listy, np. kody rabatowe czy zgłoszenia, bez osobnej bazy danych."
+   },
+   {
+    "t": "Formularz w Zapier Interfaces",
+    "d": "Zapier Interfaces daje prostą stronę z formularzem lub listą, która od razu uruchamia Zapy."
+   },
+   {
+    "t": "Follow-up po ustalonym czasie",
+    "d": "Krok opóźnienia (Delay) wysyła wiadomość po ustalonym czasie od spotkania, jeśli klient nie odpowiedział."
+   },
+   {
+    "t": "Porządek w istniejących Zapach",
+    "d": "Przeglądamy Zapy zbudowane przez zespół: usuwamy duplikaty, naprawiamy błędy i opisujemy, co za co odpowiada."
+   },
+   {
+    "t": "Te same kontakty wszędzie",
+    "d": "Nowy klient z kalendarza, formularza lub sklepu pojawia się w liście mailingowej i CRM z tymi samymi danymi."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak liczony jest koszt Zapiera?",
+    "a": "Zapier rozlicza się za zadania, czyli wykonane akcje, w ramach planu, który opłacasz bezpośrednio Zapierowi. Filtry ustawiamy na początku Zapa, żeby nie zużywać zadań na zbędne przebiegi. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy Zapy reagują od razu?",
+    "a": "Zależy od aplikacji i planu. Część wyzwalaczy działa natychmiast, a część sprawdza nowe dane cyklicznie, na niższych planach rzadziej. Gdy liczy się czas reakcji, używamy webhooków."
+   },
+   {
+    "q": "Gdzie Zapier przetwarza nasze dane?",
+    "a": "Zapier działa na serwerach w USA i udostępnia umowę powierzenia danych (DPA). Przez Zapy przesyłamy tylko pola potrzebne do procesu. Jeśli dane muszą zostać w UE, proponujemy Make w strefie europejskiej albo n8n na Twoim serwerze."
+   },
+   {
+    "q": "Zapier, Make czy n8n: co wybrać?",
+    "a": "Zapier przy prostych procesach i aplikacjach z gotowymi integracjami. Make, gdy proces ma więcej rozgałęzień i operacji na danych. n8n, gdy liczą się koszty przy dużej skali, własny serwer lub kod. Narzędzie dobieramy po przeglądzie procesu."
+   }
+  ],
+  "scene": {
+   "name": "Pierwsze zamówienie → powitanie",
+   "nodes": [
+    {
+     "app": "shopify",
+     "t": "Pierwsze zamówienie"
+    },
+    {
+     "app": "airtable",
+     "t": "Klient w bazie"
+    },
+    {
+     "app": "gmail",
+     "t": "E-mail powitalny"
+    },
+    {
+     "app": "slack",
+     "t": "Info na #sprzedaż"
+    }
+   ],
+   "log": [
+    "Zap uruchomiony: zamówienie #1096",
+    "Formatter: telefon +48 601 220 418",
+    "Delay: e-mail jutro o 9:00"
+   ],
+   "toast": "Zap wykonany: 4 kroki zakończone",
+   "toast_app": "gmail"
+  }
+ },
+ "openai": {
+  "lead": "Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.",
+  "uses": [
+   {
+    "t": "Dane ze zdjęć i skanów",
+    "d": "Model odczytuje zdjęcie paragonu, tabliczki znamionowej czy protokołu i zwraca pola w ustalonym formacie."
+   },
+   {
+    "t": "Wyszukiwanie po znaczeniu",
+    "d": "Embeddingi pozwalają znaleźć podobne zgłoszenia, produkty lub fragmenty dokumentacji, nawet gdy użyto innych słów."
+   },
+   {
+    "t": "Duże zbiory w trybie wsadowym",
+    "d": "Kategoryzację tysięcy rekordów wysyłamy przez Batch API: taniej i bez obciążania bieżącej pracy systemu."
+   },
+   {
+    "t": "Moderacja treści od użytkowników",
+    "d": "Komentarze, opinie i wiadomości są sprawdzane pod kątem spamu i treści niedozwolonych, zanim pojawią się publicznie."
+   },
+   {
+    "t": "Kontrola odpowiedzi przed wysłaniem",
+    "d": "Model ocenia szkice odpowiedzi do klientów pod kątem tonu, kompletności i zgodności z regulaminem."
+   },
+   {
+    "t": "Tłumaczenia z Twoją terminologią",
+    "d": "Oferty i instrukcje tłumaczymy na języki klientów z zachowaniem nazw i terminów z Twojego słownika."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy OpenAI trenuje modele na naszych danych?",
+    "a": "Dane przesyłane przez API nie są domyślnie używane do trenowania modeli OpenAI. Mogą być przez ograniczony czas przechowywane na potrzeby wykrywania nadużyć. Przy wrażliwych procesach ograniczamy też to, co w ogóle trafia do modelu."
+   },
+   {
+    "q": "Kto płaci za korzystanie z modeli?",
+    "a": "Opłaty za API pobiera OpenAI bezpośrednio od Twojej firmy, według zużycia tokenów. Ustawiamy limity i alerty kosztów, a model dobieramy tak, żeby proste zadania nie korzystały z najdroższego. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co, jeśli model się pomyli?",
+    "a": "Wyniki sprawdzamy w kodzie: format, zakres wartości, zgodność z danymi w systemie. Przy decyzjach o pieniądzach i klientach ostatnie słowo ma człowiek, a przypadki niepewne trafiają do zespołu."
+   },
+   {
+    "q": "Co, gdy OpenAI wycofa model?",
+    "a": "OpenAI zapowiada wycofanie modeli z wyprzedzeniem. W ramach opieki przełączamy integrację na następcę i sprawdzamy jakość na zestawie Twoich przykładowych przypadków, zanim zmiana trafi na produkcję."
+   }
+  ],
+  "scene": {
+   "src": "E-mail od klienta",
+   "input": "Dzień dobry, 28.11 kupiłem u Państwa pralkę (zamówienie 4471). Od wczoraj wyświetla błąd E21 i nie odpompowuje wody. Proszę o naprawę albo wymianę. Jestem w domu po 15:00. Marek Wieczorek, tel. 600 145 902",
+   "fields": [
+    {
+     "k": "Typ",
+     "v": "Reklamacja"
+    },
+    {
+     "k": "Zamówienie",
+     "v": "4471"
+    },
+    {
+     "k": "Usterka",
+     "v": "Błąd E21, brak odpompowania"
+    },
+    {
+     "k": "Kontakt",
+     "v": "600 145 902, po 15:00"
+    }
+   ],
+   "toast": "Zgłoszenie u technika, klient dostał potwierdzenie",
+   "toast_app": "whatsapp"
+  }
+ },
+ "claude": {
+  "lead": "Wdrażamy modele Claude tam, gdzie liczy się praca na długich dokumentach i dokładne trzymanie się zasad: analiza umów i przetargów, asystenci zespołu oraz agenci w Twoich narzędziach.",
+  "uses": [
+   {
+    "t": "Porównanie wersji umowy",
+    "d": "Claude zestawia dwie wersje umowy i wypisuje zmiany w zapisach o karach, terminach i odpowiedzialności."
+   },
+   {
+    "t": "PDF z tabelami bez przepisywania",
+    "d": "Claude czyta pliki PDF bezpośrednio, razem z tabelami i wykresami, więc cenniki i specyfikacje nie wymagają przepisywania."
+   },
+   {
+    "t": "Opisowy raport z danych",
+    "d": "Na podstawie eksportu ze sklepu lub CRM Claude przygotowuje raport: co się zmieniło i co warto sprawdzić."
+   },
+   {
+    "t": "Kontrola zgodności z procedurą",
+    "d": "Protokoły i oferty są sprawdzane względem Twojej checklisty, a braki wypisane punkt po punkcie."
+   },
+   {
+    "t": "Tańsza praca na stałej wiedzy",
+    "d": "Przy długich instrukcjach i bazie wiedzy używamy prompt caching, co obniża koszt i czas kolejnych zapytań."
+   },
+   {
+    "t": "Narzędzia przez MCP",
+    "d": "Przez Model Context Protocol łączymy Claude z Twoimi systemami w ustandaryzowany sposób, z kontrolą tego, co wolno mu zrobić."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Anthropic trenuje modele na danych z API?",
+    "a": "Domyślnie dane przesyłane przez komercyjne API nie są używane do trenowania modeli. Dodatkowo ograniczamy to, co trafia do modelu, do fragmentów potrzebnych w danym zadaniu."
+   },
+   {
+    "q": "Czy dane mogą być przetwarzane w UE?",
+    "a": "Tak. Przez platformy chmurowe Amazon i Google można korzystać z Claude w regionach europejskich. Sposób dostępu dobieramy do wymagań Twojej firmy i umów, które już masz z dostawcą chmury."
+   },
+   {
+    "q": "Kto płaci za korzystanie z Claude?",
+    "a": "Opłaty za zużycie tokenów pobiera Anthropic albo dostawca chmury, jeśli korzystasz z Bedrock lub Vertex AI. Ustawiamy limity wydatków i dobieramy model do zadania. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Claude czy OpenAI: od czego to zależy?",
+    "a": "Od zadania. Testujemy modele na Twoich przykładach i porównujemy jakość, szybkość i koszt. Integrację budujemy tak, żeby model dało się później zmienić bez przebudowy całego procesu."
+   }
+  ],
+  "scene": {
+   "src": "Zapytanie ofertowe (PDF)",
+   "input": "…Przedmiotem zamówienia jest dostawa i montaż 14 klimatyzatorów w budynku szkoły przy ul. Leśnej 7. Termin realizacji: do 30.04.2027. Wadium: 5 000 zł. Wykonawca wykaże 3 podobne realizacje z ostatnich 5 lat. Oferty do 18.12.2026, godz. 10:00…",
+   "fields": [
+    {
+     "k": "Przedmiot",
+     "v": "14 klimatyzatorów z montażem"
+    },
+    {
+     "k": "Termin ofert",
+     "v": "18.12.2026, 10:00"
+    },
+    {
+     "k": "Wadium",
+     "v": "5 000 zł"
+    },
+    {
+     "k": "Warunek",
+     "v": "3 podobne realizacje (5 lat)"
+    }
+   ],
+   "toast": "Lista wymagań zapisana w Notion",
+   "toast_app": "notion"
+  }
+ },
+ "elevenlabs": {
+  "lead": "Wdrażamy głos ElevenLabs w Twojej firmie: agentów głosowych na telefon, lektora do filmów i instrukcji oraz wersje językowe nagrań, po polsku i w innych językach.",
+  "uses": [
+   {
+    "t": "Komunikaty na infolinii",
+    "d": "Powitanie, menu i informacje o przerwach w pracy nagrywamy głosem AI i zmieniamy w kilka minut, bez studia."
+   },
+   {
+    "t": "Wersje językowe filmów",
+    "d": "Dubbing przenosi film szkoleniowy lub reklamowy na inne języki, z zachowaniem barwy głosu mówiącego."
+   },
+   {
+    "t": "Słownik wymowy nazw",
+    "d": "Nazwy produktów, ulic i skróty dostają ustaloną wymowę, więc lektor nie przekręca ich w kolejnych nagraniach."
+   },
+   {
+    "t": "Wersje audio artykułów",
+    "d": "Wpisy z bloga i poradniki dostają wersję audio, która generuje się po publikacji."
+   },
+   {
+    "t": "Telefon z potwierdzeniem",
+    "d": "Agent dzwoni do klienta z potwierdzeniem wizyty lub dostawy i zapisuje odpowiedź w Twoim systemie."
+   },
+   {
+    "t": "Jeden głos marki",
+    "d": "Ten sam głos w reklamach, filmach i na infolinii, z ustalonym tempem i tonem, niezależnie od tego, kto pisze tekst."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy możemy sklonować głos pracownika?",
+    "a": "Tak, ale tylko za jego wyraźną, pisemną zgodą, z określeniem, do czego głos będzie używany. Przy profesjonalnym klonowaniu ElevenLabs wymaga weryfikacji, że głos należy do osoby, która go udostępnia. Bez zgody korzystamy z głosów z biblioteki."
+   },
+   {
+    "q": "Czy rozmówca wie, że rozmawia z AI?",
+    "a": "Tak. Agent na początku rozmowy przedstawia się jako asystent AI firmy, a na prośbę rozmówcy przekazuje rozmowę człowiekowi albo zapisuje prośbę o oddzwonienie."
+   },
+   {
+    "q": "Ile kosztuje ElevenLabs i kto za to płaci?",
+    "a": "Plan ElevenLabs opłacasz bezpośrednio w ElevenLabs, a zużycie liczone jest m.in. w znakach tekstu i minutach rozmów. Do użytku komercyjnego potrzebny jest plan płatny. Koszt naszej integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Jak agent łączy się z numerem telefonu?",
+    "a": "Przez operatora telefonii internetowej (połączenie SIP). Numer może być nowy albo przekierowany z obecnego. Opłaty za numer i minuty połączeń płacisz operatorowi telefonii."
+   }
+  ],
+  "scene": {
+   "name": "Infolinia · przychodnia",
+   "voice": "Lektorka PL · spokojna",
+   "lines": [
+    "Dzień dobry, tu asystent AI przychodni. W czym mogę pomóc?",
+    "Najbliższy wolny termin u internisty to czwartek, 11:20. Czy zarezerwować?",
+    "Zapisane. Potwierdzenie przyjdzie SMS-em za chwilę. Dziękuję za telefon."
+   ],
+   "toast": "Wizyta zapisana, nagranie rozmowy w systemie",
+   "toast_app": "calendar"
+  }
+ },
+ "supabase": {
+  "lead": "Budujemy na Supabase bazę i backend dla aplikacji, paneli klienta i narzędzi wewnętrznych: Postgres z zasadami dostępu, logowanie, pliki, funkcje serwerowe i dane aktualizowane na żywo.",
+  "uses": [
+   {
+    "t": "Logowanie bez haseł",
+    "d": "Klienci logują się linkiem z e-maila lub kontem Google, a Supabase Auth pilnuje sesji i ról."
+   },
+   {
+    "t": "Każdy widzi tylko swoje dane",
+    "d": "Row Level Security sprawia, że klient widzi tylko swoje zlecenia i faktury, nawet przy jednym wspólnym API."
+   },
+   {
+    "t": "Historia zmian rekordów",
+    "d": "Wyzwalacze w bazie zapisują, kto i kiedy zmienił zlecenie, więc każda zmiana statusu zostawia ślad."
+   },
+   {
+    "t": "Pliki z kontrolą dostępu",
+    "d": "Zdjęcia i dokumenty w Supabase Storage mają te same zasady dostępu co dane, a linki do nich mogą wygasać."
+   },
+   {
+    "t": "Panel dla zespołu",
+    "d": "Wewnętrzny panel z listą zleceń, filtrami i edycją działa na tej samej bazie co aplikacja klienta."
+   },
+   {
+    "t": "Logika na serwerze bez serwera",
+    "d": "Edge Functions obsługują webhooki płatności, wysyłkę e-maili i wywołania AI, bez utrzymywania osobnej maszyny."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Gdzie są przechowywane dane?",
+    "a": "Przy zakładaniu projektu wybieramy region serwerów, np. Frankfurt, więc dane zostają w UE. Supabase udostępnia umowę powierzenia danych (DPA). Zakres kopii zapasowych zależy od planu i ustalamy go na starcie."
+   },
+   {
+    "q": "Czy wystarczy darmowy plan Supabase?",
+    "a": "Do prototypu tak. Darmowe projekty są wstrzymywane po okresie bez aktywności i mają niższe limity, dlatego do pracy firmy zalecamy plan płatny, opłacany bezpośrednio w Supabase. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy nie uzależniamy się od jednego dostawcy?",
+    "a": "W mniejszym stopniu niż przy wielu platformach: pod spodem jest standardowy PostgreSQL, a Supabase jest open source i można go uruchomić na własnym serwerze. Dane eksportujesz standardowymi narzędziami Postgresa."
+   },
+   {
+    "q": "Kto zarządza bazą po wdrożeniu?",
+    "a": "My, w ramach opieki: zmiany schematu przez wersjonowane migracje, przegląd zasad dostępu, monitoring zapytań i kopie zapasowe. Klucze serwisowe trzymamy tylko po stronie serwera, nigdy w aplikacji klienta."
+   }
+  ],
+  "scene": {
+   "name": "Tabela: zlecenia",
+   "cols": [
+    "ID",
+    "Klient",
+    "Utworzono",
+    "Status"
+   ],
+   "rows": [
+    [
+     "1041",
+     "Anna Nowak",
+     "03.12 14:02",
+     "w realizacji"
+    ],
+    [
+     "1042",
+     "Jan Lis",
+     "03.12 16:30",
+     "gotowe"
+    ],
+    [
+     "1043",
+     "Ewa Kowalska",
+     "04.12 08:12",
+     "w realizacji"
+    ]
+   ],
+   "new": [
+    "1044",
+    "Marek Zając",
+    "04.12 10:50",
+    "nowe"
+   ],
+   "st0": "nowe",
+   "st1": "przyjęte",
+   "toast": "Zespół powiadomiony, klient widzi status na żywo",
+   "toast_app": "telegram"
+  }
+ },
+ "cloudflare": {
+  "lead": "Stawiamy strony i integracje na sieci Cloudflare: DNS i ochrona ruchu, Workers do webhooków i lekkich API, D1 i R2 na dane i pliki, Turnstile w formularzach i zadania uruchamiane według harmonogramu.",
+  "uses": [
+   {
+    "t": "Formularze bez captchy",
+    "d": "Turnstile sprawdza, czy formularz wysyła człowiek, bez przepisywania obrazków, a wynik weryfikuje Worker."
+   },
+   {
+    "t": "Mała baza SQL obok kodu",
+    "d": "D1 przechowuje proste dane, np. rezerwacje czy zgłoszenia, w bazie SQL zarządzanej przez Cloudflare, tuż obok Workers."
+   },
+   {
+    "t": "Zadania według harmonogramu",
+    "d": "Cron Triggers uruchamiają Worker co godzinę lub co noc: synchronizacja cenników, raporty, porządkowanie danych."
+   },
+   {
+    "t": "Ochrona panelu administracyjnego",
+    "d": "Cloudflare Access wpuszcza do panelu tylko osoby z firmowym kontem, zanim ktokolwiek zobaczy stronę logowania."
+   },
+   {
+    "t": "Przekierowania przy zmianie strony",
+    "d": "Przy przenosinach strony reguły przekierowań zachowują stare adresy i ich pozycje w Google, bez zmian w kodzie."
+   },
+   {
+    "t": "Statystyki bez ciasteczek",
+    "d": "Web Analytics pokazuje ruch na stronie bez plików cookie i bez śledzenia użytkowników między stronami."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy musimy przenosić domenę do Cloudflare?",
+    "a": "Nie trzeba przenosić rejestracji domeny, wystarczy zmiana serwerów DNS u obecnego rejestratora. Przed zmianą odtwarzamy wszystkie rekordy, w tym pocztowe, żeby poczta i strona działały bez przerwy."
+   },
+   {
+    "q": "Ile kosztuje Cloudflare?",
+    "a": "Wiele funkcji działa w darmowym planie, a Workers, D1 i R2 mają darmowe limity, powyżej których płacisz za zużycie bezpośrednio Cloudflare. Plany z rozszerzoną ochroną dobieramy tylko wtedy, gdy są potrzebne. Koszt naszej pracy wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Gdzie trafiają dane przetwarzane przez Workers?",
+    "a": "Workers działają w wielu lokalizacjach, blisko użytkownika. Pliki w R2 możemy przypisać do jurysdykcji UE, a dane osobowe ograniczamy do niezbędnych i nie zapisujemy ich w logach."
+   },
+   {
+    "q": "Kto ma dostęp do konta Cloudflare?",
+    "a": "Konto należy do Twojej firmy. Dostajemy dostęp jako członek konta z rolą ograniczoną do potrzebnych obszarów, a do automatyzacji używamy tokenów API z wąskimi uprawnieniami."
+   }
+  ],
+  "scene": {
+   "name": "Worker · log zapytań",
+   "cols": [
+    "Ścieżka",
+    "Region",
+    "Czas",
+    "Status"
+   ],
+   "rows": [
+    [
+     "/api/rezerwacja",
+     "WAW",
+     "42 ms",
+     "200"
+    ],
+    [
+     "/wp-login.php",
+     "AMS",
+     "3 ms",
+     "403 · WAF"
+    ],
+    [
+     "/kontakt",
+     "FRA",
+     "38 ms",
+     "200"
+    ]
+   ],
+   "new": [
+    "/webhook/p24",
+    "FRA",
+    "51 ms",
+    "Weryfikacja"
+   ],
+   "st0": "Weryfikacja",
+   "st1": "200 OK",
+   "toast": "Webhook zweryfikowany, płatność zapisana w D1",
+   "toast_app": "p24"
+  }
+ },
+ "airtable": {
+  "lead": "Projektujemy bazy Airtable, które zastępują rozproszone arkusze: tabele z relacjami, widoki dla każdej roli, formularze i automatyzacje połączone z resztą firmy.",
+  "uses": [
+   {
+    "t": "Harmonogram na osi czasu",
+    "d": "Zlecenia i ekipy w widoku osi czasu (Timeline) pokazują, kto jest zajęty i gdzie są wolne okna."
+   },
+   {
+    "t": "Pola AI w rekordach",
+    "d": "Pola AI streszczają opis zgłoszenia, nadają kategorię lub tłumaczą tekst bezpośrednio w tabeli."
+   },
+   {
+    "t": "Formularz z kontekstem",
+    "d": "Formularz Airtable tworzy rekord powiązany z klientem i projektem, więc zgłoszenie od razu ma kontekst."
+   },
+   {
+    "t": "Rejestr sprzętu i przeglądów",
+    "d": "Baza urządzeń z datami przeglądów wysyła przypomnienie, zanim minie termin serwisu."
+   },
+   {
+    "t": "Produkty dla kilku kanałów",
+    "d": "Opisy, zdjęcia i ceny w jednej bazie zasilają sklep, katalog PDF i ogłoszenia."
+   },
+   {
+    "t": "Wybrane dane dla działu",
+    "d": "Synchronizowana tabela pokazuje działowi tylko potrzebne rekordy z bazy głównej, bez ręcznego kopiowania."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan Airtable jest potrzebny?",
+    "a": "Zależy od liczby rekordów, użytkowników i uruchomień automatyzacji. Darmowy plan wystarcza do testów, a do pracy firmy zwykle potrzebny jest plan płatny, opłacany bezpośrednio w Airtable. Dobieramy go po zaprojektowaniu struktury."
+   },
+   {
+    "q": "Jak zabezpieczony jest dostęp przez API?",
+    "a": "Używamy osobistego tokenu dostępu z wybranymi zakresami i dostępem tylko do konkretnych baz. Token przechowujemy zaszyfrowany, a Ty możesz go w każdej chwili unieważnić w ustawieniach Airtable."
+   },
+   {
+    "q": "Czy Airtable poradzi sobie z dużą ilością danych?",
+    "a": "Każdy plan ma limit rekordów w bazie, a API ma limit zapytań na sekundę. Przy dużej skali przenosimy dane do bazy SQL, np. Supabase, a Airtable może zostać wygodnym widokiem dla zespołu."
+   },
+   {
+    "q": "Czy możemy przenieść dane z obecnych arkuszy?",
+    "a": "Tak. Importujemy arkusze, usuwamy duplikaty i łączymy powiązane dane w relacje. Przed przełączeniem porównujemy liczby rekordów w starych i nowych tabelach, żeby nic nie zginęło."
+   }
+  ],
+  "scene": {
+   "name": "Zgłoszenia serwisowe",
+   "cols": [
+    "Klient",
+    "Urządzenie",
+    "Technik",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Anna Nowak",
+     "Pompa ciepła",
+     "T. Lis",
+     "W drodze"
+    ],
+    [
+     "Jan Kowalski",
+     "Kocioł gazowy",
+     "M. Wójcik",
+     "Zamknięte"
+    ],
+    [
+     "Ewa Zając",
+     "Rekuperator",
+     "T. Lis",
+     "Zaplanowane"
+    ]
+   ],
+   "new": [
+    "Adam Krawczyk",
+    "Klimatyzator",
+    "M. Wójcik",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Przypisane",
+   "toast": "Technik dostał zlecenie na Slacku",
+   "toast_app": "slack"
+  }
+ },
+ "calendly": {
+  "lead": "Łączymy Calendly z CRM, komunikatorami i płatnościami: każda rezerwacja, zmiana i odwołanie uruchamia właściwe kroki, a odpowiedzi z formularza rezerwacji nie giną po drodze.",
+  "uses": [
+   {
+    "t": "Płatne konsultacje",
+    "d": "Klient płaci za konsultację przy rezerwacji przez Stripe, a termin potwierdza się dopiero po płatności."
+   },
+   {
+    "t": "Rozdział spotkań w zespole",
+    "d": "Rezerwacje rozkładają się między handlowców po kolei lub według dostępności (round robin)."
+   },
+   {
+    "t": "Źródło rezerwacji z kampanii",
+    "d": "Parametry UTM z linku zapisują się przy rezerwacji, więc w CRM widać, która kampania przyniosła spotkanie."
+   },
+   {
+    "t": "Nieobecność i nowy termin",
+    "d": "Gdy klient nie przyjdzie, oznaczenie nieobecności wysyła mu link do nowego terminu i aktualizuje CRM."
+   },
+   {
+    "t": "Jednorazowe linki do rezerwacji",
+    "d": "Link dla wybranego klienta wygasa po jednej rezerwacji, więc nie krąży dalej i nikt inny go nie użyje."
+   },
+   {
+    "t": "Kwalifikacja przed rezerwacją",
+    "d": "Formularz kierujący pyta o potrzebę i budżet, a potem pokazuje kalendarz właściwej osoby."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jaki plan Calendly jest potrzebny?",
+    "a": "Do odbierania webhooków o rezerwacjach i odwołaniach potrzebny jest płatny plan Calendly. Część funkcji, np. formularze kierujące czy rozdział spotkań w zespole, wymaga wyższych planów. Plan opłacasz bezpośrednio w Calendly."
+   },
+   {
+    "q": "Co się dzieje, gdy klient zmienia termin?",
+    "a": "Calendly zgłasza to jako odwołanie starego terminu i nową rezerwację, powiązane ze sobą. Integracja to rozpoznaje i aktualizuje spotkanie w CRM, zamiast tworzyć duplikat."
+   },
+   {
+    "q": "Czy Calendly zastąpi nasz kalendarz?",
+    "a": "Nie. Calendly odczytuje zajętość z Twojego kalendarza Google lub Outlook i zapisuje w nim spotkania. Zespół dalej pracuje we własnym kalendarzu, a Calendly służy klientom do wyboru terminu."
+   },
+   {
+    "q": "Jak traktujecie dane z formularza rezerwacji?",
+    "a": "Pytamy tylko o to, co potrzebne do spotkania, i przekazujemy dane do CRM z określonym celem przetwarzania. Do formularza dodajemy link do polityki prywatności, a dostęp do API opiera się na tokenie, który możesz cofnąć."
+   }
+  ],
+  "scene": {
+   "days": [
+    "Pon 7",
+    "Wt 8",
+    "Śr 9",
+    "Czw 10",
+    "Pt 11"
+   ],
+   "events": [
+    {
+     "d": 0,
+     "h": "10:00",
+     "t": "Demo – firma Nowak"
+    },
+    {
+     "d": 1,
+     "h": "13:00",
+     "t": "Konsultacja – E. Lis"
+    },
+    {
+     "d": 2,
+     "h": "09:30",
+     "t": "Rozmowa – J. Kaczmarek"
+    },
+    {
+     "d": 4,
+     "h": "15:00",
+     "t": "Onboarding – A. Wróbel"
+    }
+   ],
+   "new": {
+    "d": 3,
+    "h": "11:00",
+    "t": "Rozmowa – M. Nowicka"
+   },
+   "toast": "Lead w Pipedrive, notatka AI dla handlowca",
+   "toast_app": "pipedrive"
+  }
+ }
+}

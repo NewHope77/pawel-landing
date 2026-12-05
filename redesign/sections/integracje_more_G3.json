@@ -1,0 +1,1874 @@
+{
+ "inpost": {
+  "name": "InPost",
+  "cat": "ship",
+  "what": "Sieć Paczkomatów i kurier InPost. Firmy łączą się przez ShipX API: tworzą przesyłki, pobierają etykiety i śledzą statusy, a klient wybiera Paczkomat na mapie Geowidget w koszyku.",
+  "benefits": [
+   "Etykiety do Paczkomatów i kurierskie tworzą się z zamówień, bez przepisywania adresów.",
+   "Klient wybiera Paczkomat na mapie w koszyku, a kod punktu trafia prosto do zamówienia.",
+   "Statusy przesyłek wracają do sklepu i CRM, więc zespół nie odpowiada na pytania „gdzie paczka”."
+  ],
+  "how": [
+   "Pobieramy z Managera Paczek token ShipX i numer organizacji, osobno dla środowiska testowego i produkcji.",
+   "Tworzymy przesyłki i etykiety przez ShipX API, a statusy odbieramy webhookiem ustawionym w Managerze Paczek.",
+   "Dodajemy mapę Geowidget do koszyka i testujemy cały proces w sandboksie InPost."
+  ],
+  "flow": [
+   "Opłacone zamówienie w WooCommerce",
+   "Przesyłka do Paczkomatu i etykieta tworzą się w ShipX",
+   "Klient dostaje e-mail z linkiem do śledzenia",
+   "Po odbiorze paczki zamówienie zmienia status na zrealizowane"
+  ],
+  "related": [
+   "woo",
+   "baselinker",
+   "furgonetka"
+  ],
+  "lead": "Łączymy InPost z Twoim sklepem i magazynem przez ShipX API: przesyłki do Paczkomatów i kurierskie tworzą się z zamówień, etykiety drukują się seriami, a statusy wracają do zamówień.",
+  "uses": [
+   {
+    "t": "Gabaryt dobrany do produktu",
+    "d": "Na podstawie wymiarów produktów system dobiera gabaryt A, B lub C, więc paczka mieści się w skrytce."
+   },
+   {
+    "t": "Seria etykiet na koniec dnia",
+    "d": "Magazyn drukuje jednym kliknięciem etykiety wszystkich opłaconych zamówień, posortowane według gabarytu."
+   },
+   {
+    "t": "Zamówienie odbioru kurierskiego",
+    "d": "Gdy paczek jest więcej, system zamawia przez API odbiór z magazynu, bez logowania do Managera Paczek."
+   },
+   {
+    "t": "Zwroty przez Paczkomat",
+    "d": "Klient zgłasza zwrot w formularzu, dostaje dane do nadania w Paczkomacie, a zwrot od razu widać przy zamówieniu."
+   },
+   {
+    "t": "Alert o nieodebranej paczce",
+    "d": "Gdy przesyłka wraca do nadawcy jako nieodebrana, zespół dostaje alert z numerem zamówienia i danymi klienta."
+   },
+   {
+    "t": "Pobranie bez ręcznego wpisywania",
+    "d": "Przy przesyłkach za pobraniem kwota ustawia się z zamówienia, bez wpisywania jej przy każdej etykiecie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czego potrzebujecie, żeby połączyć się z InPost?",
+    "a": "Konta firmowego InPost oraz tokenu ShipX i numeru organizacji z Managera Paczek. Token przechowujemy po stronie serwera, nigdy w kodzie strony, a do testów używamy osobnego konta w środowisku sandbox."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Za przesyłki płacisz bezpośrednio InPost, według swojej umowy lub cennika. Koszt naszej integracji jest osobny: zależy od zakresu, np. liczby kanałów sprzedaży i reguł, i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Mamy wtyczkę InPost w sklepie. Po co integracja?",
+    "a": "Wtyczka często wystarcza do etykiet. Integrację przez ShipX API robimy, gdy przesyłki mają powstawać z kilku kanałów sprzedaży, statusy mają trafiać do CRM lub komunikatora albo proces wysyłki jest nietypowy."
+   },
+   {
+    "q": "Co, gdy InPost zmieni API?",
+    "a": "ShipX ma publiczną dokumentację i komunikaty o zmianach. W ramach opieki śledzimy je, a alerty o błędach tworzenia etykiet trafiają do nas od razu, więc reagujemy, zanim magazyn zauważy problem."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Przesyłki InPost · grudzień",
+   "cols": [
+    "Zamówienie",
+    "Odbiorca",
+    "Paczkomat",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#7841",
+     "Anna Kowalczyk",
+     "KRA12M",
+     "Przygotowana"
+    ],
+    [
+     "#7842",
+     "Tomasz Lis",
+     "WAW45A",
+     "W drodze"
+    ],
+    [
+     "#7843",
+     "Ewa Pawlak",
+     "GDA08N",
+     "Gotowa do odbioru"
+    ]
+   ],
+   "new": [
+    "#7844",
+    "Michał Nowicki",
+    "POZ21M",
+    "Utworzona"
+   ],
+   "st0": "Utworzona",
+   "st1": "Przygotowana",
+   "toast": "Etykieta gotowa, klient dostał link do śledzenia",
+   "toast_app": "gmail"
+  }
+ },
+ "dpd": {
+  "name": "DPD",
+  "cat": "ship",
+  "what": "Sieć kurierska DPD Polska z punktami DPD Pickup. Firmy łączą się przez DPD Services (REST): listy przewozowe, etykiety, protokoły i zamówienie kuriera, a statusy przesyłek pobierają z InfoServices.",
+  "benefits": [
+   "Listy przewozowe i etykiety tworzą się z zamówień, razem z kwotą pobrania i wartością przesyłki.",
+   "Protokół przekazania i zamówienie kuriera powstają same, gdy magazyn kończy pakowanie.",
+   "Klient widzi aktualny status paczki w sklepie lub w wiadomości, bez pytania zespołu."
+  ],
+  "how": [
+   "Prosimy DPD Polska o dane dostępowe do API (login, hasło, numer FID) dla Twojej umowy, osobno do testów.",
+   "Tworzymy listy przewozowe, etykiety i protokoły przez DPD Services, a statusy pobieramy z InfoServices.",
+   "Dodajemy wybór punktu DPD Pickup w koszyku (PickupServices) i testujemy wysyłki krajowe oraz zagraniczne."
+  ],
+  "flow": [
+   "Zamówienie spakowane w magazynie",
+   "Etykieta DPD drukuje się na drukarce termicznej",
+   "O 15:00 system zamawia kuriera i drukuje protokół",
+   "Klient dostaje e-mail z numerem przesyłki"
+  ],
+  "related": [
+   "baselinker",
+   "prestashop",
+   "gls"
+  ],
+  "lead": "Łączymy DPD Polska ze sklepem, magazynem i ERP przez oficjalne usługi sieciowe DPD: listy przewozowe, etykiety, protokoły, zamówienie kuriera, punkty Pickup i statusy przesyłek.",
+  "uses": [
+   {
+    "t": "Zwroty od klientów",
+    "d": "Klient zgłasza zwrot w formularzu, a system tworzy przez DPD Services etykietę zwrotną i łączy ją z zamówieniem."
+   },
+   {
+    "t": "Zmiana adresu w trakcie",
+    "d": "Gdy klient poda nowy adres, zmiana idzie do DPD przez DispositionServices, bez dzwonienia na infolinię."
+   },
+   {
+    "t": "Wysyłki do Wielkiej Brytanii",
+    "d": "Dane celne przesyłek do Wielkiej Brytanii wysyłamy przez DutyServices, razem z danymi z faktury."
+   },
+   {
+    "t": "Kilka paczek w jednym zamówieniu",
+    "d": "Większe zamówienie dzieli się na kilka paczek w jednej przesyłce, a każda paczka dostaje własną etykietę."
+   },
+   {
+    "t": "Opóźnienia na jednej liście",
+    "d": "Przesyłki bez zmiany statusu od kilku dni trafiają na listę do wyjaśnienia, z numerem zamówienia i danymi klienta."
+   },
+   {
+    "t": "Raport kosztów wysyłki",
+    "d": "Co miesiąc zestawienie przesyłek z wagą, pobraniem i numerem zamówienia trafia do arkusza do porównania z fakturą DPD."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak uzyskać dostęp do API DPD?",
+    "a": "Dostęp do usług sieciowych DPD Polska daje klientom z umową. Po zgłoszeniu integracji DPD przekazuje dane dostępowe i dokumentację, osobno dla środowiska testowego. Przechowujemy je po stronie serwera, nigdy w kodzie sklepu."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Za przesyłki płacisz bezpośrednio DPD, według swojej umowy. Koszt naszej integracji jest osobny: zależy od zakresu, np. liczby kanałów sprzedaży i usług dodatkowych, i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy etykiety wydrukujemy na naszej drukarce?",
+    "a": "Tak. Ustawiamy format i rozmiar etykiety pod drukarkę w Twoim magazynie, biurową lub termiczną, i sprawdzamy wydruk na prawdziwych przesyłkach przed startem."
+   },
+   {
+    "q": "Czy obsłużymy kilku przewoźników naraz?",
+    "a": "Tak. DPD może działać obok InPost, DHL czy GLS, a reguły wybierają przewoźnika według wagi, kraju lub wyboru klienta. Przy wielu przewoźnikach rozważamy też Furgonetkę lub BaseLinker jako jedno miejsce wysyłek."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Wysyłki DPD · 08.12",
+   "cols": [
+    "Nr listu",
+    "Odbiorca",
+    "Paczki",
+    "Status"
+   ],
+   "rows": [
+    [
+     "1000634812450U",
+     "Katarzyna Mazur",
+     "1 × 4,2 kg",
+     "Przekazana"
+    ],
+    [
+     "1000634812451U",
+     "Paweł Szymański",
+     "2 × 7,5 kg",
+     "W doręczeniu"
+    ],
+    [
+     "1000634812452U",
+     "Joanna Krawczyk",
+     "1 × 1,1 kg",
+     "Doręczona"
+    ]
+   ],
+   "new": [
+    "1000634812453U",
+    "Adam Wróblewski",
+    "1 × 3,0 kg",
+    "Spakowana"
+   ],
+   "st0": "Spakowana",
+   "st1": "Przekazana",
+   "toast": "Kurier zamówiony na 15:00, protokół wydrukowany",
+   "toast_app": "slack"
+  }
+ },
+ "dhl": {
+  "name": "DHL",
+  "cat": "ship",
+  "what": "Paczki DHL Parcel w Polsce i ekspres DHL Express za granicę. Przesyłki krajowe łączymy przez DHL24 WebAPI, punkty DHL POP przez Parcelshop Manager WebAPI, a ekspres przez MyDHL API.",
+  "benefits": [
+   "Etykiety krajowe i zagraniczne powstają w jednym procesie, bez przepisywania danych do dwóch paneli.",
+   "Klient wybiera punkt lub automat DHL w koszyku, a wybrany punkt trafia prosto do zamówienia.",
+   "Dane celne do przesyłek poza UE uzupełniają się z faktury, bez ręcznego wpisywania."
+  ],
+  "how": [
+   "Generujemy dane do API w Twoim koncie DHL24 i sprawdzamy, które usługi obejmuje Twoja umowa.",
+   "Przesyłki krajowe tworzymy przez DHL24 WebAPI, a zagraniczne ekspresowe przez MyDHL API, jeśli masz konto DHL Express.",
+   "Testujemy w sandboksie DHL24, łącznie z punktami odbioru i wydrukiem etykiet."
+  ],
+  "flow": [
+   "Zamówienie ze Szwajcarii w Shopify",
+   "System wybiera DHL Express i tworzy przesyłkę",
+   "Etykieta i dane do odprawy powstają z faktury",
+   "Klient dostaje link do śledzenia przesyłki"
+  ],
+  "related": [
+   "shopify",
+   "ups",
+   "baselinker"
+  ],
+  "lead": "Łączymy DHL ze sklepem i magazynem: paczki krajowe DHL Parcel przez DHL24 WebAPI, punkty DHL POP w koszyku oraz przesyłki DHL Express za granicę przez MyDHL API, razem z danymi celnymi.",
+  "uses": [
+   {
+    "t": "Kurier na właściwą godzinę",
+    "d": "System zamawia przyjazd kuriera DHL na godzinę, o której magazyn kończy pakowanie, bez dzwonienia."
+   },
+   {
+    "t": "Wycena przed wysyłką",
+    "d": "Przed nadaniem paczki za granicę system pobiera z MyDHL API cenę i czas doręczenia, żeby wybrać właściwą usługę."
+   },
+   {
+    "t": "Zwroty z gotową etykietą",
+    "d": "Klient zgłasza zwrot w formularzu i dostaje etykietę zwrotną DHL, a zwrot od razu widać przy jego zamówieniu."
+   },
+   {
+    "t": "Problem z doręczeniem",
+    "d": "Gdy doręczenie się nie uda, opiekun zamówienia dostaje alert i może od razu skontaktować się z klientem."
+   },
+   {
+    "t": "Przewoźnik według kraju",
+    "d": "Reguły kierują paczki krajowe do DHL Parcel, a zagraniczne do DHL Express lub innego przewoźnika, według kraju i wagi."
+   },
+   {
+    "t": "Statusy w jednym widoku",
+    "d": "Statusy przesyłek DHL trafiają do CRM lub arkusza, więc zespół nie sprawdza ich ręcznie na stronie DHL."
+   }
+  ],
+  "faq": [
+   {
+    "q": "DHL Parcel i DHL Express to jedno konto?",
+    "a": "Nie. DHL Parcel Polska (paczki krajowe, punkty POP) i DHL Express (ekspres międzynarodowy) to osobne usługi, z osobnymi umowami i dostępami do API. Integrujemy jedną albo obie, zależnie od tego, jak wysyłasz."
+   },
+   {
+    "q": "Jakie dane dostępowe są potrzebne?",
+    "a": "Do DHL24 WebAPI login i hasło API generowane w Twoim koncie DHL24. Do MyDHL API dane z portalu deweloperskiego DHL i numer konta DHL Express. Przechowujemy je zaszyfrowane po stronie serwera."
+   },
+   {
+    "q": "Kto płaci za przesyłki i cła?",
+    "a": "Za przesyłki płacisz DHL według swojej umowy. Cła i podatki przy wysyłce poza UE płaci odbiorca albo nadawca, zależnie od ustalonych warunków dostawy. Koszt naszej integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co, gdy DHL zmieni API?",
+    "a": "Śledzimy komunikaty DHL o nowych wersjach i wyłączaniu starych. W ramach opieki przełączamy integrację na nową wersję i sprawdzamy ją w sandboksie, zanim zmiana trafi na produkcję."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Przesyłki DHL · 09.12",
+   "cols": [
+    "Przesyłka",
+    "Kraj",
+    "Usługa",
+    "Status"
+   ],
+   "rows": [
+    [
+     "21884510342",
+     "Polska",
+     "DHL Parcel",
+     "Doręczona"
+    ],
+    [
+     "4127730561",
+     "Norwegia",
+     "DHL Express",
+     "Odprawa celna"
+    ],
+    [
+     "21884510343",
+     "Polska",
+     "Punkt DHL POP",
+     "Przygotowana"
+    ]
+   ],
+   "new": [
+    "4127730562",
+    "Szwajcaria",
+    "DHL Express",
+    "Do wysyłki"
+   ],
+   "st0": "Do wysyłki",
+   "st1": "Przygotowana",
+   "toast": "Etykieta i dane do odprawy gotowe",
+   "toast_app": "shopify"
+  }
+ },
+ "gls": {
+  "name": "GLS",
+  "cat": "ship",
+  "what": "Kurier GLS z siecią punktów GLS ParcelShop w Polsce i w Europie. Firmy łączą się przez ADE-Plus WebAPI: tworzą przesyłki, pobierają etykiety i potwierdzenia nadania oraz wyszukują punkty.",
+  "benefits": [
+   "Etykiety GLS drukują się z zamówień, w formacie dopasowanym do Twojej drukarki termicznej.",
+   "Paczki do krajów UE wychodzą tą samą ścieżką co krajowe, bez osobnego panelu.",
+   "Klient wybiera ParcelShop w koszyku, a punkt trafia prosto do przesyłki."
+  ],
+  "how": [
+   "Prosimy opiekuna GLS o włączenie WebAPI dla Twojego konta ADE-Plus i o dostęp testowy.",
+   "Tworzymy przesyłki, etykiety i potwierdzenia nadania przez ADE-Plus WebAPI, na podstawie zamówień.",
+   "Ustawiamy format etykiet pod drukarkę i testujemy wysyłki krajowe, zagraniczne i do punktów."
+  ],
+  "flow": [
+   "Zamówienie z Czech w PrestaShop",
+   "Przesyłka GLS do ParcelShopu tworzy się sama",
+   "Etykieta drukuje się przy stanowisku pakowania",
+   "Klient dostaje e-mail z linkiem do śledzenia"
+  ],
+  "related": [
+   "prestashop",
+   "dpd",
+   "furgonetka"
+  ],
+  "lead": "Łączymy GLS ze sklepem i magazynem przez ADE-Plus WebAPI: przesyłki krajowe i europejskie, etykiety na drukarki termiczne, punkty ParcelShop w koszyku i potwierdzenia nadania bez ręcznej pracy.",
+  "uses": [
+   {
+    "t": "Potwierdzenie nadania na koniec dnia",
+    "d": "Po zakończeniu pakowania system zamyka dzień w ADE-Plus i drukuje potwierdzenie nadania dla kuriera."
+   },
+   {
+    "t": "Sklepy w kilku krajach UE",
+    "d": "Zamówienia ze sklepów w Czechach, Niemczech czy na Słowacji wychodzą przez GLS z tymi samymi regułami pakowania."
+   },
+   {
+    "t": "Pobranie z kwotą z zamówienia",
+    "d": "Przy przesyłkach za pobraniem kwota trafia do przesyłki prosto z zamówienia, bez ręcznego wpisywania."
+   },
+   {
+    "t": "Stanowisko pakowania ze skanerem",
+    "d": "Pakowacz skanuje kod zamówienia, a etykieta GLS drukuje się od razu na drukarce przy jego stanowisku."
+   },
+   {
+    "t": "Waga prosto z wagi",
+    "d": "Waga paczki trafia do przesyłki z wagi przy stanowisku pakowania, więc dane na etykiecie są dokładne."
+   },
+   {
+    "t": "Reguły wyboru usługi",
+    "d": "System wybiera usługę GLS według kraju, wagi i wyboru klienta: dostawa pod adres albo do ParcelShopu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak uzyskać dostęp do WebAPI GLS?",
+    "a": "WebAPI włącza GLS Poland dla Twojego konta ADE-Plus, zwykle na prośbę skierowaną do opiekuna handlowego. GLS udostępnia też dostęp testowy. Dane logowania przechowujemy po stronie serwera, nigdy w kodzie sklepu."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Za przesyłki płacisz bezpośrednio GLS, według swojej umowy. Koszt naszej integracji jest osobny: zależy od liczby kanałów sprzedaży, krajów i usług, i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Mamy moduł GLS w sklepie. Czy to wystarczy?",
+    "a": "Często tak. Integrację przez WebAPI robimy, gdy zamówienia spływają z kilku kanałów, magazyn pracuje ze skanerami i drukarkami przy stanowiskach albo dane z wysyłek mają trafiać do ERP i CRM."
+   },
+   {
+    "q": "Czy zespół dalej może korzystać z ADE-Plus?",
+    "a": "Tak. Przesyłki utworzone przez integrację są w ADE-Plus, więc zespół może je tam sprawdzić, poprawić lub wydrukować etykietę ponownie. Zmienia się tylko to, że nie trzeba ich wpisywać ręcznie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "GLS · nadania 10.12",
+   "cols": [
+    "Paczka",
+    "Odbiorca",
+    "Kraj",
+    "Status"
+   ],
+   "rows": [
+    [
+     "61430571921",
+     "Marta Zalewska",
+     "CZ",
+     "Nadana"
+    ],
+    [
+     "61430571922",
+     "Jakub Wieczorek",
+     "PL",
+     "Nadana"
+    ],
+    [
+     "61430571923",
+     "Natalia Król",
+     "DE",
+     "Z etykietą"
+    ]
+   ],
+   "new": [
+    "61430571924",
+    "Robert Kubiak",
+    "SK",
+    "Nowa"
+   ],
+   "st0": "Nowa",
+   "st1": "Z etykietą",
+   "toast": "Etykieta wydrukowana na stanowisku 2",
+   "toast_app": "prestashop"
+  }
+ },
+ "poczta-polska": {
+  "name": "Poczta Polska",
+  "cat": "ship",
+  "what": "Narodowy operator pocztowy: paczki, Pocztex, listy polecone i odbiór w placówkach oraz punktach partnerskich. Firmy łączą się przez WebAPI Elektronicznego Nadawcy, a statusy pobierają z usługi śledzenia.",
+  "benefits": [
+   "Listy polecone i paczki przygotowują się z Twojego systemu, bez ręcznego wypełniania druków.",
+   "Zestawienie do nadania (książka nadawcza) tworzy się samo, bez przepisywania adresów.",
+   "Statusy przesyłek, w tym doręczenie poleconego, widać przy sprawie w Twoim systemie."
+  ],
+  "how": [
+   "Sprawdzamy umowę z Pocztą Polską i konto w Elektronicznym Nadawcy z dostępem do WebAPI.",
+   "Przesyłki tworzymy przez WebAPI Elektronicznego Nadawcy (SOAP), a statusy pobieramy z usługi śledzenia przesyłek.",
+   "Testujemy na środowisku testowym Poczty Polskiej, zanim przesyłki pójdą na produkcję."
+  ],
+  "flow": [
+   "Faktura po terminie płatności w systemie",
+   "System przygotowuje wezwanie do zapłaty z szablonu",
+   "List polecony trafia do Elektronicznego Nadawcy",
+   "Status doręczenia zapisuje się przy kliencie"
+  ],
+  "related": [
+   "fakturownia",
+   "woo",
+   "allegro"
+  ],
+  "lead": "Łączymy Pocztę Polską z Twoim sklepem i systemem przez WebAPI Elektronicznego Nadawcy: paczki, Pocztex i listy polecone przygotowują się same, a statusy wracają do zamówień i spraw.",
+  "uses": [
+   {
+    "t": "Seryjne listy polecone",
+    "d": "Wezwania, aneksy czy wypowiedzenia do wielu odbiorców wychodzą jako polecone, przygotowane z jednej listy w arkuszu."
+   },
+   {
+    "t": "Potwierdzenie odbioru przy sprawie",
+    "d": "Data doręczenia listu poleconego za potwierdzeniem odbioru zapisuje się przy sprawie klienta, gotowa do dalszych kroków."
+   },
+   {
+    "t": "Odbiór w punkcie",
+    "d": "Klient wybiera w koszyku odbiór w placówce lub punkcie partnerskim, a punkt trafia prosto do przesyłki."
+   },
+   {
+    "t": "Paczki ze sklepu internetowego",
+    "d": "Zamówienia z WooCommerce czy Shoper tworzą przesyłki Pocztex, a klient dostaje numer do śledzenia."
+   },
+   {
+    "t": "List wrócił do nadawcy",
+    "d": "Gdy list wraca jako niedoręczony, osoba prowadząca sprawę dostaje alert i ustala kolejny krok."
+   },
+   {
+    "t": "Zestawienie kosztów nadań",
+    "d": "Co miesiąc lista nadanych przesyłek z opłatami trafia do arkusza, gotowa do porównania z fakturą od Poczty."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Co jest potrzebne do połączenia z Pocztą Polską?",
+    "a": "Umowa z Pocztą Polską i konto w Elektronicznym Nadawcy z dostępem do WebAPI. Dostęp testowy udostępnia opiekun umowy lub infolinia. Dane logowania przechowujemy po stronie serwera, nigdy w kodzie strony."
+   },
+   {
+    "q": "Czy integracja nadaje listy za nas?",
+    "a": "Integracja przygotowuje przesyłki i zestawienie do nadania w Elektronicznym Nadawcy. Fizycznie listy i paczki nadajesz w placówce albo przekazujesz kurierowi, jeśli tak przewiduje Twoja umowa."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Opłaty za przesyłki rozliczasz bezpośrednio z Pocztą Polską, według swojej umowy lub cennika. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy to zastępuje e-Doręczenia?",
+    "a": "Nie. e-Doręczenia to osobna, elektroniczna usługa do korespondencji z urzędami i firmami. Integracja z Elektronicznym Nadawcą dotyczy przesyłek papierowych i paczek. Jeśli potrzebujesz obu, omawiamy je osobno."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Elektroniczny Nadawca",
+   "cols": [
+    "Adresat",
+    "Rodzaj",
+    "Data",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Kamil Sikora",
+     "Polecony ZPO",
+     "07.12",
+     "Doręczona"
+    ],
+    [
+     "Agata Baran",
+     "Pocztex",
+     "08.12",
+     "W doręczeniu"
+    ],
+    [
+     "Marek Wójcik",
+     "Polecony ZPO",
+     "10.12",
+     "W buforze"
+    ]
+   ],
+   "new": [
+    "Iwona Górska",
+    "Polecony ZPO",
+    "10.12",
+    "Szkic"
+   ],
+   "st0": "Szkic",
+   "st1": "W buforze",
+   "toast": "Wezwanie dodane do zestawienia do nadania",
+   "toast_app": "fakturownia"
+  }
+ },
+ "ups": {
+  "name": "UPS",
+  "cat": "ship",
+  "what": "Globalny przewoźnik z siecią punktów UPS Access Point. Firmy łączą się przez REST API z portalu UPS Developer, z autoryzacją OAuth 2.0: wysyłka, wycena, śledzenie, punkty i dokumenty celne.",
+  "benefits": [
+   "Przesyłki zagraniczne z etykietą i dokumentami przygotowują się prosto z zamówienia.",
+   "Klient widzi w koszyku koszt dostawy UPS liczony dla jego adresu.",
+   "Statusy przesyłek wracają do sklepu i CRM, bez sprawdzania na stronie UPS."
+  ],
+  "how": [
+   "Tworzymy aplikację w portalu UPS Developer i łączymy ją z numerem konta UPS Twojej firmy.",
+   "Wysyłkę, wycenę i śledzenie obsługujemy przez REST API, z tokenem OAuth 2.0 odświeżanym po stronie serwera.",
+   "Testujemy w środowisku testowym UPS, łącznie z przesyłkami poza UE i dokumentami celnymi."
+  ],
+  "flow": [
+   "Zamówienie hurtowe z Wielkiej Brytanii",
+   "System pobiera wycenę i tworzy przesyłkę UPS",
+   "Faktura trafia do UPS elektronicznie przez API",
+   "Klient dostaje numer przesyłki i link do śledzenia"
+  ],
+  "related": [
+   "dhl",
+   "shopify",
+   "furgonetka"
+  ],
+  "lead": "Łączymy UPS z Twoim sklepem, ERP i magazynem przez UPS REST API: przesyłki krajowe i zagraniczne, wyceny w koszyku, punkty UPS Access Point, dokumenty celne i statusy w jednym procesie.",
+  "uses": [
+   {
+    "t": "Punkty UPS Access Point",
+    "d": "Klient wybiera w koszyku punkt UPS Access Point, a jego adres trafia do przesyłki bez przepisywania."
+   },
+   {
+    "t": "Faktura bez drukowania",
+    "d": "Przy wysyłce poza UE faktura trafia do UPS elektronicznie przez Paperless Documents API, bez kopii w kopercie."
+   },
+   {
+    "t": "Odbiór kurierski z magazynu",
+    "d": "System zamawia odbiór przez Pickup API, gdy magazyn spakuje ostatnią przesyłkę dnia."
+   },
+   {
+    "t": "Etykieta zwrotna dla klienta",
+    "d": "Klient z zagranicy dostaje etykietę zwrotną UPS e-mailem, a zwrot od razu widać przy zamówieniu."
+   },
+   {
+    "t": "Kontrola kosztów przewoźnika",
+    "d": "Wycena z API zapisuje się przy przesyłce, więc łatwo porównać ją z fakturą UPS na koniec miesiąca."
+   },
+   {
+    "t": "Alert o zatrzymanej przesyłce",
+    "d": "Gdy przesyłka utknie w odprawie celnej lub doręczenie się nie uda, opiekun klienta dostaje alert na Slacku."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Co jest potrzebne do połączenia z UPS?",
+    "a": "Konto UPS z numerem nadawcy oraz aplikacja w portalu UPS Developer, która daje identyfikator i sekret klienta OAuth. Przechowujemy je zaszyfrowane po stronie serwera, a dostęp możesz cofnąć w portalu UPS."
+   },
+   {
+    "q": "Dlaczego stara integracja UPS przestała działać?",
+    "a": "UPS przeszedł z kluczy dostępowych na autoryzację OAuth 2.0, więc integracje oparte na starym modelu trzeba przełączyć. Robimy to i sprawdzamy całość w środowisku testowym UPS, zanim wrócą prawdziwe przesyłki."
+   },
+   {
+    "q": "Kto płaci za przesyłki i cła?",
+    "a": "Za przesyłki płacisz UPS według swojej umowy. Cła i podatki przy wysyłce poza UE płaci odbiorca albo nadawca, zależnie od ustalonych warunków dostawy. Koszt naszej integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Jakie dane klientów trafiają do UPS?",
+    "a": "Tylko potrzebne do doręczenia i odprawy: adres, kontakt, zawartość i wartość przesyłki. Połączenie jest szyfrowane, a logi integracji nie przechowują pełnych danych klientów dłużej, niż to konieczne."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Przesyłki UPS · 10.12",
+   "cols": [
+    "Numer",
+    "Kraj",
+    "Usługa",
+    "Status"
+   ],
+   "rows": [
+    [
+     "1Z7A41W06814023311",
+     "Wielka Brytania",
+     "UPS Standard",
+     "Doręczona"
+    ],
+    [
+     "1Z7A41W06814023322",
+     "Szwajcaria",
+     "UPS Express Saver",
+     "Odprawa celna"
+    ],
+    [
+     "1Z7A41W06814023333",
+     "Niemcy",
+     "UPS Standard",
+     "Przygotowana"
+    ]
+   ],
+   "new": [
+    "1Z7A41W06814023344",
+    "Norwegia",
+    "UPS Express Saver",
+    "Bez etykiety"
+   ],
+   "st0": "Bez etykiety",
+   "st1": "Przygotowana",
+   "toast": "Faktura przekazana do UPS, etykieta gotowa",
+   "toast_app": "shopify"
+  }
+ },
+ "nova-post": {
+  "name": "Nova Post",
+  "cat": "ship",
+  "what": "Europejska część grupy Nova Poshta, z oddziałami w Polsce i kilkunastu krajach Europy oraz dostawą do Ukrainy. Firmy łączą się przez API Nova Post, z kluczem wydawanym przez przewoźnika po rejestracji.",
+  "benefits": [
+   "Wysyłki do klientów w Ukrainie bez ręcznego wypełniania formularzy w panelu.",
+   "Dane celne do przesyłek poza UE uzupełniają się z zamówienia.",
+   "Klient dostaje numer przesyłki i link do śledzenia od razu po jej utworzeniu."
+  ],
+  "how": [
+   "Rejestrujemy dostęp do API przez dział obsługi Nova Post i przechowujemy klucz po stronie serwera.",
+   "Tworzymy przesyłki przez API Nova Post, z krótkotrwałym tokenem JWT generowanym z klucza.",
+   "Testujemy na środowisku testowym Nova Post, zanim pierwsze przesyłki pójdą do klientów."
+  ],
+  "flow": [
+   "Zamówienie od klienta z Kijowa w WooCommerce",
+   "Przesyłka Nova Post tworzy się z danymi celnymi",
+   "Klient dostaje e-mail po ukraińsku z numerem przesyłki",
+   "Zespół widzi numer i status przesyłki w zamówieniu"
+  ],
+  "related": [
+   "woo",
+   "viber",
+   "telegram"
+  ],
+  "lead": "Łączymy Nova Post z Twoim sklepem i systemem zamówień: przesyłki z Polski do Ukrainy i krajów Europy tworzą się z zamówień, z danymi celnymi i powiadomieniem klienta w jego języku.",
+  "uses": [
+   {
+    "t": "Odbiór w oddziale lub paczkomacie",
+    "d": "Klient w Ukrainie wybiera oddział albo paczkomat Nova Poshta, a wybór trafia prosto do przesyłki."
+   },
+   {
+    "t": "Komunikacja po ukraińsku",
+    "d": "Potwierdzenia i numer przesyłki klient dostaje po ukraińsku, a Twój zespół pracuje dalej po polsku."
+   },
+   {
+    "t": "Klienci w innych krajach Europy",
+    "d": "Nova Post działa w kilkunastu krajach Europy, więc te same reguły obsłużą też klientów np. w Niemczech czy Czechach."
+   },
+   {
+    "t": "Dokumenty i próbki B2B",
+    "d": "Firmy z kontrahentami w Ukrainie wysyłają dokumenty i próbki prosto z CRM, bez ręcznego wypełniania formularza."
+   },
+   {
+    "t": "Pytania o paczkę na czacie",
+    "d": "Asystent w Viberze lub Telegramie podaje klientowi numer i status przesyłki na podstawie zamówienia."
+   },
+   {
+    "t": "Zestawienie wysyłek do Ukrainy",
+    "d": "Co miesiąc lista przesyłek z wartością i kosztami trafia do arkusza, gotowa dla księgowości."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak uzyskać dostęp do API Nova Post?",
+    "a": "Dostęp przyznaje sam przewoźnik po rejestracji przez jego dział obsługi, a klucz jest przypisany do Twojego konta firmowego. Klucz przechowujemy po stronie serwera, a do zapytań używamy krótkotrwałego tokenu."
+   },
+   {
+    "q": "Czy przesyłka do Ukrainy wymaga odprawy celnej?",
+    "a": "Tak, Ukraina jest poza Unią Europejską, więc przesyłka potrzebuje danych celnych: opisu zawartości, ilości i wartości. Integracja uzupełnia je z zamówienia, a zasady opłat sprawdzamy z aktualnymi warunkami Nova Post."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Za przesyłki płacisz bezpośrednio Nova Post, według jej cennika lub umowy. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "A wysyłki wewnątrz Ukrainy?",
+    "a": "Dla przesyłek w Ukrainie Nova Poshta ma osobne API, z kluczem generowanym w koncie biznesowym. Jeśli masz tam magazyn lub partnera, możemy połączyć obie części w jednym procesie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Nova Post · Polska → Ukraina",
+   "cols": [
+    "Zamówienie",
+    "Odbiorca",
+    "Miasto",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#3310",
+     "Anna Sobczak",
+     "Kijów",
+     "Utworzona"
+    ],
+    [
+     "#3311",
+     "Piotr Kalinowski",
+     "Lwów",
+     "Odprawa celna"
+    ],
+    [
+     "#3312",
+     "Maria Jasińska",
+     "Odessa",
+     "W drodze"
+    ]
+   ],
+   "new": [
+    "#3313",
+    "Daniel Michalski",
+    "Charków",
+    "Nowa"
+   ],
+   "st0": "Nowa",
+   "st1": "Utworzona",
+   "toast": "Klient dostał numer przesyłki po ukraińsku",
+   "toast_app": "viber"
+  }
+ },
+ "furgonetka": {
+  "name": "Furgonetka",
+  "cat": "ship",
+  "what": "Polska platforma wysyłek z wieloma przewoźnikami w jednym miejscu: InPost, DPD, DHL, UPS, GLS, Poczta Polska, ORLEN Paczka i inni. Firmy łączą się przez REST API Furgonetki z autoryzacją OAuth 2.0.",
+  "benefits": [
+   "Jedno połączenie zamiast osobnej integracji z każdym przewoźnikiem.",
+   "System porównuje ceny przewoźników i wybiera usługę według Twoich reguł.",
+   "Etykiety, odbiory i statusy przesyłek wszystkich przewoźników w jednym procesie."
+  ],
+  "how": [
+   "Tworzymy aplikację OAuth w Furgonetce i łączymy ją z kontem firmy, najpierw w sandboksie.",
+   "Przez API wyceniamy przesyłki, tworzymy etykiety i zamawiamy odbiory kurierskie.",
+   "Ustalamy reguły wyboru przewoźnika: waga, kraj, termin i wybór klienta w koszyku."
+  ],
+  "flow": [
+   "Nowe zamówienie z Allegro",
+   "System porównuje w Furgonetce ceny przewoźników",
+   "Etykieta najtańszej pasującej usługi jest gotowa",
+   "Numer przesyłki wraca do zamówienia w Allegro"
+  ],
+  "related": [
+   "inpost",
+   "allegro",
+   "baselinker"
+  ],
+  "lead": "Łączymy Furgonetkę z Twoim sklepem i systemem zamówień przez jej REST API: wycena u wielu przewoźników, etykiety, zamówienie kuriera, punkty odbioru i zwroty, z regułami dopasowanymi do Twojej wysyłki.",
+  "uses": [
+   {
+    "t": "Mapa punktów w koszyku",
+    "d": "Klient wybiera punkt odbioru różnych przewoźników na jednej mapie, a wybór trafia prosto do przesyłki."
+   },
+   {
+    "t": "Zwroty bez kontaktu z obsługą",
+    "d": "Klient zgłasza zwrot w formularzu, wybiera przewoźnika i dostaje etykietę, a zwrot widać przy zamówieniu."
+   },
+   {
+    "t": "Przewoźnik zapasowy",
+    "d": "Gdy wybrany przewoźnik nie obsłuży przesyłki, np. przez gabaryt, system wybiera kolejnego według Twoich reguł."
+   },
+   {
+    "t": "Kilka kanałów sprzedaży",
+    "d": "Zamówienia ze sklepu, Allegro i sprzedaży telefonicznej wysyłasz z jednego konta, według tych samych reguł."
+   },
+   {
+    "t": "Stanowisko pakowania",
+    "d": "Pakowacz skanuje zamówienie, a etykieta właściwego przewoźnika drukuje się od razu przy jego stanowisku."
+   },
+   {
+    "t": "Koszty wysyłek w jednym raporcie",
+    "d": "Koszty przesyłek wszystkich przewoźników zbierają się w jednym zestawieniu, z podziałem na kanały sprzedaży."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Furgonetka czy bezpośrednia umowa z przewoźnikiem?",
+    "a": "Furgonetka upraszcza start i pracę z wieloma przewoźnikami. Bezpośrednia umowa bywa korzystniejsza przy dużej liczbie paczek u jednego przewoźnika. Porównujemy obie drogi na Twoich danych, zanim zaczniemy integrację."
+   },
+   {
+    "q": "Kto płaci za przesyłki?",
+    "a": "Za przesyłki płacisz Furgonetce, według jej cennika lub Twojej umowy z nią. Koszt naszej integracji jest osobny: zależy od liczby kanałów sprzedaży i reguł, i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Jakie dostępy są potrzebne?",
+    "a": "Konto firmowe w Furgonetce i aplikacja OAuth z identyfikatorem i sekretem klienta. Integracja pracuje na tokenie odświeżanym po stronie serwera, a dane dostępowe przechowujemy zaszyfrowane, nigdy w kodzie sklepu."
+   },
+   {
+    "q": "Czy zespół może dalej pracować w panelu Furgonetki?",
+    "a": "Tak. Przesyłki utworzone przez API są w panelu Furgonetki, więc zespół może je tam sprawdzić, anulować lub wydrukować etykietę ponownie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Furgonetka · wysyłki 11.12",
+   "cols": [
+    "Zamówienie",
+    "Przewoźnik",
+    "Cena",
+    "Status"
+   ],
+   "rows": [
+    [
+     "#9120",
+     "InPost",
+     "13,99 zł",
+     "Z etykietą"
+    ],
+    [
+     "#9121",
+     "DPD",
+     "18,50 zł",
+     "Nadana"
+    ],
+    [
+     "#9122",
+     "ORLEN Paczka",
+     "10,49 zł",
+     "W drodze"
+    ]
+   ],
+   "new": [
+    "#9123",
+    "GLS",
+    "16,20 zł",
+    "Do wyceny"
+   ],
+   "st0": "Do wyceny",
+   "st1": "Z etykietą",
+   "toast": "Wybrano GLS, etykieta wysłana na drukarkę",
+   "toast_app": "allegro"
+  }
+ },
+ "fakturownia": {
+  "name": "Fakturownia",
+  "cat": "erp",
+  "what": "Polski program do faktur online, za granicą znany jako InvoiceOcean. Firmy łączą go z innymi systemami przez REST API (JSON) z tokenem API, a faktury sprzedaży wysyłają do KSeF prosto z programu.",
+  "benefits": [
+   "Faktura wystawia się sama po płatności, z danymi z zamówienia lub CRM.",
+   "Wysyłka do KSeF i status przy każdej fakturze, bez osobnego logowania.",
+   "Płatności oznaczają faktury jako opłacone, więc od razu widać, kto zalega."
+  ],
+  "how": [
+   "Generujemy token API w ustawieniach Fakturowni i przechowujemy go zaszyfrowany po stronie serwera.",
+   "Wystawiamy faktury, proformy i korekty przez REST API, a o zmianach informują nas webhooki Fakturowni.",
+   "Mapujemy stawki VAT, produkty i serie numeracji, a dokumenty sprawdzamy na osobnym koncie testowym."
+  ],
+  "flow": [
+   "Klient płaci w Przelewy24",
+   "Faktura wystawia się w Fakturowni",
+   "Fakturownia wysyła ją do KSeF",
+   "Klient dostaje fakturę w PDF e-mailem"
+  ],
+  "related": [
+   "ksef",
+   "p24",
+   "woo"
+  ],
+  "lead": "Łączymy Fakturownię ze sklepem, płatnościami i CRM przez jej REST API: faktury, proformy i korekty powstają z zamówień, płatności zamykają należności, a dokumenty trafiają do KSeF.",
+  "uses": [
+   {
+    "t": "Proforma przed płatnością",
+    "d": "Klient B2B dostaje proformę, a po wpłacie Fakturownia wystawia z niej fakturę końcową, bez przepisywania."
+   },
+   {
+    "t": "Faktury cykliczne za abonament",
+    "d": "Stałe usługi rozliczane co miesiąc dostają fakturę automatycznie, z kolejnym numerem i terminem płatności."
+   },
+   {
+    "t": "Przypomnienie o zaległej płatności",
+    "d": "Gdy termin minie, klient dostaje uprzejme przypomnienie z linkiem do płatności, a opiekun informację na Slacku."
+   },
+   {
+    "t": "Faktury w walutach obcych",
+    "d": "Faktury dla klientów z zagranicy wystawiają się w euro lub innej walucie, z kursem NBP pobieranym automatycznie."
+   },
+   {
+    "t": "Faktury kosztowe z KSeF",
+    "d": "Faktury od dostawców pobrane z KSeF trafiają do zestawienia kosztów z kategorią i terminem płatności."
+   },
+   {
+    "t": "Komplet dla biura rachunkowego",
+    "d": "Na koniec miesiąca biuro rachunkowe dostaje zestawienie faktur sprzedaży i kosztów, bez zbierania plików."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie dostępy są potrzebne?",
+    "a": "Token API wygenerowany w ustawieniach Twojego konta Fakturowni. To inny klucz niż token KSeF i nie zastępują się nawzajem. Token przechowujemy zaszyfrowany po stronie serwera, a Ty możesz go w każdej chwili wygenerować na nowo."
+   },
+   {
+    "q": "Czy faktury z integracji trafią do KSeF?",
+    "a": "Tak. Fakturownia może automatycznie wysyłać faktury sprzedaży do KSeF, także te utworzone przez API. Integracja sprawdza status wysyłki i numer KSeF, a błędy trafiają do osoby odpowiedzialnej."
+   },
+   {
+    "q": "Kto płaci za Fakturownię?",
+    "a": "Abonament Fakturowni opłacasz bezpośrednio w Fakturowni, według wybranego planu. Koszt naszej integracji jest osobny: zależy od liczby źródeł danych i reguł, i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy księgowość pracuje dalej jak wcześniej?",
+    "a": "Tak. Faktury z integracji wyglądają w Fakturowni jak wystawione ręcznie, z tą samą numeracją i stawkami. Biuro rachunkowe korzysta z nich bez zmian, a niczego nie usuwamy bez Twojej zgody."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Faktury · grudzień 2026",
+   "cols": [
+    "Numer",
+    "Nabywca",
+    "Brutto",
+    "KSeF"
+   ],
+   "rows": [
+    [
+     "FV 312/12/2026",
+     "Anna Wilk",
+     "1 845,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "FV 313/12/2026",
+     "Bartosz Kurowski",
+     "369,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "FV 314/12/2026",
+     "Magdalena Szulc",
+     "2 460,00 zł",
+     "Wysyłana"
+    ]
+   ],
+   "new": [
+    "FV 315/12/2026",
+    "Krzysztof Wilczek",
+    "615,00 zł",
+    "Wysyłana"
+   ],
+   "st0": "Wysyłana",
+   "st1": "Przyjęta",
+   "toast": "Faktura przyjęta w KSeF, klient dostał PDF",
+   "toast_app": "ksef"
+  }
+ },
+ "ifirma": {
+  "name": "iFirma",
+  "cat": "erp",
+  "what": "Księgowość internetowa i faktury online, także z obsługą przez biuro rachunkowe iFirma. Firmy łączą się przez API iFirma z kluczami generowanymi w panelu, a sklepy także przez osobne API Zamówień.",
+  "benefits": [
+   "Faktury z zamówień i płatności wystawiają się w iFirmie bez przepisywania.",
+   "Sprzedaż z wielu kanałów trafia do jednej księgowości, bez zbierania plików na koniec miesiąca.",
+   "Zamówienia ze sklepu trafiają przez API Zamówień do iFirmy razem z magazynem i wysyłką."
+  ],
+  "how": [
+   "Generujemy w panelu iFirma klucze API, osobno dla faktur i abonenta, i przechowujemy je po stronie serwera.",
+   "Wystawiamy faktury przez API iFirma, a każde zapytanie podpisujemy kluczem zgodnie z dokumentacją.",
+   "Dla sklepu podłączamy API Zamówień z osobnym tokenem i testujemy całość na koncie próbnym."
+  ],
+  "flow": [
+   "Opłacone zamówienie w Shoper",
+   "Faktura wystawia się w iFirmie",
+   "Dokument trafia do KSeF według ustawień iFirmy",
+   "Klient dostaje fakturę e-mailem"
+  ],
+  "related": [
+   "shoper",
+   "ksef",
+   "allegro"
+  ],
+  "lead": "Łączymy iFirmę ze sklepem, płatnościami i systemem sprzedaży: faktury wystawiają się przez API iFirma, zamówienia trafiają przez API Zamówień, a księgowość dostaje komplet dokumentów bez przepisywania.",
+  "uses": [
+   {
+    "t": "Etykiety kurierskie z iFirmy",
+    "d": "Przy zamówieniach z API Zamówień iFirma przygotowuje etykiety InPost, DPD czy DHL, bez osobnego panelu wysyłek."
+   },
+   {
+    "t": "Allegro i sklep w jednej księgowości",
+    "d": "Zamówienia z kilku kanałów trafiają do jednej iFirmy, z oznaczeniem źródła, gotowe do rozliczenia."
+   },
+   {
+    "t": "Klienci z innych krajów UE",
+    "d": "Sprzedaż do klientów z innych krajów UE dostaje fakturę w walucie zamówienia, z danymi pobranymi ze sklepu."
+   },
+   {
+    "t": "Faktura po usłudze w terenie",
+    "d": "Fachowiec zamyka zlecenie w aplikacji, a faktura wystawia się od razu i trafia do klienta e-mailem."
+   },
+   {
+    "t": "Faktura z rozmowy sprzedażowej",
+    "d": "Handlowiec potwierdza zamówienie w komunikatorze, a faktura wystawia się z danych klienta i wraca do niego."
+   },
+   {
+    "t": "Sprzedaż tygodnia w arkuszu",
+    "d": "Co tydzień sprzedaż według kanałów i produktów trafia do arkusza, bez eksportu z panelu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie dostępy są potrzebne do iFirmy?",
+    "a": "Klucze API wygenerowane w Twoim panelu iFirma, a dla sklepu osobny token API Zamówień. Nie potrzebujemy Twojego hasła do konta. Klucze przechowujemy zaszyfrowane po stronie serwera i możesz je w każdej chwili wygenerować na nowo."
+   },
+   {
+    "q": "Czy korzystanie z API iFirma jest płatne?",
+    "a": "Według iFirmy API Zamówień działa w ramach abonamentu, bez opłat za zapytania, z zasadą rozsądnego użycia. Abonament opłacasz bezpośrednio w iFirmie. Koszt naszej integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Co z KSeF?",
+    "a": "Faktury z integracji trafiają do iFirmy jak każde inne, a wysyłkę do KSeF obsługuje iFirma zgodnie z Twoimi ustawieniami. Integracja nie omija programu, więc księgowość ma jeden, spójny rejestr."
+   },
+   {
+    "q": "Czy biuro rachunkowe zauważy zmianę?",
+    "a": "Tylko taką, że dokumenty są kompletne wcześniej. Faktury z integracji mają tę samą numerację i ustawienia co wystawione ręcznie, a księgowa pracuje w iFirmie jak dotąd."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "iFirma · sprzedaż grudzień",
+   "cols": [
+    "Dokument",
+    "Kontrahent",
+    "Brutto",
+    "Status"
+   ],
+   "rows": [
+    [
+     "FV 88/12/2026",
+     "Grzegorz Pietrzak",
+     "492,00 zł",
+     "Wysłana"
+    ],
+    [
+     "FV 89/12/2026",
+     "Aleksandra Kozieł",
+     "1 230,00 zł",
+     "Opłacona"
+    ],
+    [
+     "FV 90/12/2026",
+     "Łukasz Adamczyk",
+     "86,10 zł",
+     "Wysłana"
+    ]
+   ],
+   "new": [
+    "FV 91/12/2026",
+    "Beata Sadowska",
+    "310,77 zł",
+    "Szkic"
+   ],
+   "st0": "Szkic",
+   "st1": "Wysłana",
+   "toast": "Faktura wysłana klientowi, zamówienie zamknięte",
+   "toast_app": "shoper"
+  }
+ },
+ "wfirma": {
+  "name": "wFirma",
+  "cat": "erp",
+  "what": "Program online do księgowości, faktur i magazynu, także dla biur rachunkowych. Firmy łączą się przez API wFirma z kluczem API z panelu, a zmiany statusu faktur w KSeF odbierają przez webhooki.",
+  "benefits": [
+   "Faktury z zamówień i płatności wystawiają się w wFirmie bez przepisywania.",
+   "Status faktury w KSeF wraca do Twojego systemu od razu, z numerem KSeF albo opisem błędu.",
+   "Kontrahenci z CRM i sklepu nie są wpisywani do księgowości drugi raz."
+  ],
+  "how": [
+   "Generujemy klucz API w zakładce integracji wFirma i przechowujemy go zaszyfrowany po stronie serwera.",
+   "Faktury i kontrahentów tworzymy przez API wFirma, a status KSeF odbieramy webhookiem.",
+   "Ustawiamy serie numeracji i stawki VAT, a dokumenty sprawdzamy jako szkice, zanim włączymy pełną automatykę."
+  ],
+  "flow": [
+   "Zamówienie opłacone w IdoSell",
+   "Faktura wystawia się w wFirmie",
+   "Webhook zwraca numer KSeF faktury",
+   "Klient dostaje fakturę, zamówienie jest zamknięte"
+  ],
+  "related": [
+   "idosell",
+   "ksef",
+   "tpay"
+  ],
+  "lead": "Łączymy wFirmę ze sklepem, płatnościami i CRM przez API wFirma: faktury i kontrahenci tworzą się z zamówień, a webhooki informują o statusie każdej faktury w KSeF.",
+  "uses": [
+   {
+    "t": "Szkic do akceptacji",
+    "d": "Nietypowe faktury, np. z rabatem lub w walucie, powstają jako szkic do sprawdzenia, a proste wychodzą od razu."
+   },
+   {
+    "t": "Błąd KSeF z alertem",
+    "d": "Gdy KSeF odrzuci fakturę, osoba odpowiedzialna dostaje alert z opisem błędu i linkiem do dokumentu."
+   },
+   {
+    "t": "Faktury za usługi abonamentowe",
+    "d": "Stałe usługi rozliczane co miesiąc dostają fakturę z danymi z systemu rezerwacji lub CRM."
+   },
+   {
+    "t": "Dokumenty od razu u księgowej",
+    "d": "Biuro rachunkowe pracujące w wFirmie ma dokumenty z integracji od razu, bez wysyłania plików e-mailem."
+   },
+   {
+    "t": "Faktura po podpisaniu umowy",
+    "d": "Po podpisaniu umowy w Autenti faktura zaliczkowa wystawia się w wFirmie i trafia do klienta."
+   },
+   {
+    "t": "Raport należności",
+    "d": "Co tydzień lista nieopłaconych faktur z terminami trafia do arkusza i do osoby, która pilnuje płatności."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie dostępy są potrzebne do wFirmy?",
+    "a": "Klucz API wygenerowany w zakładce integracji z API w Twoim koncie wFirma. Nie potrzebujemy hasła do konta. Klucz przechowujemy zaszyfrowany po stronie serwera, a Ty możesz go w każdej chwili usunąć i utworzyć nowy."
+   },
+   {
+    "q": "Czy API wFirma ma limity?",
+    "a": "Według wFirmy generowanie dokumentów przez API jest bezpłatne do 1000 dokumentów miesięcznie, a powyżej tego progu wymaga osobnych ustaleń. Sprawdzamy Twoją skalę przed startem. Koszt naszej integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Skąd wiemy, że faktura trafiła do KSeF?",
+    "a": "wFirma wysyła webhook przy zmianie statusu faktury w KSeF, z numerem KSeF albo opisem błędu. Integracja zapisuje go przy zamówieniu, a odrzucone faktury trafiają do osoby odpowiedzialnej."
+   },
+   {
+    "q": "Czy zespół dalej może wystawiać faktury ręcznie?",
+    "a": "Tak. Integracja korzysta z tych samych serii numeracji i ustawień, więc faktury ręczne i automatyczne tworzą w wFirmie jeden, ciągły rejestr."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "wFirma · faktury sprzedaży",
+   "cols": [
+    "Numer",
+    "Kontrahent",
+    "Netto",
+    "KSeF"
+   ],
+   "rows": [
+    [
+     "FV 204/2026",
+     "Sylwia Czarnecka",
+     "2 100,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "FV 205/2026",
+     "Rafał Głowacki",
+     "480,00 zł",
+     "Odrzucona"
+    ],
+    [
+     "FV 206/2026",
+     "Monika Laskowska",
+     "1 350,00 zł",
+     "Przyjęta"
+    ]
+   ],
+   "new": [
+    "FV 207/2026",
+    "Dawid Ostrowski",
+    "720,00 zł",
+    "Wysłana"
+   ],
+   "st0": "Wysłana",
+   "st1": "Przyjęta",
+   "toast": "Webhook: faktura przyjęta, numer KSeF zapisany",
+   "toast_app": "idosell"
+  }
+ },
+ "infakt": {
+  "name": "inFakt",
+  "cat": "erp",
+  "what": "Program do faktur i księgowość online z księgowymi inFakt. REST API (JSON) z kluczem API pozwala wystawiać faktury, wysyłać je do KSeF, prowadzić kontrahentów i koszty, a webhooki informują o zdarzeniach.",
+  "benefits": [
+   "Faktury trafiają do KSeF już przy wystawieniu przez API, bez osobnego kroku.",
+   "Koszty i dokumenty od dostawców trafiają do księgowej inFakt bez zbierania plików.",
+   "Webhooki informują o zmianach, np. statusu KSeF, więc Twój system reaguje od razu."
+  ],
+  "how": [
+   "Generujemy klucz API w ustawieniach konta inFakt i przechowujemy go zaszyfrowany po stronie serwera.",
+   "Faktury, kontrahentów i koszty obsługujemy przez REST API inFakt, a zdarzenia odbieramy webhookami.",
+   "Testujemy w środowisku testowym inFakt, zanim integracja zacznie wystawiać prawdziwe faktury."
+  ],
+  "flow": [
+   "Klient płaci za kurs online w Stripe",
+   "Faktura wystawia się w inFakt",
+   "Faktura trafia do KSeF przy wystawieniu",
+   "Klient dostaje fakturę i dostęp do kursu"
+  ],
+  "related": [
+   "stripe",
+   "ksef",
+   "woo"
+  ],
+  "lead": "Łączymy inFakt ze sklepem, płatnościami i narzędziami zespołu przez REST API: faktury i korekty, wysyłka do KSeF, kontrahenci i koszty, a webhooki uruchamiają kolejne kroki.",
+  "uses": [
+   {
+    "t": "Korekta po zwrocie",
+    "d": "Po przyjęciu zwrotu w sklepie faktura korygująca wystawia się w inFakt i trafia do KSeF."
+   },
+   {
+    "t": "Import faktur z KSeF",
+    "d": "Faktury wysłane do KSeF z innego programu importujemy do inFakt, żeby rejestr był kompletny."
+   },
+   {
+    "t": "Status wielu faktur naraz",
+    "d": "System sprawdza status KSeF wielu faktur w jednym zapytaniu i wypisuje tylko te, które wymagają uwagi."
+   },
+   {
+    "t": "Koszty prosto ze skrzynki",
+    "d": "Faktury kosztowe z e-maila trafiają jako koszty do inFakt, a księgowa widzi je od razu."
+   },
+   {
+    "t": "Faktura po wygranej w CRM",
+    "d": "Po wygranej transakcji w CRM faktura wystawia się z danymi firmy klienta, bez przepisywania NIP i adresu."
+   },
+   {
+    "t": "Pytania o finanse do AI",
+    "d": "inFakt obsługuje Model Context Protocol, więc asystent AI może odpowiadać na pytania o Twoje faktury, z kontrolą dostępu."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jakie dostępy są potrzebne do inFakt?",
+    "a": "Klucz API z ustawień Twojego konta inFakt. Przekazuje się go w nagłówku zapytań, więc nie potrzebujemy hasła do konta. Przechowujemy go zaszyfrowany po stronie serwera, a Ty możesz go w każdej chwili wygenerować na nowo."
+   },
+   {
+    "q": "Czy możemy najpierw przetestować integrację?",
+    "a": "Tak. inFakt udostępnia środowisko testowe z limitami opisanymi w dokumentacji API. Sprawdzamy w nim wszystkie scenariusze, w tym korekty i błędy KSeF, zanim włączymy integrację na Twoim koncie."
+   },
+   {
+    "q": "Kto płaci za inFakt?",
+    "a": "Abonament inFakt, także z obsługą księgową, opłacasz bezpośrednio w inFakt. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy księgowa inFakt widzi dokumenty z integracji?",
+    "a": "Tak. Faktury i koszty z integracji są w Twoim koncie inFakt tak jak wprowadzone ręcznie, więc księgowa pracuje na nich bez zmian w swoim procesie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "inFakt · faktury grudzień",
+   "cols": [
+    "Numer",
+    "Klient",
+    "Brutto",
+    "KSeF"
+   ],
+   "rows": [
+    [
+     "12/12/2026",
+     "Weronika Pawłowska",
+     "299,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "13/12/2026",
+     "Hubert Sikorski",
+     "1 199,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "14/12/2026",
+     "Oliwia Urban",
+     "299,00 zł",
+     "Wysyłanie"
+    ]
+   ],
+   "new": [
+    "15/12/2026",
+    "Tadeusz Borkowski",
+    "599,00 zł",
+    "Wysyłanie"
+   ],
+   "st0": "Wysyłanie",
+   "st1": "Przyjęta",
+   "toast": "Faktura przyjęta w KSeF, dostęp do kursu wysłany",
+   "toast_app": "stripe"
+  }
+ },
+ "ksef": {
+  "name": "KSeF",
+  "cat": "erp",
+  "what": "Krajowy System e-Faktur Ministerstwa Finansów, w którym wystawia się i odbiera faktury ustrukturyzowane. Programy łączą się z nim przez publiczne API KSeF 2.0, z uwierzytelnieniem certyfikatem lub tokenem KSeF.",
+  "benefits": [
+   "Faktury z Twojego systemu trafiają do KSeF same, z numerem KSeF zapisanym przy dokumencie.",
+   "Faktury od dostawców pobierają się z KSeF do kosztów, bez czekania na PDF w poczcie.",
+   "Odrzucenia i błędy widać od razu, z opisem, więc można je poprawić bez szukania."
+  ],
+  "how": [
+   "Ustalamy uprawnienia w KSeF dla integracji i sposób uwierzytelnienia: certyfikat KSeF lub token KSeF.",
+   "Wysyłamy faktury w strukturze FA(3) przez API KSeF 2.0 i zapisujemy przy nich numer KSeF oraz UPO.",
+   "Testujemy całość w środowisku testowym Ministerstwa Finansów, na danych zanonimizowanych."
+  ],
+  "flow": [
+   "Faktura od dostawcy pojawia się w KSeF",
+   "System pobiera ją i odczytuje pozycje",
+   "Koszt trafia do arkusza z kategorią i terminem",
+   "Osoba akceptująca dostaje powiadomienie na Slacku"
+  ],
+  "related": [
+   "fakturownia",
+   "comarch-optima",
+   "subiekt"
+  ],
+  "lead": "Łączymy Twój system sprzedaży, sklep lub ERP bezpośrednio z KSeF przez API KSeF 2.0: wysyłka faktur w strukturze FA(3), numery KSeF i UPO przy dokumentach oraz pobieranie faktur zakupowych.",
+  "uses": [
+   {
+    "t": "Faktury zakupowe do akceptacji",
+    "d": "Faktury kosztowe z KSeF trafiają do osoby akceptującej, a po zatwierdzeniu do księgowości i płatności."
+   },
+   {
+    "t": "Tryb offline bez przestoju",
+    "d": "Gdy KSeF jest niedostępny lub nie ma internetu, faktura wychodzi w trybie offline z kodami QR i jest dosyłana później."
+   },
+   {
+    "t": "Kod QR na wizualizacji",
+    "d": "Faktura w PDF dla klienta ma kod QR do weryfikacji w KSeF, więc odbiorca sprawdzi ją bez logowania."
+   },
+   {
+    "t": "System bez gotowego modułu",
+    "d": "Gdy sprzedaż działa we własnej aplikacji lub nietypowym programie, łączymy go z KSeF bezpośrednio."
+   },
+   {
+    "t": "Codzienny przegląd wysyłek",
+    "d": "Codzienne zestawienie pokazuje, ile faktur przyjęto, ile odrzucono i które czekają na dosłanie z trybu offline."
+   },
+   {
+    "t": "Klienci spoza KSeF",
+    "d": "Konsumenci i firmy zagraniczne dostają fakturę w PDF e-mailem, a jej wersja ustrukturyzowana i tak trafia do KSeF."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Jak integracja loguje się do KSeF?",
+    "a": "Przez certyfikat KSeF albo token KSeF, wygenerowany dla Twojej firmy z odpowiednimi uprawnieniami. Dane te przechowujemy zaszyfrowane po stronie serwera, a uprawnienia możesz w każdej chwili odebrać w KSeF."
+   },
+   {
+    "q": "Czy KSeF ma oficjalne, publiczne API?",
+    "a": "Tak. Ministerstwo Finansów udostępnia publiczne API KSeF 2.0 z dokumentacją oraz środowisko testowe. Za samo korzystanie z KSeF się nie płaci. Koszt naszej integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Mamy program do faktur. Po co osobna integracja?",
+    "a": "Często nie jest potrzebna, bo programy takie jak Fakturownia czy inFakt wysyłają faktury do KSeF same. Bezpośrednią integrację robimy dla własnych systemów, aplikacji i nietypowych procesów albo gdy faktury zakupowe mają trafiać dalej automatycznie."
+   },
+   {
+    "q": "Co, gdy Ministerstwo zmieni API lub strukturę?",
+    "a": "Śledzimy komunikaty Ministerstwa Finansów i nowe wersje dokumentacji. W ramach opieki dostosowujemy integrację i sprawdzamy ją w środowisku testowym, zanim zmiana trafi na produkcję."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "KSeF · faktury sprzedaży",
+   "cols": [
+    "Faktura",
+    "Nabywca",
+    "Brutto",
+    "Status"
+   ],
+   "rows": [
+    [
+     "FV 1021/12/26",
+     "Irena Kaczmarczyk",
+     "4 920,00 zł",
+     "Przyjęta"
+    ],
+    [
+     "FV 1022/12/26",
+     "Stefan Majewski",
+     "738,00 zł",
+     "Odrzucona"
+    ],
+    [
+     "FV 1023/12/26",
+     "Lena Witkowska",
+     "12 300,00 zł",
+     "Przyjęta"
+    ]
+   ],
+   "new": [
+    "FV 1024/12/26",
+    "Artur Mróz",
+    "2 214,00 zł",
+    "Wysłana"
+   ],
+   "st0": "Wysłana",
+   "st1": "Przyjęta",
+   "toast": "Faktura przyjęta, numer KSeF i UPO zapisane",
+   "toast_app": "supabase"
+  }
+ },
+ "comarch-optima": {
+  "name": "Comarch ERP Optima",
+  "cat": "erp",
+  "what": "Program ERP dla małych i średnich firm oraz biur rachunkowych: handel, magazyn, księgowość i kadry. Nie ma otwartego API w chmurze; łączymy go przez licencjonowane WebAPI Optimy, BaseLinkera lub pliki.",
+  "benefits": [
+   "Zamówienia ze sklepu i marketplace’ów trafiają do Optimy jako dokumenty, bez przepisywania.",
+   "Stany i ceny z Optimy zasilają sklep, więc nie sprzedajesz towaru, którego nie ma.",
+   "Księgowość pracuje dalej w Optimie, a dane spływają do niej z innych systemów."
+  ],
+  "how": [
+   "Sprawdzamy wersję i licencje Optimy oraz to, czy działa lokalnie, czy w chmurze Comarch.",
+   "Łączymy przez WebAPI Optimy w tej samej wersji co program albo przez gotowy konektor, np. BaseLinker.",
+   "Gdy API nie wchodzi w grę, ustawiamy cykliczny import i eksport plików, z kontrolą błędów."
+  ],
+  "flow": [
+   "Zamówienie z Allegro w BaseLinkerze",
+   "Dokument trafia do Optimy przez WebAPI",
+   "Stan magazynowy w Optimie się zmniejsza",
+   "Nowy stan wraca do Allegro i sklepu"
+  ],
+  "related": [
+   "baselinker",
+   "allegro",
+   "ksef"
+  ],
+  "lead": "Łączymy Comarch ERP Optima ze sklepem, marketplace’ami i narzędziami zespołu: przez licencjonowane WebAPI Optimy, gotowe konektory lub wymianę plików, tak żeby księgowość i magazyn pracowały na aktualnych danych.",
+  "uses": [
+   {
+    "t": "Faktury ze sklepu w rejestrze",
+    "d": "Faktury i paragony ze sprzedaży internetowej trafiają do Optimy, gotowe dla księgowości."
+   },
+   {
+    "t": "Ceny z Optimy w sklepie",
+    "d": "Zmiana ceny w Optimie przechodzi do sklepu i na marketplace’y według harmonogramu, bez ręcznej aktualizacji."
+   },
+   {
+    "t": "Kilka magazynów",
+    "d": "Stany z kilku magazynów w Optimie są przypisane do właściwych kanałów sprzedaży."
+   },
+   {
+    "t": "Faktury kosztowe ze skanów",
+    "d": "Faktury od dostawców w PDF lub ze zdjęcia odczytuje Comarch OCR, a dane trafiają do Optimy."
+   },
+   {
+    "t": "Raporty poza programem",
+    "d": "Dane sprzedaży z bazy Optimy trafiają do Power BI lub arkusza, więc zarząd ogląda wyniki bez logowania do ERP."
+   },
+   {
+    "t": "Kontrahenci z CRM",
+    "d": "Nowy klient z CRM trafia do Optimy jako kontrahent, więc faktura nie wymaga ponownego wpisywania danych."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Comarch ERP Optima ma API?",
+    "a": "Nie ma otwartego API dostępnego od ręki jak aplikacje w chmurze. Integracje działają przez WebAPI Optimy, które wymaga aktywnej licencji, instalacji lokalnej i tej samej wersji co program, albo przez gotowe konektory i wymianę plików."
+   },
+   {
+    "q": "Czy komputer z Optimą musi być stale włączony?",
+    "a": "Przy integracji przez WebAPI tak: serwer z Optimą musi działać i być dostępny dla integracji przez bezpieczne połączenie. Dlatego zwykle uruchamiamy ją na serwerze firmowym, a nie na komputerze, który ktoś wyłącza na noc."
+   },
+   {
+    "q": "Kto płaci za licencje?",
+    "a": "Licencje Comarch ERP Optima, w tym potrzebne do integracji, kupujesz u Comarch lub jego partnera. Koszt naszej pracy zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Co z aktualizacjami Optimy?",
+    "a": "Po aktualizacji programu WebAPI musi mieć tę samą wersję, inaczej integracja się zatrzyma. W ramach opieki planujemy aktualizacje razem z Tobą i sprawdzamy integrację zaraz po nich."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Optima · dokumenty handlowe",
+   "cols": [
+    "Dokument",
+    "Kontrahent",
+    "Wartość",
+    "Status"
+   ],
+   "rows": [
+    [
+     "FS/412/2026",
+     "Zofia Lewicka",
+     "1 476,00 zł",
+     "Zaksięgowany"
+    ],
+    [
+     "RO/96/2026",
+     "Igor Chmielewski",
+     "3 690,00 zł",
+     "W realizacji"
+    ],
+    [
+     "PA/1180/2026",
+     "Klient detaliczny",
+     "59,00 zł",
+     "Zaksięgowany"
+    ]
+   ],
+   "new": [
+    "RO/97/2026",
+    "Ewa Sobolewska",
+    "890,00 zł",
+    "Importowany"
+   ],
+   "st0": "Importowany",
+   "st1": "W realizacji",
+   "toast": "Zamówienie z Allegro jest już w Optimie",
+   "toast_app": "allegro"
+  }
+ },
+ "subiekt": {
+  "name": "Subiekt nexo",
+  "cat": "erp",
+  "what": "Program InsERT do sprzedaży i magazynu, działający na Windows z bazą SQL Server. Nie ma publicznego API w chmurze; integracje działają przez Sferę, platformę programistyczną InsERT, lub gotowe konektory.",
+  "benefits": [
+   "Zamówienia ze sklepu i Allegro trafiają do Subiekta jako dokumenty, bez przepisywania.",
+   "Stany i ceny z Subiekta aktualizują się w sklepie, bez ręcznego eksportu.",
+   "Sprzedawcy dalej pracują w Subiekcie, a dane z innych kanałów są już na miejscu."
+  ],
+  "how": [
+   "Sprawdzamy wersję i licencję: Sfera jest dostępna w Subiekcie nexo PRO albo jako osobna licencja.",
+   "Łączymy przez Sferę lub gotowy konektor, np. BaseLinker, na osobnym operatorze założonym tylko dla integracji.",
+   "Ustalamy, które dokumenty tworzy integracja, i testujemy ją na kopii bazy, zanim ruszy na produkcji."
+  ],
+  "flow": [
+   "Zamówienie w sklepie Shoper",
+   "W Subiekcie powstaje zamówienie od klienta",
+   "Magazyn wydaje towar i wystawia fakturę",
+   "Nowy stan towaru wraca do sklepu"
+  ],
+  "related": [
+   "shoper",
+   "baselinker",
+   "allegro"
+  ],
+  "lead": "Łączymy Subiekta nexo ze sklepem, marketplace’ami i wysyłkami przez Sferę, oficjalną platformę programistyczną InsERT, albo gotowe konektory, tak żeby sprzedaż i magazyn pracowały na jednych danych.",
+  "uses": [
+   {
+    "t": "Rezerwacja towaru",
+    "d": "Zamówienie ze sklepu tworzy w Subiekcie zamówienie z rezerwacją, więc ten sam towar nie sprzeda się dwa razy."
+   },
+   {
+    "t": "Faktura lub paragon z zamówienia",
+    "d": "Po opłaceniu zamówienia Subiekt wystawia fakturę lub paragon według ustawień, a dokument wraca do klienta."
+   },
+   {
+    "t": "Kilka magazynów i cenników",
+    "d": "Stany z wybranych magazynów i ceny z właściwych grup cenowych trafiają do odpowiednich kanałów sprzedaży."
+   },
+   {
+    "t": "Etykieta przy wydaniu",
+    "d": "Przy wydaniu towaru etykieta kurierska tworzy się z danych dokumentu, bez przepisywania adresu."
+   },
+   {
+    "t": "Raport sprzedaży dla zarządu",
+    "d": "Dane z bazy Subiekta trafiają do Power BI lub arkusza, z podziałem na kanały, bez ręcznych eksportów."
+   },
+   {
+    "t": "Nowe produkty w sklepie",
+    "d": "Towar dodany w Subiekcie, z opisem i ceną, pojawia się w sklepie jako szkic do uzupełnienia zdjęć."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Subiekt nexo ma API?",
+    "a": "Nie ma publicznego API w chmurze. Oficjalną drogą integracji jest Sfera, platforma programistyczna InsERT dla .NET, dostępna w Subiekcie nexo PRO lub jako osobna licencja. Dla popularnych sklepów są też gotowe konektory."
+   },
+   {
+    "q": "Czy komputer z Subiektem musi być stale włączony?",
+    "a": "Tak, integracja potrzebuje działającego programu i bazy SQL Server. Dlatego zwykle uruchamiamy ją na serwerze w firmie lub w chmurze, a nie na komputerze, który ktoś wyłącza po pracy."
+   },
+   {
+    "q": "Kto płaci za licencje?",
+    "a": "Licencje Subiekta nexo i Sfery kupujesz u InsERT lub jego partnera, a płatne konektory u ich dostawców. Koszt naszej pracy zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   },
+   {
+    "q": "Czy integracja może coś zepsuć w bazie?",
+    "a": "Integracja tworzy dokumenty przez Sferę, czyli według zasad programu, a nie przez bezpośredni zapis w bazie. Pracuje na osobnym operatorze, a przed startem testujemy ją na kopii bazy."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "Subiekt nexo · zamówienia",
+   "cols": [
+    "Dokument",
+    "Klient",
+    "Wartość",
+    "Status"
+   ],
+   "rows": [
+    [
+     "ZK 318/12/2026",
+     "Barbara Zawadzka",
+     "412,00 zł",
+     "Zrealizowane"
+    ],
+    [
+     "ZK 319/12/2026",
+     "Mateusz Jabłoński",
+     "1 080,00 zł",
+     "Zarezerwowane"
+    ],
+    [
+     "ZK 320/12/2026",
+     "Halina Szewczyk",
+     "95,50 zł",
+     "Zrealizowane"
+    ]
+   ],
+   "new": [
+    "ZK 321/12/2026",
+    "Krystian Bielecki",
+    "640,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Zarezerwowane",
+   "toast": "Towar zarezerwowany, stan w sklepie zaktualizowany",
+   "toast_app": "shoper"
+  }
+ },
+ "enova365": {
+  "name": "enova365",
+  "cat": "erp",
+  "what": "System ERP firmy Soneta: księgowość, kadry i płace, handel, magazyn, CRM i obieg dokumentów. Integracje działają przez Web API enova365 (REST) na serwerze aplikacji albo przez dodatki pisane w .NET.",
+  "benefits": [
+   "Zamówienia i faktury z innych systemów trafiają do enova365 bez przepisywania.",
+   "Pracownicy zgłaszają sprawy w znanych narzędziach, a dane trafiają do kadr.",
+   "Dane z ERP zasilają raporty i portale, np. dla klientów B2B, bez ręcznych eksportów."
+  ],
+  "how": [
+   "Ustalamy z Tobą i partnerem wdrożeniowym enova365 zakres Web API oraz potrzebne licencje.",
+   "Łączymy systemy przez Web API (REST, JSON), na osobnym operatorze z dostępem tylko do potrzebnych danych.",
+   "Gdy logika ma działać w samym systemie, przygotowujemy dodatek enova365 w .NET i testujemy go na kopii bazy."
+  ],
+  "flow": [
+   "Wygrana transakcja w Pipedrive",
+   "W enova365 powstaje kontrahent i zamówienie",
+   "Faktura wystawia się w enova365",
+   "Status płatności wraca do Pipedrive"
+  ],
+  "related": [
+   "pipedrive",
+   "power-bi",
+   "microsoft-teams"
+  ],
+  "lead": "Łączymy enova365 z CRM, sklepem, portalem B2B i narzędziami zespołu przez Web API enova365 lub dodatki w .NET, tak żeby handel, księgowość i kadry pracowały na danych bez przepisywania.",
+  "uses": [
+   {
+    "t": "Portal B2B z cenami z ERP",
+    "d": "Klienci hurtowi widzą w portalu swoje ceny, stany i faktury z enova365, a ich zamówienia wracają do systemu."
+   },
+   {
+    "t": "Wnioski urlopowe w Teams",
+    "d": "Pracownik składa wniosek w Microsoft Teams, przełożony akceptuje go przyciskiem, a wniosek trafia do kadr."
+   },
+   {
+    "t": "Faktury kosztowe z e-maila",
+    "d": "Faktury od dostawców ze skrzynki e-mail trafiają do obiegu dokumentów w enova365, z danymi odczytanymi przez AI."
+   },
+   {
+    "t": "Raport w Power BI",
+    "d": "Dane sprzedaży i należności z enova365 zasilają raport w Power BI, odświeżany według harmonogramu."
+   },
+   {
+    "t": "Czas pracy z terenu",
+    "d": "Godziny pracy rejestrowane w aplikacji mobilnej trafiają do kadr i płac w enova365, bez przepisywania list."
+   },
+   {
+    "t": "Należności widoczne w CRM",
+    "d": "Handlowiec widzi w CRM, czy klient ma zaległe faktury, zanim przyjmie kolejne zamówienie."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy enova365 ma API?",
+    "a": "Tak. enova365 udostępnia Web API (REST) na serwerze aplikacji, a zakres dostępnych danych zależy od wersji i modułów. Szczegóły i licencje ustalamy z Tobą oraz Twoim partnerem wdrożeniowym enova365."
+   },
+   {
+    "q": "Kto jeszcze bierze udział we wdrożeniu?",
+    "a": "Zwykle Twój partner wdrożeniowy enova365, który zna konfigurację systemu. Współpracujemy z nim przy uprawnieniach, polach dodatkowych i testach, a sami odpowiadamy za integrację z innymi narzędziami."
+   },
+   {
+    "q": "Jak chronione są dane kadrowe?",
+    "a": "Integracja działa na osobnym operatorze, z dostępem tylko do potrzebnych danych. Dane kadrowe i płacowe przesyłamy wyłącznie tam, gdzie to konieczne, przez szyfrowane połączenie i zgodnie z RODO."
+   },
+   {
+    "q": "Kto płaci za licencje?",
+    "a": "Licencje enova365 kupujesz u producenta lub partnera wdrożeniowego. Koszt naszej integracji jest osobny: zależy od zakresu i wyceniamy go po krótkiej rozmowie."
+   }
+  ],
+  "scene_type": "grid",
+  "scene": {
+   "name": "enova365 · zamówienia",
+   "cols": [
+    "Numer",
+    "Kontrahent",
+    "Wartość",
+    "Status"
+   ],
+   "rows": [
+    [
+     "ZO/1204/2026",
+     "Jolanta Malinowska",
+     "18 450,00 zł",
+     "Zafakturowane"
+    ],
+    [
+     "ZO/1205/2026",
+     "Przemysław Kowal",
+     "7 380,00 zł",
+     "Zatwierdzone"
+    ],
+    [
+     "ZO/1206/2026",
+     "Renata Zielińska",
+     "2 952,00 zł",
+     "Zafakturowane"
+    ]
+   ],
+   "new": [
+    "ZO/1207/2026",
+    "Wiktor Stępień",
+    "11 070,00 zł",
+    "Nowe"
+   ],
+   "st0": "Nowe",
+   "st1": "Zatwierdzone",
+   "toast": "Zamówienie z Pipedrive zapisane w enova365",
+   "toast_app": "pipedrive"
+  }
+ },
+ "mistral": {
+  "name": "Mistral AI",
+  "cat": "ai",
+  "what": "Francuska firma AI, która tworzy modele językowe, w tym modele z otwartymi wagami. Przez Mistral API używamy ich do tekstu, analizy dokumentów i OCR, z przetwarzaniem zapytań domyślnie w UE.",
+  "benefits": [
+   "Dane mogą zostać w Europie: Mistral przetwarza zapytania API domyślnie w UE.",
+   "Mistral OCR odczytuje skany i pliki PDF razem z tabelami, gotowe do dalszej pracy.",
+   "Modele z otwartymi wagami działają na Twoim serwerze, gdy dane nie mogą wyjść z firmy."
+  ],
+  "how": [
+   "Dobieramy model Mistral do zadania: jakość, szybkość i koszt, testując go na Twoich przykładach.",
+   "Łączymy go przez API z Twoimi danymi i narzędziami (function calling), z odpowiedziami w ustalonym formacie JSON.",
+   "Przy wrażliwych danych uruchamiamy model z otwartymi wagami na Twoim serwerze i ustawiamy kontrolę jakości."
+  ],
+  "flow": [
+   "Skan umowy najmu trafia na Dysk Google",
+   "Mistral OCR odczytuje tekst i tabele",
+   "Model wyciąga strony, kwoty i terminy",
+   "Dane trafiają do Airtable z linkiem do pliku"
+  ],
+  "related": [
+   "openai",
+   "claude",
+   "n8n"
+  ],
+  "lead": "Wdrażamy modele Mistral AI tam, gdzie liczy się europejskie przetwarzanie danych lub praca na własnym serwerze: odczyt dokumentów z OCR, klasyfikacja wiadomości i asystenci w Twoich narzędziach.",
+  "uses": [
+   {
+    "t": "Faktury kosztowe ze skanów",
+    "d": "Mistral OCR odczytuje skany faktur, a model wyciąga NIP, kwoty i terminy do programu księgowego."
+   },
+   {
+    "t": "Asystent na firmowym serwerze",
+    "d": "Asystent wiedzy dla zespołu działa na modelu z otwartymi wagami, bez wysyłania dokumentów do zewnętrznego API."
+   },
+   {
+    "t": "Klasyfikacja zgłoszeń",
+    "d": "Wiadomości z e-maila i formularzy dostają kategorię, priorytet i osobę odpowiedzialną, zanim ktoś je otworzy."
+   },
+   {
+    "t": "Wyszukiwanie po znaczeniu",
+    "d": "Embeddingi Mistral pozwalają szukać w regulaminach i procedurach po znaczeniu, a nie tylko po słowach."
+   },
+   {
+    "t": "Odpowiedzi w wielu językach",
+    "d": "Asystent odpowiada klientom po polsku, angielsku czy niemiecku, w Twoim stylu i na podstawie Twojej oferty."
+   },
+   {
+    "t": "Duże partie dokumentów",
+    "d": "Gdy wynik nie jest potrzebny od razu, przetwarzamy dokumenty przez Batch API, taniej niż pojedynczymi zapytaniami."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Czy Mistral trenuje modele na naszych danych?",
+    "a": "W płatnym planie API dane domyślnie nie służą do trenowania modeli. W bezpłatnym planie testowym trzeba to wyłączyć w ustawieniach prywatności konsoli. Sprawdzamy te ustawienia przed startem i ograniczamy dane wysyłane do modelu."
+   },
+   {
+    "q": "Gdzie przetwarzane są dane?",
+    "a": "Mistral przetwarza zapytania API domyślnie w Unii Europejskiej. Modele z otwartymi wagami możemy też uruchomić na Twoim serwerze albo w chmurze, z której już korzystasz, np. Azure, AWS lub Google Cloud."
+   },
+   {
+    "q": "Kto płaci za korzystanie z Mistral?",
+    "a": "Opłaty za zużycie tokenów pobiera Mistral AI albo dostawca chmury, jeśli korzystasz z modeli przez jego platformę. Ustawiamy limity wydatków i dobieramy model do zadania. Koszt integracji wyceniamy po krótkiej rozmowie."
+   },
+   {
+    "q": "Mistral, OpenAI czy Claude?",
+    "a": "Zależy od zadania i wymagań co do danych. Testujemy modele na Twoich przykładach i porównujemy jakość, szybkość i koszt. Integrację budujemy tak, żeby model dało się później zmienić bez przebudowy procesu."
+   }
+  ],
+  "scene_type": "ai",
+  "scene": {
+   "src": "Skan faktury (PDF)",
+   "input": "…FAKTURA VAT nr FV 118/12/2026. Data wystawienia: 08.12.2026. Sprzedawca: Hurtownia Elektryczna, Katowice. Przewód YDY 3×2,5 – 200 m: 2 460,00 zł; puszki instalacyjne – 150 szt.: 312,00 zł. Razem brutto: 2 772,00 zł. Termin płatności: 22.12.2026…",
+   "fields": [
+    {
+     "k": "Numer",
+     "v": "FV 118/12/2026"
+    },
+    {
+     "k": "Sprzedawca",
+     "v": "Hurtownia Elektryczna"
+    },
+    {
+     "k": "Brutto",
+     "v": "2 772,00 zł"
+    },
+    {
+     "k": "Termin",
+     "v": "22.12.2026"
+    }
+   ],
+   "toast": "Faktura zapisana w arkuszu kosztów",
+   "toast_app": "sheets"
+  }
+ }
+}

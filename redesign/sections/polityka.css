@@ -1,0 +1,10 @@
+/* temporary privacy policy page (privacy/) */
+.pp{padding:0 0 clamp(70px,9vw,130px)}
+.pp-w{max-width:760px}
+.pp-h{margin:38px 0 10px;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.pp-h:first-child{margin-top:0}
+.pp p,.pp li{color:var(--ink)}
+.pp p+p{margin-top:12px}
+.pp ul{margin:12px 0;padding-left:20px;display:grid;gap:8px}
+.pp a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pp a[href^="tel"]{white-space:nowrap}
