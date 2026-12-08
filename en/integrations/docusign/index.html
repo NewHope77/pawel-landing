@@ -1668,11 +1668,9 @@ html.dt-lock .pwa,html.dt-lock .fab{opacity:0!important;pointer-events:none!impo
 .bi.bi-w{width:calc(1.15em * var(--w,1))}
 .bi-t{display:inline-flex;align-items:center}
 .bi-t .bi{vertical-align:0}
-/* dark theme: logos sit on a light plate, like app icons, so dark brand colours stay visible */
-[data-theme="dark"] :is(.bi,.int-lg,.ax-lg,.ap-side .ax-brand svg){color:#201e1f}
-[data-theme="dark"] .bi{background:#f4f3f1;border-radius:.3em;padding:.12em;box-sizing:content-box}
-[data-theme="dark"] .int-tile .int-lg{background:#f4f3f1;border-radius:6px;padding:3px;box-sizing:content-box}
-[data-theme="dark"] :is(.ax-logo,.ax-rl,.ax-fi,.ax-ti,.ap-side .ax-brand){background:#f4f3f1}
+/* Paul, 08.12.2026: logos always on a transparent background. Dark theme: no plate; marks that are mostly dark
+   (flagged "dk" in brands.json) are inverted in lightness, keeping their hue; currentColor parts follow the text colour */
+[data-theme="dark"] .bi-dk{filter:invert(1) hue-rotate(180deg)}
 /* ===== palettes (appended after rolify — these literals are the palette values themselves) ===== */
 @property --a1{syntax:'<color>';inherits:true;initial-value:#daff02}
 @property --a2{syntax:'<color>';inherits:true;initial-value:#fe572a}
@@ -1907,13 +1905,13 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126p
  <div class="wrap ax-hg">
   <div class="ax-ht">
    <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/en/">Home</a><i>/</i><a href="/en/#integracje">Integrations</a><i>/</i><span aria-current="page">DocuSign</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><span class="ax-cat">Documents and signatures</span></div>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-dk" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><span class="ax-cat">Documents and signatures</span></div>
    <h1 class="ax-h1" data-anim style="--d:.1s"><em>DocuSign</em> integration</h1>
    <p class="lead ax-lead" data-anim style="--d:.2s">We connect DocuSign with your CRM, shop and archive: contracts go out for signature with the client's details, envelope statuses come back to your systems, and signed documents end up where they belong.</p>
    <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
    <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">DocuSign <i>/</i> <b>Envelopes · December</b></span></div><div class="ap-main"><div class="ap-h"><span>Envelopes · December</span><span class="ap-pill"><i class="live-dot"></i>Live</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>Document</span><span>Recipient</span><span>Sent</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>Implementation agreement</span><span>Marek Wójcik</span><span>10.12 10:12</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">Sent</span><span class="ap-pill ok" data-s="2">Signed</span></span></div><div class="ap-tr"><span>Service agreement</span><span>Anna Kowalska</span><span>07.12 09:20</span><span class="ap-pill ok">Signed</span></div><div class="ap-tr"><span>Amendment no. 2</span><span>Tomasz Lis</span><span>08.12 14:05</span><span class="ap-pill">Sent</span></div><div class="ap-tr"><span>NDA – project B</span><span>Ewa Zając</span><span>09.12 11:30</span><span class="ap-pill ok">Signed</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-sharepoint"/></svg></span><span>Signed PDF saved to SharePoint</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-dk" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">DocuSign <i>/</i> <b>Envelopes · December</b></span></div><div class="ap-main"><div class="ap-h"><span>Envelopes · December</span><span class="ap-pill"><i class="live-dot"></i>Live</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>Document</span><span>Recipient</span><span>Sent</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>Implementation agreement</span><span>Marek Wójcik</span><span>10.12 10:12</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">Sent</span><span class="ap-pill ok" data-s="2">Signed</span></span></div><div class="ap-tr"><span>Service agreement</span><span>Anna Kowalska</span><span>07.12 09:20</span><span class="ap-pill ok">Signed</span></div><div class="ap-tr"><span>Amendment no. 2</span><span>Tomasz Lis</span><span>08.12 14:05</span><span class="ap-pill">Sent</span></div><div class="ap-tr"><span>NDA – project B</span><span>Ewa Zając</span><span>09.12 11:30</span><span class="ap-pill ok">Signed</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-sharepoint"/></svg></span><span>Signed PDF saved to SharePoint</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
@@ -1939,7 +1937,7 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126p
  <div class="wrap">
   <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><p>A deal in Pipedrive moves to the “Won” stage</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-dk" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><p>A deal in Pipedrive moves to the “Won” stage</p></li>
    <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>A contract from a template goes from DocuSign to the client</p></li>
    <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>The client signs it on their phone</p></li>
    <li class="ax-st" style="--i:3"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-sharepoint"/></svg></span><p>The PDF goes to SharePoint, the invoice to Fakturownia</p></li>

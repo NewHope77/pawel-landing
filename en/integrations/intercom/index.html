@@ -1668,11 +1668,9 @@ html.dt-lock .pwa,html.dt-lock .fab{opacity:0!important;pointer-events:none!impo
 .bi.bi-w{width:calc(1.15em * var(--w,1))}
 .bi-t{display:inline-flex;align-items:center}
 .bi-t .bi{vertical-align:0}
-/* dark theme: logos sit on a light plate, like app icons, so dark brand colours stay visible */
-[data-theme="dark"] :is(.bi,.int-lg,.ax-lg,.ap-side .ax-brand svg){color:#201e1f}
-[data-theme="dark"] .bi{background:#f4f3f1;border-radius:.3em;padding:.12em;box-sizing:content-box}
-[data-theme="dark"] .int-tile .int-lg{background:#f4f3f1;border-radius:6px;padding:3px;box-sizing:content-box}
-[data-theme="dark"] :is(.ax-logo,.ax-rl,.ax-fi,.ax-ti,.ap-side .ax-brand){background:#f4f3f1}
+/* Paul, 08.12.2026: logos always on a transparent background. Dark theme: no plate; marks that are mostly dark
+   (flagged "dk" in brands.json) are inverted in lightness, keeping their hue; currentColor parts follow the text colour */
+[data-theme="dark"] .bi-dk{filter:invert(1) hue-rotate(180deg)}
 /* ===== palettes (appended after rolify — these literals are the palette values themselves) ===== */
 @property --a1{syntax:'<color>';inherits:true;initial-value:#daff02}
 @property --a2{syntax:'<color>';inherits:true;initial-value:#fe572a}
@@ -1971,7 +1969,7 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126p
   <div class="ax-rg">
    <a class="ax-rc" href="/en/integrations/openai/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><b>OpenAI</b><small>Automation and AI</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
    <a class="ax-rc" href="/en/integrations/hubspot/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><b>HubSpot</b><small>CRM, sales and team</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/en/integrations/zendesk/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><b>Zendesk</b><small>CRM, sales and team</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/en/integrations/zendesk/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg bi-m bi-dk" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><b>Zendesk</b><small>CRM, sales and team</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
   </div>
   <p class="ax-all" data-reveal><a href="/en/#integracje">All integrations</a></p>
  </div>

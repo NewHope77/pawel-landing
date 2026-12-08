@@ -32,7 +32,7 @@ def icon(text, cls='bi'):
     if b.get('mono'): style.append(f'--c:{b["c"] or "currentColor"}')
     if w > 1.25: style.append(f'--w:{min(w, 3.2):.2f}')        # wide wordmarks keep their proportions
     st = f' style="{";".join(style)}"' if style else ''
-    return f'<svg class="{cls}{" bi-m" if b.get("mono") else ""}{" bi-w" if w > 1.25 else ""}"{st} aria-hidden="true" focusable="false"><use href="#{_id(name)}"/></svg>'
+    return f'<svg class="{cls}{" bi-m" if b.get("mono") else ""}{" bi-w" if w > 1.25 else ""}{" bi-dk" if b.get("dk") else ""}"{st} aria-hidden="true" focusable="false"><use href="#{_id(name)}"/></svg>'
 
 
 def _aspect(name):
@@ -54,7 +54,7 @@ def decorate(doc):
     def spans(block, tag):
         return re.sub(rf'<{tag}>([^<]+)</{tag}>', lambda m: f'<{tag} class="bi-t">{icon(m.group(1))}{m.group(1)}</{tag}>' if known(m.group(1)) else m.group(0), block)
     doc = re.sub(r'(<div class="dt-tags">)(.*?)(</div>)', lambda m: m.group(1) + spans(m.group(2), 'span') + m.group(3), doc, flags=re.S)
-    doc = re.sub(r'(<ul class="cs-tools">)(.*?)(</ul>)', lambda m: m.group(1) + spans(m.group(2), 'li') + m.group(3), doc, flags=re.S)
+    doc = re.sub(r'(<ul class="cs-tools"[^>]*>)(.*?)(</ul>)', lambda m: m.group(1) + spans(m.group(2), 'li') + m.group(3), doc, flags=re.S)
     doc = re.sub(r'<span class="ap-pill">([^<]+)</span>', lambda m: f'<span class="ap-pill bi-t">{icon(m.group(1))}{m.group(1)}</span>' if known(m.group(1)) else m.group(0), doc)
     return doc
 
@@ -66,9 +66,7 @@ CSS = '''
 .bi.bi-w{width:calc(1.15em * var(--w,1))}
 .bi-t{display:inline-flex;align-items:center}
 .bi-t .bi{vertical-align:0}
-/* dark theme: logos sit on a light plate, like app icons, so dark brand colours stay visible */
-[data-theme="dark"] :is(.bi,.int-lg,.ax-lg,.ap-side .ax-brand svg){color:#201e1f}
-[data-theme="dark"] .bi{background:#f4f3f1;border-radius:.3em;padding:.12em;box-sizing:content-box}
-[data-theme="dark"] .int-tile .int-lg{background:#f4f3f1;border-radius:6px;padding:3px;box-sizing:content-box}
-[data-theme="dark"] :is(.ax-logo,.ax-rl,.ax-fi,.ax-ti,.ap-side .ax-brand){background:#f4f3f1}
+/* Paul, 08.12.2026: logos always on a transparent background. Dark theme: no plate; marks that are mostly dark
+   (flagged "dk" in brands.json) are inverted in lightness, keeping their hue; currentColor parts follow the text colour */
+[data-theme="dark"] .bi-dk{filter:invert(1) hue-rotate(180deg)}
 '''
