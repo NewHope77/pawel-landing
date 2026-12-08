@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/ua/integrations/prestashop/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/prestashop/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/prestashop/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/prestashop/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/prestashop/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/prestashop/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/prestashop/">
 
@@ -28,8 +28,8 @@
 <meta property="og:url" content="https://pawelsweb.pl/ua/integrations/prestashop/">
 <meta property="og:site_name" content="Paweł Stelmakh — AI та автоматизація">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція PrestaShop: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Підключаємо магазини PrestaShop до платежів, ERP, складу й маркетплейсів через Webservice API і власні модулі, дбаючи про те, щоб інтеграція витримувала оновлення магазину.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1768,7 +1776,7 @@ summary{font-size:16px!important}
     </nav>
     <div class="nav-r">
       <span class="clock" title="Час у Варшаві"><span class="clock-c">Варшава</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Мова: Українська" aria-expanded="false" aria-controls="langPop">UA</button><div class="lang-pop" id="langPop" aria-label="Мова" hidden><a class="lang-o" href="/integrations/prestashop/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/prestashop/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o on" href="/ua/integrations/prestashop/" hreflang="uk" lang="uk" aria-current="page"><b>UA</b><span>Українська</span></a></div></div>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Мова: Українська" aria-expanded="false" aria-controls="langPop">UA</button><div class="lang-pop" id="langPop" aria-label="Мова" hidden><a class="lang-o" href="/integrations/prestashop/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/prestashop/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o on" href="/ua/integrations/prestashop/" hreflang="uk" lang="uk" aria-current="page"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
         <button class="pal-btn" id="palBtn" type="button" aria-label="Палітра кольорів" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
         <div class="pal-pop" id="palPop" role="dialog" aria-label="Палітра кольорів" hidden>
@@ -1903,7 +1911,7 @@ summary{font-size:16px!important}
       <div><h4>Швидке меню</h4><ul><li><a href="#top">Головна</a></li><li><a href="/ua/#rozwiazania">Рішення</a></li><li><a href="/ua/#wdrozenia">Впровадження</a></li><li><a href="/ua/#zespol">Команда</a></li><li><a href="/ua/web/">Сайти й SEO</a></li><li><a href="/ua/pricing/">Ціни</a></li><li><a href="/ua/#faq">FAQ</a></li></ul></div>
       <div><h4>Контакти</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Пн – Пт: 9:00 – 18:00</li><li>Напишіть у WhatsApp або Telegram — відповідаємо за кілька годин і підготуємо безкоштовний розрахунок вартості.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Усі права захищено.</span><span class="foot-lang"><a href="/integrations/prestashop/" hreflang="en" lang="en">EN</a><a href="/pl/integrations/prestashop/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/prestashop/" hreflang="uk" lang="uk" aria-current="page">UA</a></span><span class="foot-clock">Варшава · <time id="clockF">--:--:--</time></span><a href="/ua/privacy/">Політика конфіденційності</a><a href="#top">↑ Нагору</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Усі права захищено.</span><span class="foot-lang"><a href="/integrations/prestashop/" hreflang="pl" lang="pl">PL</a><a href="/en/integrations/prestashop/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/prestashop/" hreflang="uk" lang="uk" aria-current="page">UA</a></span><span class="foot-clock">Варшава · <time id="clockF">--:--:--</time></span><a href="/ua/privacy/">Політика конфіденційності</a><a href="#top">↑ Нагору</a></div>
   </div>
 </footer>
 

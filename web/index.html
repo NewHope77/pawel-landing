@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Websites, online shops, SEO and GEO | Paweł Stelmakh</title>
-<meta name="description" content="Landing pages, one-pagers, business websites, online shops, SEO and GEO — without automation. Our work and fixed prices. A landing page in as little as 2 working days.">
+<title>Strony internetowe, sklepy, SEO i GEO | Paweł Stelmakh</title>
+<meta name="description" content="Landing page, one page, strona firmowa, sklep internetowy, SEO i GEO — bez automatyzacji. Realizacje i stałe ceny. Landing page nawet w 2 dni robocze.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/web/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/web/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/web/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/web/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/web/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/web/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/web/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/web/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="Websites, online shops, SEO and GEO | Paweł Stelmakh">
-<meta property="og:description" content="Landing pages, one-pagers, business websites, online shops, SEO and GEO — without automation. Our work and fixed prices. A landing page in as little as 2 working days.">
+<meta property="og:title" content="Strony internetowe, sklepy, SEO i GEO | Paweł Stelmakh">
+<meta property="og:description" content="Landing page, one page, strona firmowa, sklep internetowy, SEO i GEO — bez automatyzacji. Realizacje i stałe ceny. Landing page nawet w 2 dni robocze.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Websites, online shops, SEO and GEO | Paweł Stelmakh">
-<meta name="twitter:description" content="Landing pages, one-pagers, business websites, online shops, SEO and GEO — without automation. Our work and fixed prices. A landing page in as little as 2 working days.">
+<meta name="twitter:title" content="Strony internetowe, sklepy, SEO i GEO | Paweł Stelmakh">
+<meta name="twitter:description" content="Landing page, one page, strona firmowa, sklep internetowy, SEO i GEO — bez automatyzacji. Realizacje i stałe ceny. Landing page nawet w 2 dni robocze.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1995,6 +1995,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -2004,27 +2012,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/web/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/web/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/web/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/web/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/web/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/web/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -2035,200 +2043,200 @@ summary{font-size:16px!important}
 
 <section class="pf-hero" id="portfolio">
   <div class="wrap">
-    <a class="pf-back" href="/" data-anim>← Home</a>
-    <span class="eyebrow" data-anim>Websites &amp; SEO</span>
-    <h1 class="pf-h1" data-anim style="--d:.1s">Websites, shops and SEO — <em>without automation</em></h1>
-    <p class="lead pf-lead" data-anim style="--d:.2s">Landing pages, one-pagers, business websites, online shops, SEO and GEO — for businesses that need a fast, modern website and visibility in Google. A landing page in as little as 2 working days.</p>
-    <div class="hero-cta pf-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order a website <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div>
+    <a class="pf-back" href="/" data-anim>← Strona główna</a>
+    <span class="eyebrow" data-anim>Strony i SEO</span>
+    <h1 class="pf-h1" data-anim style="--d:.1s">Strony, sklepy i SEO — <em>bez automatyzacji</em></h1>
+    <p class="lead pf-lead" data-anim style="--d:.2s">Landing page, one page, strona firmowa, sklep internetowy, SEO i GEO — dla firm, które potrzebują szybkiej, nowoczesnej strony i widoczności w Google. Landing page nawet w 2 dni robocze.</p>
+    <div class="hero-cta pf-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów stronę <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div>
   </div>
 </section>
 <section class="ws" id="uslugi">
  <div class="wrap">
   <div class="ws-head">
-   <div data-reveal><span class="eyebrow">Websites &amp; SEO</span><h2 class="h2">Websites, shops and visibility — <em>without automation</em></h2><p class="lead">For businesses that need a fast, modern website, an online shop or more visibility in Google and in AI answers. Clear scope, a fixed price and a firm deadline.</p></div>
+   <div data-reveal><span class="eyebrow">Strony i SEO</span><h2 class="h2">Strony, sklepy i widoczność — <em>bez automatyzacji</em></h2><p class="lead">Dla firm, które potrzebują szybkiej, nowoczesnej strony, sklepu albo większej widoczności w Google i w odpowiedziach AI. Jasny zakres, stała cena i konkretny termin.</p></div>
    <aside class="ws-gar" data-reveal style="--i:1">
-    <span class="ws-gar-k"><span class="ws-live" aria-hidden="true"></span><span>Deadline guarantee</span></span>
-    <p class="ws-gar-t">We deliver a landing page or one-pager in as little as <b>2 working days</b>. If it isn't ready in 2 working days, the website is free.</p>
-    <p class="ws-gar-f">The deadline is counted from when we receive your copy, photos and logo.</p>
+    <span class="ws-gar-k"><span class="ws-live" aria-hidden="true"></span><span>Gwarancja terminu</span></span>
+    <p class="ws-gar-t">Landing page lub one page oddajemy nawet w <b>2 dni robocze</b>. Jeśli nie zdążymy — strona jest za darmo.</p>
+    <p class="ws-gar-f">Termin liczymy od otrzymania tekstów, zdjęć i logo.</p>
    </aside>
   </div>
 
   <div class="ws-grp" role="group" aria-labelledby="ws-g1">
-   <p class="ws-g" id="ws-g1"><span>01</span>Websites and shops</p>
+   <p class="ws-g" id="ws-g1"><span>01</span>Strony i sklepy</p>
    <div class="ws-grid">
     <article class="ws-c" data-reveal style="--i:0" data-detail="dt-ws-landing"><div class="ws-cb">
-     <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="4" width="18" height="16" rx="2.5"/><path pathLength="1" d="M3 8.5h18"/><path pathLength="1" d="M7 13h7M7 16.5h4"/></svg></span><span class="ws-tag">as little as 2 working days</span></div>
-     <h3 id="ws-h-landing">Landing page / One-pager</h3>
-     <p>A single, clear page that leads customers straight to getting in touch. Ideal for a new business or a campaign.</p>
-     <div class="ws-foot"><span class="ws-price"><b>400 PLN</b></span><button class="dt-more" type="button" data-detail="dt-ws-landing" aria-describedby="ws-h-landing">Details</button></div>
+     <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="4" width="18" height="16" rx="2.5"/><path pathLength="1" d="M3 8.5h18"/><path pathLength="1" d="M7 13h7M7 16.5h4"/></svg></span><span class="ws-tag">nawet 2 dni robocze</span></div>
+     <h3 id="ws-h-landing">Landing page / One page</h3>
+     <p>Jedna przejrzysta strona, która prowadzi klienta prosto do kontaktu. Dobra na start firmy lub kampanię.</p>
+     <div class="ws-foot"><span class="ws-price"><b>400 zł</b></span><button class="dt-more" type="button" data-detail="dt-ws-landing" aria-describedby="ws-h-landing">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:1" data-detail="dt-ws-firmowa"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="8.5" y="3" width="7" height="5" rx="1.5"/><rect pathLength="1" x="2.5" y="16" width="7" height="5" rx="1.5"/><rect pathLength="1" x="14.5" y="16" width="7" height="5" rx="1.5"/><path pathLength="1" d="M12 8v4M6 16v-4h12v4"/></svg></span></div>
-     <h3 id="ws-h-firmowa">Business website (multi-page)</h3>
-     <p>A complete company website: separate pages for services, about us, portfolio and contact — built for Google.</p>
-     <div class="ws-foot"><span class="ws-price"><b>custom</b> quote</span><button class="dt-more" type="button" data-detail="dt-ws-firmowa" aria-describedby="ws-h-firmowa">Details</button></div>
+     <h3 id="ws-h-firmowa">Strona firmowa (wielostronicowa)</h3>
+     <p>Pełna strona firmy: osobne podstrony usług, o firmie, realizacji i kontaktu — przygotowana pod Google.</p>
+     <div class="ws-foot"><span class="ws-price">wycena <b>indywidualna</b></span><button class="dt-more" type="button" data-detail="dt-ws-firmowa" aria-describedby="ws-h-firmowa">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:2" data-detail="dt-ws-sklep"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 8h14l-1.2 12H6.2z"/><path pathLength="1" d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span></div>
-     <h3 id="ws-h-sklep">Online shop</h3>
-     <p>A product catalogue, cart and orders that are easy to manage day to day — ready for online payments.</p>
-     <div class="ws-foot"><span class="ws-price"><b>950 PLN</b></span><button class="dt-more" type="button" data-detail="dt-ws-sklep" aria-describedby="ws-h-sklep">Details</button></div>
+     <h3 id="ws-h-sklep">Sklep internetowy</h3>
+     <p>Katalog produktów, koszyk i zamówienia, które łatwo obsłużysz na co dzień — gotowy na płatności online.</p>
+     <div class="ws-foot"><span class="ws-price"><b>950 zł</b></span><button class="dt-more" type="button" data-detail="dt-ws-sklep" aria-describedby="ws-h-sklep">Szczegóły</button></div>
     </div></article>
    </div>
   </div>
 
   <div class="ws-grp" role="group" aria-labelledby="ws-g2">
-   <p class="ws-g" id="ws-g2"><span>02</span>Visibility in Google and AI</p>
+   <p class="ws-g" id="ws-g2"><span>02</span>Widoczność w Google i AI</p>
    <div class="ws-grid">
     <article class="ws-c" data-reveal style="--i:0" data-detail="dt-ws-seo"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="10.5" cy="10.5" r="7"/><path pathLength="1" d="M20.5 20.5l-5-5"/><path pathLength="1" d="M7 12.5l2.2-2.2 1.8 1.4 2.8-3.2"/></svg></span></div>
      <h3 id="ws-h-seo">SEO</h3>
-     <p>Technical fixes, content and structured data that help Google understand and show your website.</p>
-     <div class="ws-foot"><span class="ws-price"><b>400 PLN</b></span><button class="dt-more" type="button" data-detail="dt-ws-seo" aria-describedby="ws-h-seo">Details</button></div>
+     <p>Technika, treści i dane strukturalne, dzięki którym Google lepiej rozumie i pokazuje Twoją stronę.</p>
+     <div class="ws-foot"><span class="ws-price"><b>400 zł</b></span><button class="dt-more" type="button" data-detail="dt-ws-seo" aria-describedby="ws-h-seo">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:1" data-detail="dt-ws-geo"><div class="ws-cb">
-     <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H9.5L4 20z"/><path pathLength="1" d="M12 7.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="ws-tag soft">new</span></div>
-     <h3 id="ws-h-geo">GEO — visibility in AI answers</h3>
-     <p>We prepare your website so that ChatGPT, Perplexity and Google AI Overviews can understand it and cite it as a source.</p>
-     <div class="ws-foot"><span class="ws-price"><b>custom</b> quote</span><button class="dt-more" type="button" data-detail="dt-ws-geo" aria-describedby="ws-h-geo">Details</button></div>
+     <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 5h16v11H9.5L4 20z"/><path pathLength="1" d="M12 7.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="ws-tag soft">nowość</span></div>
+     <h3 id="ws-h-geo">GEO — widoczność w odpowiedziach AI</h3>
+     <p>Przygotowujemy stronę tak, żeby ChatGPT, Perplexity i Google AI Overviews mogły ją zrozumieć i wskazać jako źródło.</p>
+     <div class="ws-foot"><span class="ws-price">wycena <b>indywidualna</b></span><button class="dt-more" type="button" data-detail="dt-ws-geo" aria-describedby="ws-h-geo">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:2" data-detail="dt-ws-gbp"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle pathLength="1" cx="12" cy="9.6" r="2.6"/></svg></span></div>
-     <h3 id="ws-h-gbp">Google Business Profile</h3>
-     <p>Your listing in Search and Maps: categories, opening hours, photos and a link to your website — complete and consistent.</p>
-     <div class="ws-foot"><span class="ws-price"><b>custom</b> quote</span><button class="dt-more" type="button" data-detail="dt-ws-gbp" aria-describedby="ws-h-gbp">Details</button></div>
+     <h3 id="ws-h-gbp">Profil Firmy w Google</h3>
+     <p>Wizytówka w wyszukiwarce i w Mapach: kategorie, godziny, zdjęcia i link do strony — kompletna i spójna.</p>
+     <div class="ws-foot"><span class="ws-price">wycena <b>indywidualna</b></span><button class="dt-more" type="button" data-detail="dt-ws-gbp" aria-describedby="ws-h-gbp">Szczegóły</button></div>
     </div></article>
    </div>
   </div>
 
   <div class="ws-grp" role="group" aria-labelledby="ws-g3">
-   <p class="ws-g" id="ws-g3"><span>03</span>Brand, add-ons and care</p>
+   <p class="ws-g" id="ws-g3"><span>03</span>Marka, dodatki i opieka</p>
    <div class="ws-grid c4">
     <article class="ws-c" data-reveal style="--i:0" data-detail="dt-ws-logo"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="8.5" cy="8.5" r="5"/><rect pathLength="1" x="11.5" y="11.5" width="9" height="9" rx="2"/></svg></span></div>
-     <h3 id="ws-h-logo">Logo and visual identity</h3>
-     <p>A logo, colours and typography that tie together your website, business profile and social media.</p>
-     <div class="ws-foot"><span class="ws-price">logo <b>100 PLN</b></span><button class="dt-more" type="button" data-detail="dt-ws-logo" aria-describedby="ws-h-logo">Details</button></div>
+     <h3 id="ws-h-logo">Logo i identyfikacja wizualna</h3>
+     <p>Znak, kolory i typografia, które spinają stronę, wizytówkę i social media.</p>
+     <div class="ws-foot"><span class="ws-price">logo <b>100 zł</b></span><button class="dt-more" type="button" data-detail="dt-ws-logo" aria-describedby="ws-h-logo">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:1" data-detail="dt-ws-jezyki"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M3 12h18"/><path pathLength="1" d="M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span></div>
-     <h3 id="ws-h-jezyki">Language versions</h3>
-     <p>Additional languages for your website, with separate URLs and tags that help Google show the right version.</p>
-     <div class="ws-foot"><span class="ws-price"><b>custom</b> quote</span><button class="dt-more" type="button" data-detail="dt-ws-jezyki" aria-describedby="ws-h-jezyki">Details</button></div>
+     <h3 id="ws-h-jezyki">Wersje językowe</h3>
+     <p>Kolejne języki strony z osobnymi adresami i oznaczeniami, dzięki którym Google pokazuje właściwą wersję.</p>
+     <div class="ws-foot"><span class="ws-price">wycena <b>indywidualna</b></span><button class="dt-more" type="button" data-detail="dt-ws-jezyki" aria-describedby="ws-h-jezyki">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:2" data-detail="dt-ws-platnosci"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="3" y="5.5" width="18" height="13" rx="2.5"/><path pathLength="1" d="M3 10h18"/><path pathLength="1" d="M7 14.5h4"/></svg></span></div>
-     <h3 id="ws-h-platnosci">Online payments (BLIK, card)</h3>
-     <p>Fast BLIK and card payments — in your shop, for bookings or when ordering a service.</p>
-     <div class="ws-foot"><span class="ws-price"><b>200 PLN</b></span><button class="dt-more" type="button" data-detail="dt-ws-platnosci" aria-describedby="ws-h-platnosci">Details</button></div>
+     <h3 id="ws-h-platnosci">Płatności online (BLIK, karta)</h3>
+     <p>Szybkie płatności BLIK i kartą — w sklepie, przy rezerwacji lub zamówieniu usługi.</p>
+     <div class="ws-foot"><span class="ws-price"><b>200 zł</b></span><button class="dt-more" type="button" data-detail="dt-ws-platnosci" aria-describedby="ws-h-platnosci">Szczegóły</button></div>
     </div></article>
     <article class="ws-c" data-reveal style="--i:3" data-detail="dt-ws-opieka"><div class="ws-cb">
      <div class="ws-top"><span class="ws-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l7 3v5.2c0 4.4-3 8.1-7 9.8-4-1.7-7-5.4-7-9.8V6z"/><path pathLength="1" d="M9 12l2.2 2.2L15.2 10"/></svg></span></div>
-     <h3 id="ws-h-opieka">Website care</h3>
-     <p>Updates, backups, monitoring and small changes — your website keeps running while you run your business.</p>
-     <div class="ws-foot"><span class="ws-price"><b>custom</b> quote</span><button class="dt-more" type="button" data-detail="dt-ws-opieka" aria-describedby="ws-h-opieka">Details</button></div>
+     <h3 id="ws-h-opieka">Opieka nad stroną</h3>
+     <p>Aktualizacje, kopie zapasowe, monitoring i drobne zmiany — strona działa, a Ty zajmujesz się firmą.</p>
+     <div class="ws-foot"><span class="ws-price">wycena <b>indywidualna</b></span><button class="dt-more" type="button" data-detail="dt-ws-opieka" aria-describedby="ws-h-opieka">Szczegóły</button></div>
     </div></article>
    </div>
   </div>
 
-  <div class="ws-note" data-reveal><p>Fixed prices: you pay what you see, with no hidden costs. We quote tailored scopes after a short conversation.</p><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div>
+  <div class="ws-note" data-reveal><p>Ceny stałe: płacisz tyle, ile widzisz, bez ukrytych kosztów. Zakresy szyte na miarę wyceniamy po krótkiej rozmowie.</p><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div>
  </div>
 
  <!-- ===== okna szczegółów ===== -->
 
  <template id="dt-ws-landing">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Landing page / One-pager</span>
-  <h2 class="dt-h">Landing page / One-pager — <em>in as little as 2 working days</em></h2>
-  <p class="dt-lead">One page that tells people in seconds what you do, who it's for and how to get in touch. We design it for your brand, write the copy and publish it on your domain.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Landing page / One page</span>
+  <h2 class="dt-h">Landing page / One page — <em>nawet w 2 dni robocze</em></h2>
+  <p class="dt-lead">Jedna strona, która w kilka sekund mówi, co robisz, dla kogo i jak się z Tobą skontaktować. Projektujemy ją pod Twoją markę, piszemy teksty i publikujemy na Twojej domenie.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6">
     <div class="ws-main">
      <div class="ws-pp ws-br">
-      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>yourcompany.com</span></span>
-       <span class="ws-stack"><span class="ws-b sm ws-o" data-on="0" data-off="6" data-click="5">Publish</span><span class="ws-b sm ok ws-o" data-on="6">Published</span></span></div>
+      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>twojafirma.pl</span></span>
+       <span class="ws-stack"><span class="ws-b sm ws-o" data-on="0" data-off="6" data-click="5">Opublikuj</span><span class="ws-b sm ok ws-o" data-on="6">Opublikowano</span></span></div>
       <div class="ws-br-b ws-lp">
-       <div class="ws-lp-nav ws-x" data-on="1"><span class="ws-logo"><i></i><span>Your Company</span></span><span class="ws-lp-links"><span>Proposal</span><span>About us</span><span>Contact</span></span><span class="ws-b sm">Call</span></div>
+       <div class="ws-lp-nav ws-x" data-on="1"><span class="ws-logo"><i></i><span>Twoja Firma</span></span><span class="ws-lp-links"><span>Oferta</span><span>O nas</span><span>Kontakt</span></span><span class="ws-b sm">Zadzwoń</span></div>
        <div class="ws-lp-hero ws-x" data-on="2">
-        <div><span class="ws-pill">Katowice area</span><span class="ws-lp-h">Air conditioning installed without the dust and stress</span><span class="ws-s">Free quote, installation and servicing in your area.</span><span class="ws-btns"><span class="ws-b">Free quote</span><span class="ws-b gh">Call</span></span></div>
+        <div><span class="ws-pill">Katowice i okolice</span><span class="ws-lp-h">Montaż klimatyzacji bez kurzu i nerwów</span><span class="ws-s">Bezpłatna wycena, montaż i serwis w Twojej okolicy.</span><span class="ws-btns"><span class="ws-b">Bezpłatna wycena</span><span class="ws-b gh">Zadzwoń</span></span></div>
         <span class="ws-img"></span>
        </div>
        <div class="ws-lp-feat">
-        <span class="ws-x" data-on="3"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>Free quote</b></span>
-        <span class="ws-x" data-on="3" style="--d:.12s"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4-9 9h-4v-4z"/></svg></i><b>Installation and servicing</b></span>
-        <span class="ws-x" data-on="3" style="--d:.24s"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8.1-7 9.8C8 19.1 5 15.4 5 11V6z"/></svg></i><b>Warranty</b></span>
+        <span class="ws-x" data-on="3"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>Bezpłatna wycena</b></span>
+        <span class="ws-x" data-on="3" style="--d:.12s"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4-9 9h-4v-4z"/></svg></i><b>Montaż i serwis</b></span>
+        <span class="ws-x" data-on="3" style="--d:.24s"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-3 8.1-7 9.8C8 19.1 5 15.4 5 11V6z"/></svg></i><b>Gwarancja</b></span>
        </div>
-       <div class="ws-lp-form ws-x" data-on="4"><b>Leave your number — we'll call you back</b><span class="ws-in">Phone</span><span class="ws-b">Send</span></div>
+       <div class="ws-lp-form ws-x" data-on="4"><b>Zostaw numer — oddzwonimy</b><span class="ws-in">Telefon</span><span class="ws-b">Wyślij</span></div>
       </div>
      </div>
-     <div class="ws-toast lp ws-x" data-on="6"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>The website is live</b><small>yourcompany.com</small></span></div>
+     <div class="ws-toast lp ws-x" data-on="6"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Strona jest online</b><small>twojafirma.pl</small></span></div>
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-row"><span class="ws-k">Turnaround</span><span class="ws-s">2 working days</span></span>
+      <span class="ws-row"><span class="ws-k">Realizacja</span><span class="ws-s">2 dni robocze</span></span>
       <span class="ws-segs"><i class="ws-seg" data-on="1"></i><i class="ws-seg" data-on="4"></i><i class="ws-seg" data-on="6"></i></span>
       <ul class="ws-tl">
-       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Materials received</b><small>Copy, photos and logo — the clock starts</small></span></li>
-       <li class="ws-tli" data-on="4"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Day 1</b><small>Design, copy and build</small></span></li>
-       <li class="ws-tli" data-on="6"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Day 2</b><small>Testing and publishing</small></span></li>
+       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Materiały otrzymane</b><small>Teksty, zdjęcia i logo — start terminu</small></span></li>
+       <li class="ws-tli" data-on="4"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Dzień 1</b><small>Projekt, teksty i wdrożenie</small></span></li>
+       <li class="ws-tli" data-on="6"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span><b>Dzień 2</b><small>Testy i publikacja</small></span></li>
       </ul>
      </div>
      <div class="ws-ph ws-x ws-wide" data-on="6"><div class="ws-ph-s">
-      <span class="ws-ph-nav"><span class="ws-logo"><i></i><span>Your Company</span></span><span class="ws-burger"><i></i><i></i></span></span>
+      <span class="ws-ph-nav"><span class="ws-logo"><i></i><span>Twoja Firma</span></span><span class="ws-burger"><i></i><i></i></span></span>
       <span class="ws-img"></span>
-      <span class="ws-ph-h">Air conditioning installed without the dust and stress</span>
-      <span class="ws-b full">Free quote</span>
+      <span class="ws-ph-h">Montaż klimatyzacji bez kurzu i nerwów</span>
+      <span class="ws-b full">Bezpłatna wycena</span>
      </div></div>
     </div>
     <span class="ws-cur"><span class="ws-cur-i" data-on="4"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.3-3.3 6.3z"/></svg></span></span>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>A bespoke design for your brand</li>
-    <li>Versions for phone, tablet and computer</li>
-    <li>Copy that drives contact: phone, WhatsApp and form</li>
-    <li>Basic SEO: titles, descriptions and fast loading</li>
-    <li>Publishing on your domain with an SSL certificate</li>
-    <li>Fixes after the website is handed over</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Indywidualny projekt pod Twoją markę</li>
+    <li>Wersję na telefon, tablet i komputer</li>
+    <li>Teksty nastawione na kontakt: telefon, WhatsApp i formularz</li>
+    <li>Podstawowe SEO: tytuły, opisy i szybkie ładowanie</li>
+    <li>Publikację na Twojej domenie z certyfikatem SSL</li>
+    <li>Poprawki po przekazaniu strony</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>A short call: the website's goal, your offer and your customers.</li>
-    <li>We receive the copy, photos and logo — from that moment the deadline clock starts.</li>
-    <li>Design, copy and build happen in parallel.</li>
-    <li>Testing on phones and computers, publishing and handover.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Krótka rozmowa: cel strony, oferta i Twoi klienci.</li>
+    <li>Dostajemy teksty, zdjęcia i logo — od tej chwili liczymy termin.</li>
+    <li>Projekt, teksty i wdrożenie powstają równolegle.</li>
+    <li>Testy na telefonach i komputerach, publikacja i przekazanie.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>As little as 2 working days.</b> Deadline guarantee: if it isn't ready in 2 working days, the website is free. The deadline is counted from when we receive all the materials — copy, photos and logo.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">Landing pages for service businesses, including Złota Rączka Bielsko-Biała and Fenix (roadside assistance). <a href="#realizacje">See them in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Nawet 2 dni robocze.</b> Gwarancja terminu: jeśli nie zdążymy w 2 dni robocze, stronę dostajesz za darmo. Termin liczymy od otrzymania wszystkich materiałów — tekstów, zdjęć i logo.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Landing page dla firm usługowych, m.in. Złota Rączka Bielsko-Biała i Fenix — Pomoc drogowa. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Fixed price: <b>400 PLN</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena stała: <b>400 zł</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-firmowa">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Business website</span>
-  <h2 class="dt-h">A business website that <em>shows your full offer</em></h2>
-  <p class="dt-lead">Every service gets its own page, description and URL that can appear in Google. Customers quickly find what they're looking for, and you have room for your projects, team and news.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Strona firmowa</span>
+  <h2 class="dt-h">Strona firmowa, która <em>pokazuje całą ofertę</em></h2>
+  <p class="dt-lead">Każda usługa ma własną podstronę, opis i adres, który może trafić do Google. Klient szybko znajduje to, czego szuka, a Ty masz miejsce na realizacje, zespół i aktualności.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6">
     <div class="ws-main">
      <div class="ws-pp ws-br">
-      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="ws-stack"><span class="ws-o" data-on="0" data-off="4">yourcompany.com</span><span class="ws-o" data-on="4" data-off="6">yourcompany.com/services</span><span class="ws-o" data-on="6">yourcompany.com/contact</span></span></span></div>
+      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="ws-stack"><span class="ws-o" data-on="0" data-off="4">twojafirma.pl</span><span class="ws-o" data-on="4" data-off="6">twojafirma.pl/uslugi</span><span class="ws-o" data-on="6">twojafirma.pl/kontakt</span></span></span></div>
       <div class="ws-br-b">
-       <div class="ws-fn-nav"><span class="ws-logo"><i></i><span>Your Company</span></span><span class="ws-fn-links"><span class="ws-nl" data-on="0" data-off="4">Started</span><span class="ws-nl" data-on="4" data-off="6" data-click="3">Services</span><span class="ws-nl n-hide">About us</span><span class="ws-nl n-hide">Projects</span><span class="ws-nl" data-on="6" data-click="5">Contact</span></span></div>
+       <div class="ws-fn-nav"><span class="ws-logo"><i></i><span>Twoja Firma</span></span><span class="ws-fn-links"><span class="ws-nl" data-on="0" data-off="4">Start</span><span class="ws-nl" data-on="4" data-off="6" data-click="3">Usługi</span><span class="ws-nl n-hide">O nas</span><span class="ws-nl n-hide">Realizacje</span><span class="ws-nl" data-on="6" data-click="5">Kontakt</span></span></div>
        <div class="ws-stack ws-fn-pages">
         <div class="ws-fn-pg ws-o" data-on="0" data-off="4">
-         <div class="ws-lp-hero"><div><span class="ws-lp-h">Air conditioning installation and servicing</span><span class="ws-s">For homes, offices and commercial premises in Katowice and the surrounding area.</span><span class="ws-btns"><span class="ws-b">Our services</span></span></div><span class="ws-img"></span></div>
+         <div class="ws-lp-hero"><div><span class="ws-lp-h">Montaż i serwis klimatyzacji</span><span class="ws-s">Dla domów, biur i lokali w Katowicach i okolicach.</span><span class="ws-btns"><span class="ws-b">Nasze usługi</span></span></div><span class="ws-img"></span></div>
          <div class="ws-lp-feat"><span><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="ws-ln" style="--w:80%"></span><span class="ws-ln" style="--w:55%"></span></span><span><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="ws-ln" style="--w:70%"></span><span class="ws-ln" style="--w:60%"></span></span><span><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="ws-ln" style="--w:76%"></span><span class="ws-ln" style="--w:48%"></span></span></div>
         </div>
         <div class="ws-fn-pg ws-o" data-on="4" data-off="6">
-         <span class="ws-crumbs">Home / Services</span><span class="ws-lp-h">Services</span>
-         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M4 8h16v8H4zM8 16v3M16 16v3"/></svg></i><span><b>Air conditioning installation</b><small>Unit selection, installation, commissioning</small></span><span class="ws-arr">→</span></span>
-         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4-9 9h-4v-4z"/></svg></i><span><b>Servicing and inspections</b><small>Cleaning, mould treatment, repairs</small></span><span class="ws-arr">→</span></span>
-         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></i><span><b>Heat pumps</b><small>Advice and installation</small></span><span class="ws-arr">→</span></span>
+         <span class="ws-crumbs">Start / Usługi</span><span class="ws-lp-h">Usługi</span>
+         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M4 8h16v8H4zM8 16v3M16 16v3"/></svg></i><span><b>Montaż klimatyzacji</b><small>Dobór urządzenia, montaż, uruchomienie</small></span><span class="ws-arr">→</span></span>
+         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4-9 9h-4v-4z"/></svg></i><span><b>Serwis i przeglądy</b><small>Czyszczenie, odgrzybianie, naprawy</small></span><span class="ws-arr">→</span></span>
+         <span class="ws-svc"><i class="ws-fi"><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></i><span><b>Pompy ciepła</b><small>Doradztwo i montaż</small></span><span class="ws-arr">→</span></span>
         </div>
         <div class="ws-fn-pg ws-o" data-on="6">
-         <span class="ws-crumbs">Home / Contact</span><span class="ws-lp-h">Contact</span>
+         <span class="ws-crumbs">Start / Kontakt</span><span class="ws-lp-h">Kontakt</span>
          <div class="ws-ct">
-          <div class="ws-ct-l"><span class="ws-ct-r"><small>Phone</small><span class="ws-ln" style="--w:70%"></span></span><span class="ws-ct-r"><small>Email</small><span class="ws-ln" style="--w:85%"></span></span><span class="ws-ct-r"><small>Address</small><span class="ws-ln" style="--w:60%"></span></span><span class="ws-b">Get in touch</span></div>
+          <div class="ws-ct-l"><span class="ws-ct-r"><small>Telefon</small><span class="ws-ln" style="--w:70%"></span></span><span class="ws-ct-r"><small>E-mail</small><span class="ws-ln" style="--w:85%"></span></span><span class="ws-ct-r"><small>Adres</small><span class="ws-ln" style="--w:60%"></span></span><span class="ws-b">Napisz do nas</span></div>
           <div class="ws-ct-m"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><path class="ws-mr" d="M-10 84C30 70 60 96 100 70S150 40 175 48"/><path class="ws-mr t" d="M40 -10L64 130M-10 30L170 18M110 -10L96 130"/></svg><span class="ws-ct-pin"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 15.9 12 22 12 22z"/><circle cx="12" cy="10.6" r="2.4"/></svg></span></div>
          </div>
         </div>
@@ -2238,89 +2246,89 @@ summary{font-size:16px!important}
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-k">Site structure</span>
+      <span class="ws-k">Struktura strony</span>
       <ul class="ws-tree">
-       <li class="ws-x" data-on="1"><span class="ws-node" data-on="0" data-off="4">Started</span>
+       <li class="ws-x" data-on="1"><span class="ws-node" data-on="0" data-off="4">Start</span>
         <ul>
-         <li class="ws-x" data-on="1" style="--d:.1s"><span class="ws-node" data-on="4" data-off="6">Services</span>
+         <li class="ws-x" data-on="1" style="--d:.1s"><span class="ws-node" data-on="4" data-off="6">Usługi</span>
           <ul>
-           <li class="ws-x" data-on="2"><span class="ws-node">Air conditioning installation</span></li>
-           <li class="ws-x" data-on="2" style="--d:.1s"><span class="ws-node">Servicing and inspections</span></li>
-           <li class="ws-x" data-on="2" style="--d:.2s"><span class="ws-node">Heat pumps</span></li>
+           <li class="ws-x" data-on="2"><span class="ws-node">Montaż klimatyzacji</span></li>
+           <li class="ws-x" data-on="2" style="--d:.1s"><span class="ws-node">Serwis i przeglądy</span></li>
+           <li class="ws-x" data-on="2" style="--d:.2s"><span class="ws-node">Pompy ciepła</span></li>
           </ul>
          </li>
-         <li class="ws-x" data-on="1" style="--d:.2s"><span class="ws-node">About us</span></li>
-         <li class="ws-x" data-on="2" style="--d:.3s"><span class="ws-node">Projects</span></li>
-         <li class="ws-x" data-on="2" style="--d:.4s"><span class="ws-node" data-on="6">Contact</span></li>
+         <li class="ws-x" data-on="1" style="--d:.2s"><span class="ws-node">O nas</span></li>
+         <li class="ws-x" data-on="2" style="--d:.3s"><span class="ws-node">Realizacje</span></li>
+         <li class="ws-x" data-on="2" style="--d:.4s"><span class="ws-node" data-on="6">Kontakt</span></li>
         </ul>
        </li>
       </ul>
-      <span class="ws-s ws-tree-f">Every page has its own URL and description for Google.</span>
+      <span class="ws-s ws-tree-f">Każda podstrona ma własny adres i opis dla Google.</span>
      </div>
     </div>
     <span class="ws-cur"><span class="ws-cur-i" data-on="2"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.3-3.3 6.3z"/></svg></span></span>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>A design for your brand and a well-thought-out page structure</li>
-    <li>Separate service pages with search-optimised content</li>
-    <li>Versions for phone, tablet and computer</li>
-    <li>A form, a directions map and quick contact buttons</li>
-    <li>Basic SEO and a sitemap for Google</li>
-    <li>On request: a simple admin panel for editing content yourself</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Projekt pod Twoją markę i przemyślaną strukturę podstron</li>
+    <li>Osobne podstrony usług z treściami pod wyszukiwanie</li>
+    <li>Wersję na telefon, tablet i komputer</li>
+    <li>Formularz, mapę dojazdu i szybkie przyciski kontaktu</li>
+    <li>Podstawowe SEO i mapę witryny dla Google</li>
+    <li>Na życzenie: prosty panel do samodzielnej zmiany treści</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>A call and a page plan — what the website should include.</li>
-    <li>Design of the home page and a page template.</li>
-    <li>Copy, build and SEO happen in parallel.</li>
-    <li>Testing, publishing and a short introduction to managing the site.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Rozmowa i plan podstron — co ma się znaleźć na stronie.</li>
+    <li>Projekt strony głównej i wzoru podstron.</li>
+    <li>Teksty, wdrożenie i SEO powstają równolegle.</li>
+    <li>Testy, publikacja i krótkie wprowadzenie do obsługi.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days</b> — depending on the number of pages and how ready the materials are. We give you the exact timeline before we start, together with the quote.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">NADZÓR360 — a business website with separate service pages and SEO. Also EcoHeat, a website for a heat pump installation company. <a href="#realizacje">See them in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni</b> — zależnie od liczby podstron i gotowości materiałów. Dokładny termin podajemy przed startem, razem z wyceną.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">NADZÓR360 — strona firmowa z osobnymi podstronami usług i SEO. Także EcoHeat, strona firmy montującej pompy ciepła. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Price: <b>custom quote</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena: <b>wycena indywidualna</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-sklep">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Online shop</span>
-  <h2 class="dt-h">An online shop that's <em>easy to run</em></h2>
-  <p class="dt-lead">Product catalogue, cart, orders and notifications — all in one place. We build the shop around your product range, choose a platform to match its scale and show you how to add products and handle orders.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Sklep internetowy</span>
+  <h2 class="dt-h">Sklep internetowy, który <em>łatwo prowadzić</em></h2>
+  <p class="dt-lead">Katalog produktów, koszyk, zamówienia i powiadomienia — w jednym miejscu. Budujemy sklep pod Twój asortyment, dobieramy platformę do jego skali i pokazujemy, jak dodawać produkty i obsługiwać zamówienia.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6">
     <div class="ws-main">
      <div class="ws-pp ws-br">
-      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>yourshop.com</span></span></div>
+      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>twojsklep.pl</span></span></div>
       <div class="ws-br-b ws-shop">
-       <div class="ws-sh-head"><span class="ws-logo"><i></i><span>Your Shop</span></span><span class="ws-search"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search products</span></span><span class="ws-cart" data-click="3"><svg class="ws-i" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="ws-bdg ws-xs" data-on="2">1</span></span></div>
-       <div class="ws-chips"><span class="is-act">All</span><span>New in</span><span>Sale</span></div>
+       <div class="ws-sh-head"><span class="ws-logo"><i></i><span>Twój Sklep</span></span><span class="ws-search"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Szukaj produktów</span></span><span class="ws-cart" data-click="3"><svg class="ws-i" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="ws-bdg ws-xs" data-on="2">1</span></span></div>
+       <div class="ws-chips"><span class="is-act">Wszystko</span><span>Nowości</span><span>Promocje</span></div>
        <div class="ws-prods">
-        <div class="ws-prod"><span class="ws-img v1"></span><span class="ws-pn">Desk lamp</span><span class="ws-pr">189.00 PLN</span><span class="ws-b gh sm">Add to cart</span></div>
-        <div class="ws-prod"><span class="ws-img v2"></span><span class="ws-pn">City backpack</span><span class="ws-pr">249.00 PLN</span><span class="ws-b sm" data-click="1">Add to cart</span></div>
-        <div class="ws-prod n-xs"><span class="ws-img v3"></span><span class="ws-pn">Ceramic mug</span><span class="ws-pr">49.00 PLN</span><span class="ws-b gh sm">Add to cart</span></div>
+        <div class="ws-prod"><span class="ws-img v1"></span><span class="ws-pn">Lampa biurkowa</span><span class="ws-pr">189,00 zł</span><span class="ws-b gh sm">Do koszyka</span></div>
+        <div class="ws-prod"><span class="ws-img v2"></span><span class="ws-pn">Plecak miejski</span><span class="ws-pr">249,00 zł</span><span class="ws-b sm" data-click="1">Do koszyka</span></div>
+        <div class="ws-prod n-xs"><span class="ws-img v3"></span><span class="ws-pn">Kubek ceramiczny</span><span class="ws-pr">49,00 zł</span><span class="ws-b gh sm">Do koszyka</span></div>
        </div>
-       <div class="ws-toast ws-x" data-on="2" data-off="4"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Added to cart</b><small>City backpack</small></span></div>
+       <div class="ws-toast ws-x" data-on="2" data-off="4"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Dodano do koszyka</b><small>Plecak miejski</small></span></div>
        <div class="ws-drawer" data-on="4">
-        <span class="ws-row"><b class="ws-dr-h">Cart</b><span class="ws-s">1 item</span></span>
-        <span class="ws-ci"><span class="ws-img v2"></span><span><b>City backpack</b><small>1 × 249.00 PLN</small></span></span>
-        <span class="ws-row ws-s"><span>Delivery</span><span>14.99 PLN</span></span>
-        <span class="ws-row ws-tot"><span>Total</span><span>263.99 PLN</span></span>
-        <span class="ws-b full" data-click="5">Go to checkout</span>
+        <span class="ws-row"><b class="ws-dr-h">Koszyk</b><span class="ws-s">1 produkt</span></span>
+        <span class="ws-ci"><span class="ws-img v2"></span><span><b>Plecak miejski</b><small>1 × 249,00 zł</small></span></span>
+        <span class="ws-row ws-s"><span>Dostawa</span><span>14,99 zł</span></span>
+        <span class="ws-row ws-tot"><span>Razem</span><span>263,99 zł</span></span>
+        <span class="ws-b full" data-click="5">Przejdź do kasy</span>
        </div>
-       <div class="ws-done ws-o" data-on="6"><span class="ws-tick lg"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Order received</b><small>No. 1042 · confirmation sent by email</small></div>
+       <div class="ws-done ws-o" data-on="6"><span class="ws-tick lg"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Zamówienie przyjęte</b><small>Nr 1042 · potwierdzenie wysłane e-mailem</small></div>
       </div>
      </div>
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-row"><span class="ws-k">Shop admin · Orders</span><span class="ws-pill nw ws-xs" data-on="6">1 new</span></span>
+      <span class="ws-row"><span class="ws-k">Panel sklepu · Zamówienia</span><span class="ws-pill nw ws-xs" data-on="6">1 nowe</span></span>
       <div class="ws-tb">
-       <div class="ws-tb-h"><span>No.</span><span>Client</span><span class="r">Amount</span><span>Status</span></div>
+       <div class="ws-tb-h"><span>Nr</span><span>Klient</span><span class="r">Kwota</span><span>Status</span></div>
        <div class="ws-tb-clip"><div class="ws-tb-rows" data-on="6">
-        <div class="ws-tr hl"><span>1042</span><span><i class="ws-av">AN</i>Anna N.</span><span class="r">263.99 PLN</span><span><i class="ws-pill nw">New</i></span></div>
-        <div class="ws-tr"><span>1041</span><span><i class="ws-av">MK</i>Marek K.</span><span class="r">98.00 PLN</span><span><i class="ws-pill ok">Shipped</i></span></div>
-        <div class="ws-tr"><span>1040</span><span><i class="ws-av">JW</i>Joanna W.</span><span class="r">189.00 PLN</span><span><i class="ws-pill ok">Shipped</i></span></div>
-        <div class="ws-tr"><span>1039</span><span><i class="ws-av">PL</i>Piotr L.</span><span class="r">49.00 PLN</span><span><i class="ws-pill ok">Shipped</i></span></div>
+        <div class="ws-tr hl"><span>1042</span><span><i class="ws-av">AN</i>Anna N.</span><span class="r">263,99 zł</span><span><i class="ws-pill nw">Nowe</i></span></div>
+        <div class="ws-tr"><span>1041</span><span><i class="ws-av">MK</i>Marek K.</span><span class="r">98,00 zł</span><span><i class="ws-pill ok">Wysłane</i></span></div>
+        <div class="ws-tr"><span>1040</span><span><i class="ws-av">JW</i>Joanna W.</span><span class="r">189,00 zł</span><span><i class="ws-pill ok">Wysłane</i></span></div>
+        <div class="ws-tr"><span>1039</span><span><i class="ws-av">PL</i>Piotr L.</span><span class="r">49,00 zł</span><span><i class="ws-pill ok">Wysłane</i></span></div>
        </div></div>
       </div>
      </div>
@@ -2329,123 +2337,123 @@ summary{font-size:16px!important}
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>A shop design for your brand, with a mobile version</li>
-    <li>A catalogue with categories, variants and search</li>
-    <li>Cart, orders and email notifications</li>
-    <li>Ready for BLIK and card payments (Online payments module)</li>
-    <li>Basic SEO for categories and products</li>
-    <li>An introduction to adding products and handling orders</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Projekt sklepu pod Twoją markę i wersję na telefon</li>
+    <li>Katalog z kategoriami, wariantami i wyszukiwarką</li>
+    <li>Koszyk, zamówienia i powiadomienia e-mail</li>
+    <li>Gotowość na płatności BLIK i kartą (moduł Płatności online)</li>
+    <li>Podstawowe SEO kategorii i produktów</li>
+    <li>Wprowadzenie do dodawania produktów i obsługi zamówień</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>A call: product range, delivery and payments.</li>
-    <li>Design of the shop and the product page.</li>
-    <li>Build, plus set-up of products, delivery and orders.</li>
-    <li>Test orders, publishing and an introduction to running the shop.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Rozmowa: asortyment, dostawy i płatności.</li>
+    <li>Projekt sklepu i karty produktu.</li>
+    <li>Wdrożenie, konfiguracja produktów, dostaw i zamówień.</li>
+    <li>Zamówienia testowe, publikacja i wprowadzenie do obsługi.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>Usually a few weeks</b> — depending on the number of products, variants and integrations. We agree the timeline before we start.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">EKOMASZ2 — an e-bike shop: a catalogue of models and detailed product pages. <a href="#realizacje">See it in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Zwykle kilka tygodni</b> — zależnie od liczby produktów, wariantów i integracji. Termin ustalamy przed startem.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">EKOMASZ2 — sklep z rowerami elektrycznymi: katalog modeli i rozbudowane karty produktów. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Fixed price: <b>950 PLN</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena stała: <b>950 zł</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-seo">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · SEO</span>
-  <h2 class="dt-h">SEO that helps <em>Google understand your website</em></h2>
-  <p class="dt-lead">We sort out the technical side, content and structured data so that Google can quickly read what you offer and where you operate. We don't promise specific rankings — nobody can honestly guarantee them. We give you solid foundations and a clear report.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · SEO</span>
+  <h2 class="dt-h">SEO, dzięki któremu <em>Google rozumie Twoją stronę</em></h2>
+  <p class="dt-lead">Porządkujemy technikę, treści i dane strukturalne, żeby Google szybko odczytał, co oferujesz i gdzie działasz. Nie obiecujemy konkretnych pozycji — nikt uczciwie nie może ich zagwarantować. Dajemy solidne podstawy i jasny raport.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
-   <span class="ws-demo">Illustrative example</span>
+   <span class="ws-demo">Ilustracja poglądowa</span>
    <div class="ws-sc" data-steps="5" data-ms="1300">
     <div class="ws-main">
      <div class="ws-pp ws-serp">
-      <div class="ws-q"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>air conditioning installation katowice</span></div>
-      <div class="ws-tabs"><span class="is-act">All</span><span>Maps</span><span>Design</span><span>News</span></div>
+      <div class="ws-q"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>montaż klimatyzacji katowice</span></div>
+      <div class="ws-tabs"><span class="is-act">Wszystko</span><span>Mapy</span><span>Grafika</span><span>Wiadomości</span></div>
       <div class="ws-res-box">
        <div class="ws-res" style="--y:0" data-on="4"><div class="ws-r"><span class="ws-r-site"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:96px"></span></span><span class="ws-ln t" style="--w:72%"></span><span class="ws-ln" style="--w:90%"></span></div></div>
        <div class="ws-res" style="--y:1" data-on="4"><div class="ws-r"><span class="ws-r-site"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:80px"></span></span><span class="ws-ln t" style="--w:64%"></span><span class="ws-ln" style="--w:84%"></span></div></div>
        <div class="ws-res" style="--y:2" data-on="3"><div class="ws-r"><span class="ws-r-site"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:110px"></span></span><span class="ws-ln t" style="--w:58%"></span><span class="ws-ln" style="--w:92%"></span></div></div>
        <div class="ws-res" style="--y:3" data-on="3"><div class="ws-r"><span class="ws-r-site"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:70px"></span></span><span class="ws-ln t" style="--w:68%"></span><span class="ws-ln" style="--w:80%"></span></div></div>
-       <div class="ws-res us" style="--y:4" data-on="3"><div class="ws-r ws-res-in" data-on="4"><span class="ws-r-site"><i class="ws-fav">YC</i><span>yourcompany.com</span></span><b class="ws-r-t">Air conditioning installation Katowice — Your Company</b><span class="ws-r-d">Free quote, installation and servicing. Check prices and availability.</span></div></div>
+       <div class="ws-res us" style="--y:4" data-on="3"><div class="ws-r ws-res-in" data-on="4"><span class="ws-r-site"><i class="ws-fav">TF</i><span>twojafirma.pl</span></span><b class="ws-r-t">Montaż klimatyzacji Katowice — Twoja Firma</b><span class="ws-r-d">Bezpłatna wycena, montaż i serwis. Sprawdź cennik i terminy.</span></div></div>
       </div>
      </div>
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-row"><span class="ws-k">Clicks from Google</span><span class="ws-s">last 3 months</span></span>
+      <span class="ws-row"><span class="ws-k">Kliknięcia z Google</span><span class="ws-s">ostatnie 3 miesiące</span></span>
       <div class="ws-chart">
        <div class="ws-ch-y"><span>150</span><span>100</span><span>50</span><span>0</span></div>
        <div class="ws-ch-p">
         <svg viewBox="0 0 300 140"><path class="ws-ch-g" d="M0 10.5H300M0 53.5H300M0 96.5H300M0 139.5H300"/><path class="ws-ch-a ws-o" data-on="2" d="M0 128L25 127L50 124L75 125L100 118L125 112L150 113L175 100L200 86L225 74L250 58L275 36L300 30V140H0Z"/><path class="ws-ch-l ws-drw" data-on="2" pathLength="1" d="M0 128L25 127L50 124L75 125L100 118L125 112L150 113L175 100L200 86L225 74L250 58L275 36L300 30"/><circle class="ws-ch-d ws-xs" data-on="5" cx="275" cy="36" r="4.5"/></svg>
-        <span class="ws-tip-a"><span class="ws-tip ws-xs" data-on="5"><b>120 clicks</b><small>week 48</small></span></span>
+        <span class="ws-tip-a"><span class="ws-tip ws-xs" data-on="5"><b>120 kliknięć</b><small>tydzień 48</small></span></span>
        </div>
-       <div class="ws-ch-x"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+       <div class="ws-ch-x"><span>wrz</span><span>paź</span><span>lis</span><span>gru</span></div>
       </div>
      </div>
      <div class="ws-pp ws-panel ws-wide">
-      <span class="ws-k">Deployed</span>
+      <span class="ws-k">Wdrożone</span>
       <ul class="ws-chk">
-       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Loading speed</span></li>
-       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Titles, descriptions and headings</span></li>
-       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Sitemap and indexing</span></li>
-       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Structured data</span></li>
+       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Szybkość ładowania</span></li>
+       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Tytuły, opisy i nagłówki</span></li>
+       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Mapa witryny i indeksowanie</span></li>
+       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Dane strukturalne</span></li>
       </ul>
      </div>
     </div>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>An analysis of your website and the phrases customers use to find you</li>
-    <li>Technical fixes: speed, indexing, sitemap</li>
-    <li>Titles, descriptions and headings matched to searches</li>
-    <li>Structured data (schema.org) for your business, services and FAQ</li>
-    <li>Set-up of Google tools, including Search Console</li>
-    <li>A report on what we've done</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Analizę strony i fraz, po których szukają Cię klienci</li>
+    <li>Poprawki techniczne: szybkość, indeksowanie, mapa witryny</li>
+    <li>Tytuły, opisy i nagłówki dopasowane do wyszukiwań</li>
+    <li>Dane strukturalne (schema.org) dla firmy, usług i FAQ</li>
+    <li>Konfigurację narzędzi Google, m.in. Search Console</li>
+    <li>Raport z tego, co zrobiliśmy</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>A website audit and an analysis of your competitors in Google.</li>
-    <li>A list of changes — most important first.</li>
-    <li>Implementing the changes on your website.</li>
-    <li>A report and recommendations for the coming months.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Audyt strony i analiza konkurencji w Google.</li>
+    <li>Lista zmian — od najważniejszych.</li>
+    <li>Wdrożenie zmian na stronie.</li>
+    <li>Raport i rekomendacje na kolejne miesiące.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>Implementation from a few days.</b> Results in Google appear gradually — usually within a few weeks or months, depending on the competition.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">Baśniowa Polana — a website with SEO, and NADZÓR360 with service pages and structured data. <a href="#realizacje">See them in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Wdrożenie od kilku dni.</b> Efekty w wynikach Google pojawiają się stopniowo — zwykle w ciągu kilku tygodni lub miesięcy, zależnie od konkurencji.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Baśniowa Polana — strona z SEO oraz NADZÓR360 z podstronami usług i danymi strukturalnymi. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-tags"><span class="bi-t"><svg class="bi bi-m" style="--c:#458CF5" aria-hidden="true" focusable="false"><use href="#bi-googlesearchconsole"/></svg>Google Search Console</span><span>Schema.org</span><span class="bi-t"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-profilfirmywgoogle"/></svg>Google Business Profile</span></div>
-  <div class="dt-foot"><span class="dt-price">Fixed price: <b>400 PLN</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-tags"><span class="bi-t"><svg class="bi bi-m" style="--c:#458CF5" aria-hidden="true" focusable="false"><use href="#bi-googlesearchconsole"/></svg>Google Search Console</span><span>Schema.org</span><span class="bi-t"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-profilfirmywgoogle"/></svg>Profil Firmy w Google</span></div>
+  <div class="dt-foot"><span class="dt-price">Cena stała: <b>400 zł</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-geo">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · GEO</span>
-  <h2 class="dt-h">GEO — your business <em>in AI answers</em></h2>
-  <p class="dt-lead">More and more people ask ChatGPT or Perplexity about services, or read Google's AI Overview, before clicking on a result. GEO means preparing your website so these tools can easily understand it and cite it as a source. We don't guarantee that AI will recommend you — we increase the chance that it describes you accurately.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · GEO</span>
+  <h2 class="dt-h">GEO — Twoja firma <em>w odpowiedziach AI</em></h2>
+  <p class="dt-lead">Coraz więcej osób pyta o usługi ChatGPT lub Perplexity albo czyta odpowiedź Google AI Overviews, zanim kliknie w wynik. GEO to przygotowanie strony tak, żeby te narzędzia łatwo ją zrozumiały i mogły wskazać jako źródło. Nie gwarantujemy, że AI Cię poleci — zwiększamy szansę, że opisze Cię trafnie.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
-   <span class="ws-demo">Illustrative example</span>
+   <span class="ws-demo">Ilustracja poglądowa</span>
    <div class="ws-sc" data-steps="5" data-ms="1300">
     <div class="ws-main">
      <div class="ws-pp ws-chat">
-      <div class="ws-chat-top"><span class="ws-spark"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.5l5.1-1.9z"/></svg></span><b>AI assistant</b><span class="ws-pill">Web search</span></div>
+      <div class="ws-chat-top"><span class="ws-spark"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.5l5.1-1.9z"/></svg></span><b>Asystent AI</b><span class="ws-pill">Wyszukiwanie w sieci</span></div>
       <div class="ws-chat-b">
-       <p class="ws-me ws-x" data-on="1">Can you recommend a company that installs air conditioning in Katowice? Roughly how much does it cost?</p>
+       <p class="ws-me ws-x" data-on="1">Polecisz firmę, która zamontuje klimatyzację w Katowicach? Ile to mniej więcej kosztuje?</p>
        <div class="ws-stack">
         <span class="ws-typing ws-o" data-on="2" data-off="3"><i></i><i></i><i></i></span>
-        <div class="ws-ai ws-x" data-on="3"><p>One of the companies that install air conditioning in Katowice and the surrounding area is <b>Your Company</b>. Its website lists indicative installation prices, the service area and answers to common questions. <i class="ws-cite">1</i></p></div>
+        <div class="ws-ai ws-x" data-on="3"><p>Jedną z firm, które montują klimatyzację w Katowicach i okolicach, jest <b>Twoja Firma</b>. Na swojej stronie podaje orientacyjne ceny montażu, obszar dojazdu i odpowiedzi na częste pytania. <i class="ws-cite">1</i></p></div>
        </div>
-       <div class="ws-src ws-x" data-on="4"><span class="ws-k">Sources</span><span class="ws-src-i hl"><i class="ws-fav">YC</i><span><b>yourcompany.com</b><small>Pricing and FAQ</small></span><i class="ws-cite">1</i></span><span class="ws-src-i"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:64%"></span></span></div>
+       <div class="ws-src ws-x" data-on="4"><span class="ws-k">Źródła</span><span class="ws-src-i hl"><i class="ws-fav">TF</i><span><b>twojafirma.pl</b><small>Cennik i najczęstsze pytania</small></span><i class="ws-cite">1</i></span><span class="ws-src-i"><i class="ws-fav sk"></i><span class="ws-ln" style="--w:64%"></span></span></div>
       </div>
      </div>
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-code">
-      <span class="ws-code-h"><svg class="ws-i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>yourcompany.com/llms.txt</span></span>
-      <span class="ws-cl ws-x" data-on="1"># Your Company</span>
-      <span class="ws-cl c-m ws-x" data-on="1" style="--d:.15s">&gt; Air conditioning installation and servicing · Katowice area</span>
-      <span class="ws-cl ws-x" data-on="1" style="--d:.3s">- [Pricing](/pricing)</span>
-      <span class="ws-cl ws-x" data-on="1" style="--d:.45s">- [FAQ](/faq)</span>
-      <span class="ws-cl ws-x" data-on="1" style="--d:.6s">- [Contact](/contact)</span>
+      <span class="ws-code-h"><svg class="ws-i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>twojafirma.pl/llms.txt</span></span>
+      <span class="ws-cl ws-x" data-on="1"># Twoja Firma</span>
+      <span class="ws-cl c-m ws-x" data-on="1" style="--d:.15s">&gt; Montaż i serwis klimatyzacji · Katowice i okolice</span>
+      <span class="ws-cl ws-x" data-on="1" style="--d:.3s">- [Cennik](/cennik)</span>
+      <span class="ws-cl ws-x" data-on="1" style="--d:.45s">- [Najczęstsze pytania](/faq)</span>
+      <span class="ws-cl ws-x" data-on="1" style="--d:.6s">- [Kontakt](/kontakt)</span>
      </div>
      <div class="ws-pp ws-code">
-      <span class="ws-code-h"><svg class="ws-i" viewBox="0 0 24 24"><path d="M9 4H7.5A2.5 2.5 0 0 0 5 6.5v3L3.5 12 5 14.5v3A2.5 2.5 0 0 0 7.5 20H9M15 4h1.5A2.5 2.5 0 0 1 19 6.5v3l1.5 2.5-1.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H15"/></svg><span>Structured data · schema.org</span></span>
+      <span class="ws-code-h"><svg class="ws-i" viewBox="0 0 24 24"><path d="M9 4H7.5A2.5 2.5 0 0 0 5 6.5v3L3.5 12 5 14.5v3A2.5 2.5 0 0 0 7.5 20H9M15 4h1.5A2.5 2.5 0 0 1 19 6.5v3l1.5 2.5-1.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H15"/></svg><span>Dane strukturalne · schema.org</span></span>
       <span class="ws-cl ws-x" data-on="2"><b>"@type"</b>: "LocalBusiness",</span>
       <span class="ws-cl ws-x" data-on="2" style="--d:.15s"><b>"areaServed"</b>: "Katowice",</span>
       <span class="ws-cl ws-x" data-on="2" style="--d:.3s"><b>"@type"</b>: "FAQPage"</span>
@@ -2454,63 +2462,63 @@ summary{font-size:16px!important}
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>Structured data (schema.org): business, services, prices and FAQ</li>
-    <li>Clear facts on your website: what you do, where, for how much and for whom</li>
-    <li>An FAQ section answering your customers' questions</li>
-    <li>An llms.txt file — a short site map for AI models</li>
-    <li>Consistent business details on your website and in your Google Business Profile</li>
-    <li>A report: what we've implemented and how to check the results yourself</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Dane strukturalne (schema.org): firma, usługi, ceny i FAQ</li>
+    <li>Jasne fakty na stronie: co robisz, gdzie, za ile i dla kogo</li>
+    <li>Sekcję FAQ z odpowiedziami na pytania Twoich klientów</li>
+    <li>Plik llms.txt — krótką mapę strony dla modeli AI</li>
+    <li>Spójne dane firmy na stronie i w Profilu Firmy w Google</li>
+    <li>Raport: co wdrożyliśmy i jak samodzielnie sprawdzać efekty</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>We check what AI assistants currently say about your industry and your business.</li>
-    <li>We put the facts and content on your website in order.</li>
-    <li>We add structured data, an FAQ and llms.txt.</li>
-    <li>A report and a list of next steps.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Sprawdzamy, co dziś asystenci AI mówią o Twojej branży i firmie.</li>
+    <li>Porządkujemy fakty i treści na stronie.</li>
+    <li>Dodajemy dane strukturalne, FAQ i llms.txt.</li>
+    <li>Raport i lista dalszych kroków.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days.</b> AI assistants update their knowledge at their own pace, so results come gradually and cannot be guaranteed.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">NADZÓR360 — a website with structured data for its services and a clearly described offer. GEO builds on the same foundations. <a href="#realizacje">See it in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni.</b> Asystenci AI aktualizują wiedzę we własnym tempie, dlatego efekty przychodzą stopniowo i nie da się ich zagwarantować.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">NADZÓR360 — strona z danymi strukturalnymi usług i jasno opisaną ofertą. Na tych samych podstawach opiera się GEO. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Price: <b>custom quote</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena: <b>wycena indywidualna</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-gbp">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Google Business Profile</span>
-  <h2 class="dt-h">Google Business Profile — <em>on the map and in results</em></h2>
-  <p class="dt-lead">When someone searches for a service nearby, they often see Maps and business profiles first. We create or tidy up your profile so it's complete, consistent with your website and leads straight to contact.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Profil Firmy w Google</span>
+  <h2 class="dt-h">Profil Firmy w Google — <em>na mapie i w wynikach</em></h2>
+  <p class="dt-lead">Gdy ktoś szuka usługi w okolicy, często najpierw widzi Mapy i profile firm. Zakładamy lub porządkujemy Twój profil tak, żeby był kompletny, spójny ze stroną i prowadził prosto do kontaktu.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="5">
     <div class="ws-main">
      <div class="ws-pp ws-map">
       <svg class="ws-map-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path class="pk" d="M262 18h96v74h-96z"/><path class="wt" d="M-10 214C60 196 98 236 168 222S290 170 410 188V310H-10z"/><path class="rd" d="M-10 120H410M128 -10V310M-10 40L410 92M300 -10L246 310"/><path class="rd s" d="M-10 170H410M60 -10V310M200 -10V180M-10 250L180 230M340 120V310"/></svg>
-      <span class="ws-map-q"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Your Company</span></span>
+      <span class="ws-map-q"><svg class="ws-i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Twoja Firma</span></span>
       <span class="ws-mp" style="left:22%;top:24%"></span><span class="ws-mp" style="left:74%;top:44%"></span><span class="ws-mp" style="left:38%;top:51%"></span><span class="ws-mp" style="left:86%;top:20%"></span>
       <span class="ws-pin" data-on="1"><span class="ws-pulse"></span><svg viewBox="0 0 24 30"><path d="M12 29s-10-8.6-10-16.4a10 10 0 0 1 20 0C22 20.4 12 29 12 29z"/><circle cx="12" cy="12.4" r="4"/></svg></span>
       <div class="ws-place ws-x" data-on="2">
        <div class="ws-place-ph"><span class="ws-img v1"></span><span class="ws-img v2"></span><span class="ws-img v3"></span></div>
-       <b class="ws-place-n">Your Company</b>
-       <span class="ws-s">Air conditioning installation · Katowice</span>
-       <span class="ws-open"><i class="ws-dot"></i><span>Open · Closes 18:00</span></span>
+       <b class="ws-place-n">Twoja Firma</b>
+       <span class="ws-s">Montaż klimatyzacji · Katowice</span>
+       <span class="ws-open"><i class="ws-dot"></i><span>Otwarte · do 18:00</span></span>
        <div class="ws-acts">
-        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9.5 13.5v-2.5h5M12.5 9l2 2-2 2"/></svg></i><small>Directions</small></span>
-        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></i><small>Call</small></span>
-        <span class="ws-act" data-click="3"><i><svg class="ws-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></i><small>Website</small></span>
-        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.5-5 3.5z"/></svg></i><small>Save</small></span>
+        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M9.5 13.5v-2.5h5M12.5 9l2 2-2 2"/></svg></i><small>Trasa</small></span>
+        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></i><small>Zadzwoń</small></span>
+        <span class="ws-act" data-click="3"><i><svg class="ws-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.8 2.6 14.2 0 17M12 3.5c-2.6 2.8-2.6 14.2 0 17"/></svg></i><small>Witryna</small></span>
+        <span class="ws-act"><i><svg class="ws-i" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.5-5 3.5z"/></svg></i><small>Zapisz</small></span>
        </div>
       </div>
-      <div class="ws-toast top gb ws-x" data-on="4"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Website visit</b><small>yourcompany.com</small></span></div>
+      <div class="ws-toast top gb ws-x" data-on="4"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Przejście na stronę</b><small>twojafirma.pl</small></span></div>
      </div>
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-k">Business profile · setup</span>
+      <span class="ws-k">Profil firmy · uzupełnienie</span>
       <span class="ws-segs s5"><i class="ws-seg" data-on="1"></i><i class="ws-seg" data-on="2"></i><i class="ws-seg" data-on="2"></i><i class="ws-seg" data-on="3"></i><i class="ws-seg" data-on="5"></i></span>
       <ul class="ws-chk">
-       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Categories and services</span></li>
-       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Hours and service area</span></li>
-       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Description and photos</span></li>
-       <li class="ws-tli" data-on="3"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Website link and phone</span></li>
-       <li class="ws-tli" data-on="5"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Google verification</span></li>
+       <li class="ws-tli" data-on="1"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Kategorie i usługi</span></li>
+       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Godziny i obszar działania</span></li>
+       <li class="ws-tli" data-on="2"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Opis i zdjęcia</span></li>
+       <li class="ws-tli" data-on="3"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Link do strony i telefon</span></li>
+       <li class="ws-tli" data-on="5"><span class="ws-ring"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span>Weryfikacja w Google</span></li>
       </ul>
      </div>
     </div>
@@ -2518,35 +2526,35 @@ summary{font-size:16px!important}
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>Creating your profile or tidying up an existing one</li>
-    <li>Categories, services, service area and opening hours</li>
-    <li>A business description and photos prepared for the profile</li>
-    <li>Website link, phone number and contact buttons</li>
-    <li>The same business details on your website and in Google</li>
-    <li>Tips on how to ask customers for reviews</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Założenie profilu lub uporządkowanie istniejącego</li>
+    <li>Kategorie, usługi, obszar działania i godziny otwarcia</li>
+    <li>Opis firmy i zdjęcia przygotowane pod profil</li>
+    <li>Link do strony, telefon i przyciski kontaktu</li>
+    <li>Te same dane firmy na stronie i w Google</li>
+    <li>Wskazówki, jak prosić klientów o opinie</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>We check whether a profile exists and who has access to it.</li>
-    <li>We fill in the details, categories, services and photos.</li>
-    <li>We guide you through verifying your profile with Google.</li>
-    <li>We link the profile to your website and check how it looks in Maps.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Sprawdzamy, czy profil istnieje i kto ma do niego dostęp.</li>
+    <li>Uzupełniamy dane, kategorie, usługi i zdjęcia.</li>
+    <li>Prowadzimy Cię przez weryfikację profilu w Google.</li>
+    <li>Łączymy profil ze stroną i sprawdzamy, jak wygląda w Mapach.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days.</b> Profile verification depends on Google and sometimes takes longer — we guide you through it step by step.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">A Google profile works best together with a good website — see the websites we build for service businesses. <a href="#realizacje">See our work</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni.</b> Weryfikacja profilu zależy od Google i czasem trwa dłużej — przeprowadzamy Cię przez nią krok po kroku.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Profil w Google najlepiej działa razem z dobrą stroną — zobacz strony, które tworzymy dla firm usługowych. <a href="#realizacje">Zobacz nasze realizacje</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Price: <b>custom quote</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena: <b>wycena indywidualna</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-logo">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Logo and brand identity</span>
-  <h2 class="dt-h">A logo and identity <em>that tie your brand together</em></h2>
-  <p class="dt-lead">We design the mark, colours and typography so they look good on your website, in the browser tab icon, on business cards and on social media. You get files ready for web and print.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Logo i identyfikacja</span>
+  <h2 class="dt-h">Logo i identyfikacja, <em>które spinają markę</em></h2>
+  <p class="dt-lead">Projektujemy znak, kolory i typografię tak, żeby dobrze wyglądały na stronie, w ikonce przeglądarki, na wizytówce i w social media. Dostajesz pliki gotowe do internetu i do druku.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6">
     <div class="ws-main">
      <div class="ws-pp ws-art">
-      <span class="ws-row"><span class="ws-k">Logo · primary version</span><span class="ws-s">Construction grid</span></span>
+      <span class="ws-row"><span class="ws-k">Logo · wersja główna</span><span class="ws-s">Siatka konstrukcyjna</span></span>
       <div class="ws-art-c">
        <svg class="ws-mark" viewBox="0 0 120 120">
         <g class="ws-guide ws-o" data-on="1"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="22"/><path d="M0 60H120M60 0V120M14 14L106 106M106 14L14 106"/></g>
@@ -2555,52 +2563,52 @@ summary{font-size:16px!important}
         <path class="ws-drw" data-on="2" pathLength="1" d="M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/>
         <g class="ws-mk-f ws-o" data-on="3"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></g>
        </svg>
-       <span class="ws-wm ws-x" data-on="3"><b>Your Brand</b><small>Air conditioning installation and servicing</small></span>
+       <span class="ws-wm ws-x" data-on="3"><b>Twoja Marka</b><small>Montaż i serwis klimatyzacji</small></span>
       </div>
      </div>
     </div>
     <div class="ws-side">
-     <div class="ws-pp ws-panel ws-x" data-on="4"><span class="ws-k">Colours</span><div class="ws-sw"><span><i style="background:var(--a2)"></i><small>Primary</small></span><span><i style="background:var(--a3)"></i><small>Accent</small></span><span><i style="background:var(--ink)"></i><small>Text</small></span><span><i style="background:var(--bg-2)"></i><small>Background</small></span></div></div>
-     <div class="ws-pp ws-panel ws-x" data-on="5"><span class="ws-k">Typography</span><div class="ws-type"><b>Aa</b><span><b>General Sans</b><small>Headings and body text</small></span></div></div>
+     <div class="ws-pp ws-panel ws-x" data-on="4"><span class="ws-k">Kolory</span><div class="ws-sw"><span><i style="background:var(--a2)"></i><small>Główny</small></span><span><i style="background:var(--a3)"></i><small>Akcent</small></span><span><i style="background:var(--ink)"></i><small>Tekst</small></span><span><i style="background:var(--bg-2)"></i><small>Tło</small></span></div></div>
+     <div class="ws-pp ws-panel ws-x" data-on="5"><span class="ws-k">Typografia</span><div class="ws-type"><b>Aa</b><span><b>General Sans</b><small>Nagłówki i tekst</small></span></div></div>
      <div class="ws-apps ws-x" data-on="6">
-      <div class="ws-pp ws-bc"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg><span><b>Your Brand</b><span class="ws-ln" style="--w:80%"></span><span class="ws-ln" style="--w:56%"></span></span></div>
-      <div class="ws-app-r"><span class="ws-tabx"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg><span>Your Brand</span></span><span class="ws-avx"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg></span></div>
+      <div class="ws-pp ws-bc"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg><span><b>Twoja Marka</b><span class="ws-ln" style="--w:80%"></span><span class="ws-ln" style="--w:56%"></span></span></div>
+      <div class="ws-app-r"><span class="ws-tabx"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg><span>Twoja Marka</span></span><span class="ws-avx"><svg class="ws-mm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/><path d="M38 52c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0M38 70c7.3-7.3 14.7-7.3 22 0s14.7 7.3 22 0"/></svg></span></div>
      </div>
     </div>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>Logo concepts to choose from and refinement of the chosen one</li>
-    <li>Logo versions: horizontal, vertical, mark only, light and dark</li>
-    <li>A colour palette and choice of typefaces</li>
-    <li>SVG, PNG and PDF files — for web and print</li>
-    <li>A site icon (favicon) and graphics for social media profiles</li>
-    <li>Brief guidelines for using the logo</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Propozycje znaku do wyboru i dopracowanie wybranej</li>
+    <li>Wersje logo: pozioma, pionowa, sam znak, jasna i ciemna</li>
+    <li>Paletę kolorów i dobór krojów pisma</li>
+    <li>Pliki SVG, PNG i PDF — do internetu i druku</li>
+    <li>Ikonę strony (favicon) i grafiki do profili w social media</li>
+    <li>Krótkie zasady używania znaku</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>A conversation about your brand, customers and style.</li>
-    <li>Logo concepts and a colour palette.</li>
-    <li>Revisions and choice of the final version.</li>
-    <li>Handover of files and usage guidelines.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Rozmowa o marce, klientach i stylu.</li>
+    <li>Propozycje znaku i palety kolorów.</li>
+    <li>Poprawki i wybór wersji finalnej.</li>
+    <li>Przekazanie plików i zasad użycia.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days</b> — depending on the number of concepts and rounds of revisions.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">We design the identity together with the website so everything is consistent — from the logo to the button colours. <a href="#realizacje">See our work</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni</b> — zależnie od liczby propozycji i rund poprawek.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Identyfikację projektujemy razem ze stroną, żeby wszystko było spójne — od logo po kolory przycisków. <a href="#realizacje">Zobacz nasze realizacje</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Logo <b>100 PLN</b> · branding <b>400 PLN</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Logo <b>100 zł</b> · branding <b>400 zł</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-jezyki">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Language versions</span>
-  <h2 class="dt-h">Language versions for <em>customers from other countries</em></h2>
-  <p class="dt-lead">We add new languages so that each has its own URLs, correct tags for Google and a switcher in the menu. A customer from Germany or Ukraine sees the website in their own language straight away.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Wersje językowe</span>
+  <h2 class="dt-h">Wersje językowe dla <em>klientów z innych krajów</em></h2>
+  <p class="dt-lead">Dodajemy kolejne języki tak, żeby każdy miał własne adresy, poprawne oznaczenia dla Google i przełącznik w menu. Klient z Niemiec czy z Ukrainy od razu widzi stronę w swoim języku.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6" data-ms="1250">
     <div class="ws-main">
      <div class="ws-pp ws-br">
-      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="ws-stack"><span class="ws-o" data-on="0" data-off="2">yourcompany.com/pl/</span><span class="ws-o" data-on="2" data-off="4">yourcompany.com/en/</span><span class="ws-o" data-on="4" data-off="6">yourcompany.com/de/</span><span class="ws-o" data-on="6">yourcompany.com/ua/</span></span></span></div>
+      <div class="ws-br-top"><span class="ws-dots"><i></i><i></i><i></i></span><span class="ws-url"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="ws-stack"><span class="ws-o" data-on="0" data-off="2">twojafirma.pl/pl/</span><span class="ws-o" data-on="2" data-off="4">twojafirma.pl/en/</span><span class="ws-o" data-on="4" data-off="6">twojafirma.pl/de/</span><span class="ws-o" data-on="6">twojafirma.pl/ua/</span></span></span></div>
       <div class="ws-br-b ws-lp">
-       <div class="ws-lp-nav"><span class="ws-logo"><i></i><span>Your Company</span></span><span class="ws-lgs"><span class="ws-lg" data-on="0" data-off="2">PL</span><span class="ws-lg" data-on="2" data-off="4" data-click="1">EN</span><span class="ws-lg" data-on="4" data-off="6" data-click="3">DE</span><span class="ws-lg" data-on="6" data-click="5">UA</span></span></div>
+       <div class="ws-lp-nav"><span class="ws-logo"><i></i><span>Twoja Firma</span></span><span class="ws-lgs"><span class="ws-lg" data-on="0" data-off="2">PL</span><span class="ws-lg" data-on="2" data-off="4" data-click="1">EN</span><span class="ws-lg" data-on="4" data-off="6" data-click="3">DE</span><span class="ws-lg" data-on="6" data-click="5">UA</span></span></div>
        <div class="ws-lp-hero">
         <div>
          <svg class="ws-lh" viewBox="0 0 300 64"><g class="ws-o" data-on="0" data-off="2"><text x="0" y="24">Nowoczesna strona</text><text x="0" y="52">Twojej firmy</text></g><g class="ws-o" data-on="2" data-off="4"><text x="0" y="24">A modern website</text><text x="0" y="52">for your business</text></g><g class="ws-o" data-on="4" data-off="6"><text x="0" y="24">Eine moderne Website</text><text x="0" y="52">für Ihre Firma</text></g><g class="ws-o" data-on="6"><text x="0" y="24">Сучасний сайт</text><text x="0" y="52">вашої компанії</text></g></svg>
@@ -2615,118 +2623,118 @@ summary{font-size:16px!important}
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-panel">
-      <span class="ws-row"><span class="ws-k">Google shows</span><span class="ws-pill ok">hreflang</span></span>
+      <span class="ws-row"><span class="ws-k">Google pokazuje</span><span class="ws-pill ok">hreflang</span></span>
       <div class="ws-gl">
-       <span class="ws-glr" data-on="0" data-off="2"><span>Poland</span><code>/pl/</code></span>
-       <span class="ws-glr" data-on="2" data-off="4"><span>Other countries</span><code>/en/</code></span>
-       <span class="ws-glr" data-on="4" data-off="6"><span>Germany and Austria</span><code>/de/</code></span>
-       <span class="ws-glr" data-on="6"><span>Ukraine</span><code>/ua/</code></span>
+       <span class="ws-glr" data-on="0" data-off="2"><span>Polska</span><code>/pl/</code></span>
+       <span class="ws-glr" data-on="2" data-off="4"><span>Pozostałe kraje</span><code>/en/</code></span>
+       <span class="ws-glr" data-on="4" data-off="6"><span>Niemcy i Austria</span><code>/de/</code></span>
+       <span class="ws-glr" data-on="6"><span>Ukraina</span><code>/ua/</code></span>
       </div>
-      <span class="ws-s ws-tree-f">Each version has its own URLs, titles and descriptions.</span>
+      <span class="ws-s ws-tree-f">Każda wersja ma własne adresy, tytuły i opisy.</span>
      </div>
     </div>
     <span class="ws-cur"><span class="ws-cur-i" data-on="1"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.3-3.3 6.3z"/></svg></span></span>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>Separate URLs for each language, e.g. /en/ and /de/</li>
-    <li>hreflang tags that help Google show the right version</li>
-    <li>A language switcher in the menu</li>
-    <li>Titles and descriptions optimised for search in each language</li>
-    <li>The same look and layout across all versions</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Osobne adresy dla każdego języka, np. /en/ i /de/</li>
+    <li>Oznaczenia hreflang, dzięki którym Google pokazuje właściwą wersję</li>
+    <li>Przełącznik języków w menu</li>
+    <li>Tytuły i opisy pod wyszukiwanie w danym języku</li>
+    <li>Ten sam wygląd i układ we wszystkich wersjach</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>We agree the languages and the scope of content.</li>
-    <li>Translations: yours, or prepared as part of the quote.</li>
-    <li>Implementing the versions, URLs and hreflang.</li>
-    <li>Checking every version on phone and computer.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Ustalamy języki i zakres treści.</li>
+    <li>Tłumaczenia: Twoje albo przygotowane w ramach wyceny.</li>
+    <li>Wdrożenie wersji, adresów i hreflang.</li>
+    <li>Sprawdzenie każdej wersji na telefonie i komputerze.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days</b> per version — depending on the amount of content.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">New Hope Church and EUCF 2026 — multilingual websites, plus Agata's Finca Service in three languages. <a href="#realizacje">See them in our portfolio</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni</b> na każdą wersję — zależnie od ilości treści.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">New Hope Church i EUCF 2026 — strony wielojęzyczne, a także Agata's Finca Service w trzech językach. <a href="#realizacje">Zobacz w naszych realizacjach</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Price: <b>custom quote</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena: <b>wycena indywidualna</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-platnosci">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Online payments</span>
-  <h2 class="dt-h">Online payments: <em>BLIK and card</em></h2>
-  <p class="dt-lead">Customers pay straight away — in your shop, when booking or when ordering a service. We connect the payment provider of your choice, e.g. Przelewy24 or Stripe, and set up confirmations for you and your customer.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Płatności online</span>
+  <h2 class="dt-h">Płatności online: <em>BLIK i karta</em></h2>
+  <p class="dt-lead">Klient płaci od razu — w sklepie, przy rezerwacji albo zamówieniu usługi. Podłączamy wybranego operatora płatności, np. Przelewy24 lub Stripe, i ustawiamy potwierdzenia dla Ciebie i dla klienta.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="6">
     <div class="ws-main">
      <div class="ws-pp ws-co">
-      <span class="ws-row"><span class="ws-co-h"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure payment</span></span><span class="ws-s">Order 1043</span></span>
+      <span class="ws-row"><span class="ws-co-h"><svg class="ws-i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Bezpieczna płatność</span></span><span class="ws-s">Zamówienie 1043</span></span>
       <div class="ws-sum">
-       <span class="ws-row"><span>City backpack</span><span>249.00 PLN</span></span>
-       <span class="ws-row ws-s"><span>Delivery</span><span>14.99 PLN</span></span>
-       <span class="ws-row tot"><span>Amount due</span><span>263.99 PLN</span></span>
+       <span class="ws-row"><span>Plecak miejski</span><span>249,00 zł</span></span>
+       <span class="ws-row ws-s"><span>Dostawa</span><span>14,99 zł</span></span>
+       <span class="ws-row tot"><span>Do zapłaty</span><span>263,99 zł</span></span>
       </div>
       <div class="ws-pm">
        <span class="ws-pmr" data-on="2" data-click="1"><i class="ws-rad"></i><span>BLIK</span><span class="ws-pm-l">BLIK</span></span>
-       <span class="ws-pmr"><i class="ws-rad"></i><span>Payment card</span><span class="ws-pm-c"><i></i><i></i></span></span>
-       <span class="ws-pmr n-xs"><i class="ws-rad"></i><span>Instant transfer</span></span>
+       <span class="ws-pmr"><i class="ws-rad"></i><span>Karta płatnicza</span><span class="ws-pm-c"><i></i><i></i></span></span>
+       <span class="ws-pmr n-xs"><i class="ws-rad"></i><span>Szybki przelew</span></span>
       </div>
       <div class="ws-code6"><span><b class="ws-xs" data-on="2">4</b></span><span><b class="ws-xs" data-on="2" style="--d:.15s">8</b></span><span><b class="ws-xs" data-on="2" style="--d:.3s">2</b></span><span><b class="ws-xs" data-on="3">9</b></span><span><b class="ws-xs" data-on="3" style="--d:.15s">1</b></span><span><b class="ws-xs" data-on="3" style="--d:.3s">6</b></span></div>
-      <span class="ws-stack ws-pay"><span class="ws-b full lg ws-o" data-on="0" data-off="5" data-click="4">Pay 263.99 PLN</span><span class="ws-b full lg gh ws-o" data-on="5" data-off="6"><i class="ws-spin"></i>Confirm in your banking app</span><span class="ws-b full lg ok ws-o" data-on="6"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payment received</span></span>
+      <span class="ws-stack ws-pay"><span class="ws-b full lg ws-o" data-on="0" data-off="5" data-click="4">Zapłać 263,99 zł</span><span class="ws-b full lg gh ws-o" data-on="5" data-off="6"><i class="ws-spin"></i>Potwierdź w aplikacji banku</span><span class="ws-b full lg ok ws-o" data-on="6"><svg class="ws-i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Płatność przyjęta</span></span>
      </div>
     </div>
     <div class="ws-side">
      <div class="ws-ph ws-x ws-wide" data-on="5"><div class="ws-ph-s ws-bank">
-      <span class="ws-k">Banking app</span>
-      <b class="ws-bank-t">Confirm BLIK payment</b>
-      <span class="ws-bank-a">263.99 PLN</span>
-      <span class="ws-s">Your Shop · yourshop.com</span>
-      <span class="ws-stack"><span class="ws-btns ws-o" data-on="0" data-off="6"><span class="ws-b gh">Decline</span><span class="ws-b">Approve</span></span><span class="ws-okl ws-o" data-on="6"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Approved</span></span></span>
+      <span class="ws-k">Aplikacja banku</span>
+      <b class="ws-bank-t">Potwierdź płatność BLIK</b>
+      <span class="ws-bank-a">263,99 zł</span>
+      <span class="ws-s">Twój Sklep · twojsklep.pl</span>
+      <span class="ws-stack"><span class="ws-btns ws-o" data-on="0" data-off="6"><span class="ws-b gh">Odrzuć</span><span class="ws-b">Zatwierdź</span></span><span class="ws-okl ws-o" data-on="6"><span class="ws-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Zatwierdzono</span></span></span>
      </div></div>
-     <div class="ws-pp ws-panel ws-note2 ws-x" data-on="6"><span class="ws-row"><span class="ws-k">Dashboard · Payments</span><span class="ws-pill ok">Paid</span></span><span class="ws-note2-t"><b>New payment · 263.99 PLN</b><small>Order 1043 · BLIK · just now</small></span></div>
+     <div class="ws-pp ws-panel ws-note2 ws-x" data-on="6"><span class="ws-row"><span class="ws-k">Panel · Płatności</span><span class="ws-pill ok">Opłacone</span></span><span class="ws-note2-t"><b>Nowa płatność · 263,99 zł</b><small>Zamówienie 1043 · BLIK · przed chwilą</small></span></div>
     </div>
     <span class="ws-cur"><span class="ws-cur-i" data-on="1"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.3-3.3 6.3z"/></svg></span></span>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>BLIK, payment cards and instant transfers — depending on the provider</li>
-    <li>Connecting the provider to your shop or order form</li>
-    <li>Automatic email confirmations for your customer and for you</li>
-    <li>Payment status visible on every order</li>
-    <li>Test transactions before launch</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>BLIK, karty płatnicze i szybkie przelewy — zależnie od operatora</li>
+    <li>Podłączenie operatora do sklepu lub formularza zamówienia</li>
+    <li>Automatyczne potwierdzenia e-mail dla klienta i dla Ciebie</li>
+    <li>Status płatności widoczny przy każdym zamówieniu</li>
+    <li>Transakcje testowe przed uruchomieniem</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>Choosing the provider and payment methods.</li>
-    <li>Creating or connecting your account — you complete the business verification with the provider yourself.</li>
-    <li>Integration with your shop or order form.</li>
-    <li>Test transactions and launch.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Wybór operatora i metod płatności.</li>
+    <li>Założenie lub podłączenie konta — weryfikację firmy u operatora przechodzisz Ty.</li>
+    <li>Integracja ze sklepem lub formularzem zamówienia.</li>
+    <li>Transakcje testowe i uruchomienie.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>From a few days.</b> Activating your account with the payment provider depends on its verification of your business.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">We add payments to shops and order forms on the websites we build. <a href="#realizacje">See our work</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Od kilku dni.</b> Aktywacja konta u operatora płatności zależy od weryfikacji Twojej firmy po jego stronie.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Płatności dodajemy do sklepów i formularzy zamówień na stronach, które tworzymy. <a href="#realizacje">Zobacz nasze realizacje</a></p></div>
   </div>
-  <div class="dt-foot"><span class="dt-price">Fixed price: <b>200 PLN</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-foot"><span class="dt-price">Cena stała: <b>200 zł</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 
  <template id="dt-ws-opieka">
-  <span class="dt-crumb-src" hidden>Websites &amp; SEO · Website care</span>
-  <h2 class="dt-h">Website care — <em>peace of mind after launch</em></h2>
-  <p class="dt-lead">A website needs updates, backups and small changes. We take care of all that on a fixed monthly plan, and you simply message us when you want something changed.</p>
+  <span class="dt-crumb-src" hidden>Strony i SEO · Opieka nad stroną</span>
+  <h2 class="dt-h">Opieka nad stroną — <em>spokój po publikacji</em></h2>
+  <p class="dt-lead">Strona wymaga aktualizacji, kopii zapasowych i drobnych zmian. Bierzemy to na siebie w stałym abonamencie, a Ty piszesz do nas, gdy chcesz coś zmienić.</p>
   <div class="dt-stage ws-stage" aria-hidden="true">
    <div class="ws-sc" data-steps="5" data-ms="1300">
     <div class="ws-main">
      <div class="ws-pp ws-app">
       <div class="ws-app-nav"><span class="is-act"><svg class="ws-i" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 8.1-7 9.8-4-1.7-7-5.4-7-9.8V6z"/></svg></span><span><svg class="ws-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/></svg></span><span><svg class="ws-i" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></span><span><svg class="ws-i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span></div>
       <div class="ws-app-m">
-       <div class="ws-app-top"><span class="ws-crumbs">Care / <b>yourcompany.com</b></span><span class="ws-pill ok"><i class="ws-dot"></i>Online</span></div>
+       <div class="ws-app-top"><span class="ws-crumbs">Opieka / <b>twojafirma.pl</b></span><span class="ws-pill ok"><i class="ws-dot"></i>Online</span></div>
        <div class="ws-kpis">
-        <div class="ws-kpi"><span class="ws-s">Uptime · 30 days</span><span class="ws-bars" data-on="1"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i></span></div>
-        <div class="ws-kpi"><span class="ws-s">Backup</span><b>Today, 03:00</b><span class="ws-pill ok">OK</span></div>
-        <div class="ws-kpi n-xs"><span class="ws-s">SSL certificate</span><b>Valid</b><span class="ws-pill ok">OK</span></div>
+        <div class="ws-kpi"><span class="ws-s">Dostępność · 30 dni</span><span class="ws-bars" data-on="1"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i><i style="--k:28"></i><i style="--k:29"></i></span></div>
+        <div class="ws-kpi"><span class="ws-s">Kopia zapasowa</span><b>Dziś, 03:00</b><span class="ws-pill ok">OK</span></div>
+        <div class="ws-kpi n-xs"><span class="ws-s">Certyfikat SSL</span><b>Ważny</b><span class="ws-pill ok">OK</span></div>
        </div>
        <div class="ws-tb">
-        <div class="ws-tb-h c3"><span>Date</span><span>Task</span><span>Status</span></div>
+        <div class="ws-tb-h c3"><span>Data</span><span>Zadanie</span><span>Status</span></div>
         <div class="ws-tb-clip"><div class="ws-tb-rows" data-on="3">
-         <div class="ws-tr c3 hl"><span>4 Dec</span><span>New photos in the gallery</span><span class="ws-stack"><i class="ws-pill nw ws-o" data-on="0" data-off="4">In progress</i><i class="ws-pill ok ws-o" data-on="4">Done</i></span></div>
-         <div class="ws-tr c3"><span>3 Dec</span><span>Plugin updates</span><span><i class="ws-pill ok">Done</i></span></div>
-         <div class="ws-tr c3"><span>1 Dec</span><span>Backup</span><span><i class="ws-pill ok">Done</i></span></div>
-         <div class="ws-tr c3"><span>28 Nov</span><span>Price list update</span><span><i class="ws-pill ok">Done</i></span></div>
+         <div class="ws-tr c3 hl"><span>4 gru</span><span>Nowe zdjęcia w galerii</span><span class="ws-stack"><i class="ws-pill nw ws-o" data-on="0" data-off="4">W toku</i><i class="ws-pill ok ws-o" data-on="4">Gotowe</i></span></div>
+         <div class="ws-tr c3"><span>3 gru</span><span>Aktualizacja wtyczek</span><span><i class="ws-pill ok">Gotowe</i></span></div>
+         <div class="ws-tr c3"><span>1 gru</span><span>Kopia zapasowa</span><span><i class="ws-pill ok">Gotowe</i></span></div>
+         <div class="ws-tr c3"><span>28 lis</span><span>Zmiana cennika</span><span><i class="ws-pill ok">Gotowe</i></span></div>
         </div></div>
        </div>
       </div>
@@ -2734,140 +2742,140 @@ summary{font-size:16px!important}
     </div>
     <div class="ws-side">
      <div class="ws-pp ws-chat">
-      <div class="ws-chat-top"><span class="ws-spark"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/></svg></span><b>WhatsApp · website care</b></div>
+      <div class="ws-chat-top"><span class="ws-spark"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/></svg></span><b>WhatsApp · opieka</b></div>
       <div class="ws-chat-b sm">
-       <p class="ws-me ws-x" data-on="2">Hello, could you add some new photos to the gallery?</p>
-       <p class="ws-them ws-x" data-on="3">Of course, we're on it.</p>
-       <p class="ws-them ws-x" data-on="5">Done — the new photos are now on the website.</p>
+       <p class="ws-me ws-x" data-on="2">Dzień dobry, możecie dodać nowe zdjęcia do galerii?</p>
+       <p class="ws-them ws-x" data-on="3">Jasne, już się tym zajmujemy.</p>
+       <p class="ws-them ws-x" data-on="5">Gotowe — nowe zdjęcia są już na stronie.</p>
       </div>
      </div>
     </div>
    </div>
   </div>
   <div class="dt-grid">
-   <div class="dt-card"><h4>What you get</h4><ul class="dt-list">
-    <li>Software and plugin updates</li>
-    <li>Regular backups</li>
-    <li>Monitoring of the website and its SSL certificate</li>
-    <li>Small changes within the plan: copy, photos, prices</li>
-    <li>Quick contact via WhatsApp</li>
+   <div class="dt-card"><h4>Co dostajesz</h4><ul class="dt-list">
+    <li>Aktualizacje systemu i dodatków</li>
+    <li>Regularne kopie zapasowe</li>
+    <li>Monitoring działania strony i certyfikatu SSL</li>
+    <li>Drobne zmiany w ramach planu: teksty, zdjęcia, ceny</li>
+    <li>Szybki kontakt na WhatsApp</li>
    </ul></div>
-   <div class="dt-card"><h4>How we work</h4><ol class="dt-steps">
-    <li>We take over your website and check its condition.</li>
-    <li>We set up backups and monitoring.</li>
-    <li>You send changes via WhatsApp — we make them within your plan.</li>
-    <li>As your offer grows, we develop the website together with you.</li>
+   <div class="dt-card"><h4>Jak pracujemy</h4><ol class="dt-steps">
+    <li>Przejmujemy stronę i sprawdzamy jej stan.</li>
+    <li>Ustawiamy kopie zapasowe i monitoring.</li>
+    <li>Zmiany zgłaszasz na WhatsApp — wprowadzamy je w ramach planu.</li>
+    <li>Gdy oferta rośnie, rozwijamy stronę razem z Tobą.</li>
    </ol></div>
-   <div class="dt-card"><h4>Turnaround time</h4><p class="ws-dt-p"><b>We start straight away</b> once the website goes live — on a fixed monthly plan.</p></div>
-   <div class="dt-card"><h4>Example</h4><p class="ws-dt-p">We keep developing the websites in our portfolio after launch too — with new content, sections and versions. <a href="#realizacje">See our work</a></p></div>
+   <div class="dt-card"><h4>Czas realizacji</h4><p class="ws-dt-p"><b>Startujemy od razu</b> po uruchomieniu strony — w stałym abonamencie miesięcznym.</p></div>
+   <div class="dt-card"><h4>Przykład</h4><p class="ws-dt-p">Strony z naszego portfolio rozwijamy także po publikacji — o nowe treści, sekcje i wersje. <a href="#realizacje">Zobacz nasze realizacje</a></p></div>
   </div>
-  <div class="dt-tags"><span>Ongoing SEO from 690 PLN / mo</span></div>
-  <div class="dt-foot"><span class="dt-price">Price: <b>custom quote</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Order <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">See pricing</a></div></div>
+  <div class="dt-tags"><span>Opieka SEO od 690 zł / mies.</span></div>
+  <div class="dt-foot"><span class="dt-price">Cena: <b>wycena indywidualna</b></span><div class="ws-dt-cta"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Zamów <span class="arr">→</span></a><a class="btn btn-line" href="/pricing/#strony">Zobacz cennik</a></div></div>
  </template>
 </section>
 
 <section class="work-sec" id="realizacje">
   <div class="wrap sec-head row">
-    <div data-reveal><span class="eyebrow">Portfolio</span><h2 class="h2">Selected <em>work</em></h2><p class="lead">Websites, shops and apps we have built — from a one-page website to a full launch with SEO.</p><p class="rail-hint">← swipe to see more →</p></div>
-    <div class="rail-ctl" data-reveal style="--i:1"><span class="rail-count">18 projects</span><button class="rbtn" type="button" data-rail="prev" aria-label="Previous projects">←</button><button class="rbtn" type="button" data-rail="next" aria-label="Next projects">→</button></div>
+    <div data-reveal><span class="eyebrow">Portfolio</span><h2 class="h2">Wybrane <em>realizacje</em></h2><p class="lead">Strony, sklepy i aplikacje, które stworzyliśmy — od strony wizytówki po pełne wdrożenie z SEO.</p><p class="rail-hint">← przesuń palcem, aby zobaczyć więcej →</p></div>
+    <div class="rail-ctl" data-reveal style="--i:1"><span class="rail-count">18 projektów</span><button class="rbtn" type="button" data-rail="prev" aria-label="Poprzednie realizacje">←</button><button class="rbtn" type="button" data-rail="next" aria-label="Następne realizacje">→</button></div>
   </div>
   <div class="rail" id="workRail">
       <article class="w-card">
-        <a class="w-frame" href="https://eucf.info" target="_blank" rel="noopener" aria-label="EUCF 2026 — Website for an international Christian forum in Brussels (EN/UA) — programme, speakers and online participant registration." title="EUCF 2026 — Website for an international Christian forum in Brussels (EN/UA) — programme, speakers and online participant registration."><span class="w-img"><img src="/shots/eucf.jpg" alt="EUCF — European-Ukrainian Christian Forum — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>EUCF 2026</h3><span>Event website</span></div>
+        <a class="w-frame" href="https://eucf.info" target="_blank" rel="noopener" aria-label="EUCF 2026 — Strona międzynarodowego forum chrześcijańskiego w Brukseli (EN/UA) — program, prelegenci i rejestracja uczestników online." title="EUCF 2026 — Strona międzynarodowego forum chrześcijańskiego w Brukseli (EN/UA) — program, prelegenci i rejestracja uczestników online."><span class="w-img"><img src="/shots/eucf.jpg" alt="EUCF — European-Ukrainian Christian Forum — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>EUCF 2026</h3><span>Strona wydarzenia</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://newhope77.github.io/new-hope-church/?lang=pl" target="_blank" rel="noopener" aria-label="New Hope Church — Website for a Christian community in Bielsko-Biała — multilingual (UA/PL/EN), with a countdown to the service and social media integration." title="New Hope Church — Website for a Christian community in Bielsko-Biała — multilingual (UA/PL/EN), with a countdown to the service and social media integration."><span class="w-img"><img src="/shots/new-hope-church.jpg" alt="New Hope Church — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>New Hope Church</h3><span>Website · multilingual</span></div>
+        <a class="w-frame" href="https://newhope77.github.io/new-hope-church/?lang=pl" target="_blank" rel="noopener" aria-label="New Hope Church — Strona wspólnoty chrześcijańskiej w Bielsku-Białej — wielojęzyczna (UA/PL/EN), z licznikiem do nabożeństwa i integracją z social media." title="New Hope Church — Strona wspólnoty chrześcijańskiej w Bielsku-Białej — wielojęzyczna (UA/PL/EN), z licznikiem do nabożeństwa i integracją z social media."><span class="w-img"><img src="/shots/new-hope-church.jpg" alt="New Hope Church — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>New Hope Church</h3><span>Strona · wielojęzyczna</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://newhope77.github.io/ekomasz2-sklep/" target="_blank" rel="noopener" aria-label="EKOMASZ2 — electric bikes — Online shop for electric bikes — catalogue, cart and checkout, modern design with dark mode." title="EKOMASZ2 — electric bikes — Online shop for electric bikes — catalogue, cart and checkout, modern design with dark mode."><span class="w-img"><img src="/shots/rowery.jpg" alt="EKOMASZ2 — electric bike shop — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>EKOMASZ2 — electric bikes</h3><span>Online shop</span></div>
+        <a class="w-frame" href="https://newhope77.github.io/ekomasz2-sklep/" target="_blank" rel="noopener" aria-label="EKOMASZ2 — rowery elektryczne — Sklep internetowy z rowerami elektrycznymi — katalog, koszyk i checkout, nowoczesny design z trybem ciemnym." title="EKOMASZ2 — rowery elektryczne — Sklep internetowy z rowerami elektrycznymi — katalog, koszyk i checkout, nowoczesny design z trybem ciemnym."><span class="w-img"><img src="/shots/rowery.jpg" alt="EKOMASZ2 — sklep z rowerami elektrycznymi — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>EKOMASZ2 — rowery elektryczne</h3><span>Sklep internetowy</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://zlotaraczkabielsko24.pl" target="_blank" rel="noopener" aria-label="Złota Rączka Bielsko-Biała — Website for a handyman service — small home repairs, plumbing and electrics 24/7, with quick contact by phone and WhatsApp." title="Złota Rączka Bielsko-Biała — Website for a handyman service — small home repairs, plumbing and electrics 24/7, with quick contact by phone and WhatsApp."><span class="w-img"><img src="/shots/zlota-raczka.jpg" alt="Złota Rączka Bielsko-Biała — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <a class="w-frame" href="https://zlotaraczkabielsko24.pl" target="_blank" rel="noopener" aria-label="Złota Rączka Bielsko-Biała — Strona „złotej rączki” — drobne naprawy domowe, hydraulika i elektryka 24/7, z szybkim kontaktem telefonicznym i na WhatsApp." title="Złota Rączka Bielsko-Biała — Strona „złotej rączki” — drobne naprawy domowe, hydraulika i elektryka 24/7, z szybkim kontaktem telefonicznym i na WhatsApp."><span class="w-img"><img src="/shots/zlota-raczka.jpg" alt="Złota rączka Bielsko-Biała — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
         <div class="w-cap"><h3>Złota Rączka Bielsko-Biała</h3><span>Landing page</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://nadzor360.com.pl" target="_blank" rel="noopener" aria-label="NADZÓR360 — Online construction advice with payments — the client sends photos of a defect and a specialist replies. Website with a price list, a form and online payment (PayU)." title="NADZÓR360 — Online construction advice with payments — the client sends photos of a defect and a specialist replies. Website with a price list, a form and online payment (PayU)."><span class="w-img"><img src="/shots/nadzor360.jpg" alt="NADZÓR360 — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>NADZÓR360</h3><span>Website + online service</span></div>
+        <a class="w-frame" href="https://nadzor360.com.pl" target="_blank" rel="noopener" aria-label="NADZÓR360 — Doradztwo budowlane online z płatnościami — klient wysyła zdjęcia usterki, a specjalista odpowiada. Strona z cennikiem, formularzem i płatnością online (PayU)." title="NADZÓR360 — Doradztwo budowlane online z płatnościami — klient wysyła zdjęcia usterki, a specjalista odpowiada. Strona z cennikiem, formularzem i płatnością online (PayU)."><span class="w-img"><img src="/shots/nadzor360.jpg" alt="NADZÓR360 — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>NADZÓR360</h3><span>Strona + usługa online</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://basniowapolana.pl" target="_blank" rel="noopener" aria-label="Baśniowa Polana — Business website for a Collie kennel, with SEO setup and preparation for Google." title="Baśniowa Polana — Business website for a Collie kennel, with SEO setup and preparation for Google."><span class="w-img"><img src="/shots/basniowa.jpg" alt="Baśniowa Polana — website preview" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>Baśniowa Polana</h3><span>Website + SEO</span></div>
+        <a class="w-frame" href="https://basniowapolana.pl" target="_blank" rel="noopener" aria-label="Baśniowa Polana — Strona wizytówka hodowli Collie z konfiguracją SEO i przygotowaniem do Google." title="Baśniowa Polana — Strona wizytówka hodowli Collie z konfiguracją SEO i przygotowaniem do Google."><span class="w-img"><img src="/shots/basniowa.jpg" alt="Baśniowa Polana — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>Baśniowa Polana</h3><span>Strona + SEO</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://krisboatszegrze.pl" target="_blank" rel="noopener" aria-label="Kris Boats Zegrze — Website for boat and jet ski rental on the Zegrze Reservoir — offer, prices and quick contact." title="Kris Boats Zegrze — Website for boat and jet ski rental on the Zegrze Reservoir — offer, prices and quick contact."><span class="w-img"><img src="/shots/kris.jpg" alt="Kris Boats Zegrze — website preview" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <a class="w-frame" href="https://krisboatszegrze.pl" target="_blank" rel="noopener" aria-label="Kris Boats Zegrze — Strona wynajmu łodzi i skuterów wodnych na Zalewie Zegrzyńskim — oferta, cennik i szybki kontakt." title="Kris Boats Zegrze — Strona wynajmu łodzi i skuterów wodnych na Zalewie Zegrzyńskim — oferta, cennik i szybki kontakt."><span class="w-img"><img src="/shots/kris.jpg" alt="Kris Boats Zegrze — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
         <div class="w-cap"><h3>Kris Boats Zegrze</h3><span>Landing page</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://pomoc-drogowa-fenix.pl" target="_blank" rel="noopener" aria-label="Fenix — Roadside assistance — One-page landing for towing and roadside assistance services, with quick contact." title="Fenix — Roadside assistance — One-page landing for towing and roadside assistance services, with quick contact."><span class="w-img"><img src="/shots/fenix.jpg" alt="Fenix — Roadside assistance — website preview" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>Fenix — Roadside assistance</h3><span>Landing page</span></div>
+        <a class="w-frame" href="https://pomoc-drogowa-fenix.pl" target="_blank" rel="noopener" aria-label="Fenix — Pomoc drogowa — Jednostronicowy landing dla usług lawety i pomocy drogowej z szybkim kontaktem." title="Fenix — Pomoc drogowa — Jednostronicowy landing dla usług lawety i pomocy drogowej z szybkim kontaktem."><span class="w-img"><img src="/shots/fenix.jpg" alt="Fenix — Pomoc drogowa — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>Fenix — Pomoc drogowa</h3><span>Landing page</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://climsystem.pl" target="_blank" rel="noopener" aria-label="Clim System — Website for a company installing air conditioning, heat pumps and heat recovery ventilation — services, pricing and a contact form." title="Clim System — Website for a company installing air conditioning, heat pumps and heat recovery ventilation — services, pricing and a contact form."><span class="w-img"><img src="/shots/clim.jpg" alt="Clim System — website preview" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>Clim System</h3><span>Website + launch</span></div>
+        <a class="w-frame" href="https://climsystem.pl" target="_blank" rel="noopener" aria-label="Clim System — Strona firmy montującej klimatyzację, pompy ciepła i rekuperację — oferta, cennik i formularz kontaktowy." title="Clim System — Strona firmy montującej klimatyzację, pompy ciepła i rekuperację — oferta, cennik i formularz kontaktowy."><span class="w-img"><img src="/shots/clim.jpg" alt="Clim System — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>Clim System</h3><span>Strona + wdrożenie</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://ecoheatab.pl" target="_blank" rel="noopener" aria-label="EcoHeat — Website for a heat pump installation company — packages including the unit, services, completed projects and a quote request form." title="EcoHeat — Website for a heat pump installation company — packages including the unit, services, completed projects and a quote request form."><span class="w-img"><img src="/shots/ecoheat.jpg" alt="EcoHeat — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>EcoHeat</h3><span>Heat pumps · installation</span></div>
+        <a class="w-frame" href="https://ecoheatab.pl" target="_blank" rel="noopener" aria-label="EcoHeat — Strona firmy montującej pompy ciepła — pakiety z urządzeniem, oferta, realizacje i formularz o wycenę." title="EcoHeat — Strona firmy montującej pompy ciepła — pakiety z urządzeniem, oferta, realizacje i formularz o wycenę."><span class="w-img"><img src="/shots/ecoheat.jpg" alt="EcoHeat — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>EcoHeat</h3><span>Pompy ciepła · montaż</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://znosimy.com.pl" target="_blank" rel="noopener" aria-label="Znosimy — Multi-page website for a removals and transport company — services, pricing, online quote and a contact form." title="Znosimy — Multi-page website for a removals and transport company — services, pricing, online quote and a contact form."><span class="w-img"><img src="/shots/znosimy.jpg" alt="Znosimy — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>Znosimy</h3><span>Removals · Warsaw</span></div>
+        <a class="w-frame" href="https://znosimy.com.pl" target="_blank" rel="noopener" aria-label="Znosimy — Wielostronicowa strona firmy przeprowadzkowej i transportowej — usługi, cennik, wycena online i formularz kontaktowy." title="Znosimy — Wielostronicowa strona firmy przeprowadzkowej i transportowej — usługi, cennik, wycena online i formularz kontaktowy."><span class="w-img"><img src="/shots/znosimy.jpg" alt="Znosimy — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>Znosimy</h3><span>Przeprowadzki · Warszawa</span></div>
       </article>
       <article class="w-card">
-        <button class="w-frame" type="button" data-gallery='["/shots/worship/g1.jpg", "/shots/worship/g2.jpg"]' aria-label="Worship Hub — An app for worship teams — song lyrics and chords on stage, set lists, dark mode. Also works offline." title="Worship Hub — An app for worship teams — song lyrics and chords on stage, set lists, dark mode. Also works offline."><span class="w-img"><img src="/shots/worship-cover.jpg" alt="Worship Hub — app for worship teams" loading="lazy" width="780" height="500"><span class="w-flag">App</span><span class="w-go" aria-hidden="true">↗</span></span></button>
-        <div class="w-cap"><h3>Worship Hub</h3><span>Mobile app · PWA</span></div>
+        <button class="w-frame" type="button" data-gallery='["/shots/worship/g1.jpg", "/shots/worship/g2.jpg"]' aria-label="Worship Hub — Aplikacja dla zespołów uwielbienia — teksty i akordy piosenek na scenie, listy setów, tryb ciemny. Działa też offline." title="Worship Hub — Aplikacja dla zespołów uwielbienia — teksty i akordy piosenek na scenie, listy setów, tryb ciemny. Działa też offline."><span class="w-img"><img src="/shots/worship-cover.jpg" alt="Worship Hub — aplikacja dla zespołów uwielbienia" loading="lazy" width="780" height="500"><span class="w-flag">Aplikacja</span><span class="w-go" aria-hidden="true">↗</span></span></button>
+        <div class="w-cap"><h3>Worship Hub</h3><span>Aplikacja mobilna · PWA</span></div>
       </article>
       <article class="w-card">
-        <button class="w-frame" type="button" data-lb="/shots/doodle-full.jpg" data-lb-cap="DoodleHouse — Australian Labradoodle breeder website (design)" aria-label="DoodleHouse — Website for a home-based Australian Labradoodle breeder (PL/EN) — hero, gallery, dog-assisted therapy and FAQ. Visual design and build." title="DoodleHouse — Website for a home-based Australian Labradoodle breeder (PL/EN) — hero, gallery, dog-assisted therapy and FAQ. Visual design and build."><span class="w-img"><img src="/shots/doodle.jpg" alt="DoodleHouse — website design preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></button>
-        <div class="w-cap"><h3>DoodleHouse</h3><span>Breeder website · design</span></div>
+        <button class="w-frame" type="button" data-lb="/shots/doodle-full.jpg" data-lb-cap="DoodleHouse — strona hodowli Australian Labradoodle (projekt)" aria-label="DoodleHouse — Strona domowej hodowli Australian Labradoodle (PL/EN) — hero, galeria, dogoterapia i FAQ. Projekt graficzny i wykonanie." title="DoodleHouse — Strona domowej hodowli Australian Labradoodle (PL/EN) — hero, galeria, dogoterapia i FAQ. Projekt graficzny i wykonanie."><span class="w-img"><img src="/shots/doodle.jpg" alt="DoodleHouse — podgląd projektu strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></button>
+        <div class="w-cap"><h3>DoodleHouse</h3><span>Strona hodowli · projekt</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://kluczi.com.ua" target="_blank" rel="noopener" aria-label="Kluczi — Website selling product keys and licences, with automated order handling." title="Kluczi — Website selling product keys and licences, with automated order handling."><span class="w-img"><img src="/shots/kluczi.jpg" alt="Kluczi — website preview" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>Kluczi</h3><span>Shop / service</span></div>
+        <a class="w-frame" href="https://kluczi.com.ua" target="_blank" rel="noopener" aria-label="Kluczi — Strona sprzedaży kluczy i licencji z automatyzacją obsługi zamówień." title="Kluczi — Strona sprzedaży kluczy i licencji z automatyzacją obsługi zamówień."><span class="w-img"><img src="/shots/kluczi.jpg" alt="Kluczi — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">SEO</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>Kluczi</h3><span>Sklep / usługa</span></div>
       </article>
       <article class="w-card">
-        <button class="w-frame" type="button" data-lb="/shots/logclean-full.jpg" data-lb-cap="LogClean — equipment rental and corrosion protection (project in progress)" aria-label="LogClean — Website for a company that rents out equipment and supplies anti-corrosion packaging (Bielsko-Biała). Project still in progress." title="LogClean — Website for a company that rents out equipment and supplies anti-corrosion packaging (Bielsko-Biała). Project still in progress."><span class="w-img"><img src="/shots/logclean.jpg" alt="LogClean — website design preview" loading="lazy" width="780" height="500"><span class="w-flag">In progress</span><span class="w-go" aria-hidden="true">↗</span></span></button>
-        <div class="w-cap"><h3>LogClean</h3><span>Equipment rental &amp; VCI</span></div>
+        <button class="w-frame" type="button" data-lb="/shots/logclean-full.jpg" data-lb-cap="LogClean — wynajem sprzętu i ochrona antykorozyjna (projekt w toku)" aria-label="LogClean — Strona firmy wynajmującej sprzęt i dostarczającej opakowania antykorozyjne (Bielsko-Biała). Projekt jeszcze w trakcie realizacji." title="LogClean — Strona firmy wynajmującej sprzęt i dostarczającej opakowania antykorozyjne (Bielsko-Biała). Projekt jeszcze w trakcie realizacji."><span class="w-img"><img src="/shots/logclean.jpg" alt="LogClean — podgląd projektu strony" loading="lazy" width="780" height="500"><span class="w-flag">W trakcie</span><span class="w-go" aria-hidden="true">↗</span></span></button>
+        <div class="w-cap"><h3>LogClean</h3><span>Wynajem sprzętu &amp; VCI</span></div>
       </article>
       <article class="w-card">
-        <button class="w-frame" type="button" data-lb="/shots/zloty-full.jpg" data-lb-cap="Złoty Automat — selling access to a gold trading bot" aria-label="Złoty Automat — Website selling access to a gold trading bot (XAU/USD) — offer, brokers, pricing and FAQ. Premium look, dark theme." title="Złoty Automat — Website selling access to a gold trading bot (XAU/USD) — offer, brokers, pricing and FAQ. Premium look, dark theme."><span class="w-img"><img src="/shots/zloty.jpg" alt="Złoty Automat — website preview" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></button>
+        <button class="w-frame" type="button" data-lb="/shots/zloty-full.jpg" data-lb-cap="Złoty Automat — sprzedaż dostępu do bota handlującego na złocie" aria-label="Złoty Automat — Strona sprzedaży dostępu do bota handlującego na złocie (XAU/USD) — oferta, brokerzy, cennik i FAQ. Premium, ciemny motyw." title="Złoty Automat — Strona sprzedaży dostępu do bota handlującego na złocie (XAU/USD) — oferta, brokerzy, cennik i FAQ. Premium, ciemny motyw."><span class="w-img"><img src="/shots/zloty.jpg" alt="Złoty Automat — podgląd strony" loading="lazy" width="780" height="500"><span class="w-go" aria-hidden="true">↗</span></span></button>
         <div class="w-cap"><h3>Złoty Automat</h3><span>Landing page · trading</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://newhope77.github.io/agatas-finca-service/" target="_blank" rel="noopener" aria-label="Agata&#x27;s Finca Service — Multilingual website (EN/DE/ES) for a cleaning and property management company in Mallorca. Project still in progress." title="Agata&#x27;s Finca Service — Multilingual website (EN/DE/ES) for a cleaning and property management company in Mallorca. Project still in progress."><span class="w-img"><img src="/shots/agatas.jpg" alt="Agata&#x27;s Finca Service — website preview" loading="lazy" width="780" height="500"><span class="w-flag">In progress</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <a class="w-frame" href="https://newhope77.github.io/agatas-finca-service/" target="_blank" rel="noopener" aria-label="Agata&#x27;s Finca Service — Wielojęzyczna strona (EN/DE/ES) firmy sprzątającej i zarządzającej nieruchomościami na Majorce. Projekt jeszcze w trakcie realizacji." title="Agata&#x27;s Finca Service — Wielojęzyczna strona (EN/DE/ES) firmy sprzątającej i zarządzającej nieruchomościami na Majorce. Projekt jeszcze w trakcie realizacji."><span class="w-img"><img src="/shots/agatas.jpg" alt="Agata&#x27;s Finca Service — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">W trakcie</span><span class="w-go" aria-hidden="true">↗</span></span></a>
         <div class="w-cap"><h3>Agata&#x27;s Finca Service</h3><span>Property management · Mallorca</span></div>
       </article>
       <article class="w-card">
-        <a class="w-frame" href="https://newhope77.github.io/ndop-europe/" target="_blank" rel="noopener" aria-label="NDOP Europe — Website for the international National Days of Prayer movement in Europe. Project still in progress." title="NDOP Europe — Website for the international National Days of Prayer movement in Europe. Project still in progress."><span class="w-img"><img src="/shots/ndop.jpg" alt="NDOP Europe — website preview" loading="lazy" width="780" height="500"><span class="w-flag">In progress</span><span class="w-go" aria-hidden="true">↗</span></span></a>
-        <div class="w-cap"><h3>NDOP Europe</h3><span>Organisation website · EN</span></div>
+        <a class="w-frame" href="https://newhope77.github.io/ndop-europe/" target="_blank" rel="noopener" aria-label="NDOP Europe — Strona międzynarodowego ruchu National Days of Prayer w Europie. Projekt jeszcze w trakcie realizacji." title="NDOP Europe — Strona międzynarodowego ruchu National Days of Prayer w Europie. Projekt jeszcze w trakcie realizacji."><span class="w-img"><img src="/shots/ndop.jpg" alt="NDOP Europe — podgląd strony" loading="lazy" width="780" height="500"><span class="w-flag">W trakcie</span><span class="w-go" aria-hidden="true">↗</span></span></a>
+        <div class="w-cap"><h3>NDOP Europe</h3><span>Strona organizacji · EN</span></div>
       </article>
   </div>
   <div class="rail-prog" aria-hidden="true"><i><span id="railProg"></span></i></div>
 </section>
 <section class="why" id="dlaczego">
   <div class="wrap">
-    <div class="sec-head" data-reveal><span class="eyebrow">Why us</span><h2 class="h2">Startup speed.<br><em>Agency quality.</em></h2></div>
+    <div class="sec-head" data-reveal><span class="eyebrow">Dlaczego my</span><h2 class="h2">Tempo startupu.<br><em>Jakość agencji.</em></h2></div>
     <div class="bento">
       <article class="tile t-fast" data-reveal>
-        <div class="ring2" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="84"/><circle class="fg" cx="100" cy="100" r="84"/></svg><div class="num"><div><b>2</b><span>working days</span></div></div></div>
-        <h3>Express delivery</h3>
-        <p>Our specialists work in parallel, so your website can be ready in as little as 2 working days. Deadline guarantee: if we miss it, the website is free.</p>
-        <p class="fine">Time counted from when you hand over the materials: copy, photos and logo.</p>
+        <div class="ring2" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="84"/><circle class="fg" cx="100" cy="100" r="84"/></svg><div class="num"><div><b>2</b><span>dni robocze</span></div></div></div>
+        <h3>Ekspresowa realizacja</h3>
+        <p>Specjaliści pracują równolegle, więc gotowa strona nawet w 2 dni robocze. Gwarancja terminu: jeśli nie zdążymy — strona gratis.</p>
+        <p class="fine">Czas liczony od przekazania materiałów: tekstów, zdjęć i logo.</p>
       </article>
       <article class="tile t-design" data-reveal style="--i:1">
-        <div class="txt"><h3>Modern design</h3><p>An individual look for your brand.</p><div class="stat"><b data-count="20" data-suffix="+">20+</b><span>projects delivered</span></div></div>
+        <div class="txt"><h3>Nowoczesny design</h3><p>Indywidualny wygląd Twojej marki.</p><div class="stat"><b data-count="20" data-suffix="+">20+</b><span>zrealizowanych projektów</span></div></div>
         <div class="fan" aria-hidden="true"><img src="/shots/nadzor360.jpg" alt="" loading="lazy" width="800" height="512"><img src="/shots/eucf.jpg" alt="" loading="lazy" width="800" height="512"><img src="/shots/rowery.jpg" alt="" loading="lazy" width="800" height="350"></div>
       </article>
       <article class="tile t-easy" data-reveal style="--i:2">
-        <h3>Easy to manage</h3><p>You can easily update the content yourself.</p>
-        <div class="mini-ui" aria-hidden="true"><div class="mu">Heading<i>New offer<b class="b-caret"></b></i></div><div class="mu">Published<span class="tog"></span></div></div>
+        <h3>Prosta obsługa</h3><p>Łatwo zarządzasz treścią samodzielnie.</p>
+        <div class="mini-ui" aria-hidden="true"><div class="mu">Nagłówek<i>Nowa oferta<b class="b-caret"></b></i></div><div class="mu">Opublikowane<span class="tog"></span></div></div>
       </article>
       <article class="tile t-help" data-reveal style="--i:3">
-        <h3>Technical support</h3><p>Help after launch, too.</p>
-        <div class="chat" aria-hidden="true"><p class="in">Could you change a photo on the website?</p><p class="out">Of course — changing it now ✓</p></div>
+        <h3>Wsparcie techniczne</h3><p>Pomoc również po wdrożeniu.</p>
+        <div class="chat" aria-hidden="true"><p class="in">Można podmienić zdjęcie na stronie?</p><p class="out">Jasne — już podmieniamy ✓</p></div>
       </article>
     </div>
   </div>
@@ -2879,16 +2887,16 @@ summary{font-size:16px!important}
 
 <section id="proces">
   <div class="wrap">
-    <div class="sec-head center" data-reveal><span class="eyebrow">Process</span><h2 class="h2">How does it <em>work?</em></h2></div>
+    <div class="sec-head center" data-reveal><span class="eyebrow">Proces</span><h2 class="h2">Jak to <em>działa?</em></h2></div>
     <div class="tl">
-      <div class="tl-days" aria-hidden="true"><span>Day 1</span><span>Day 2</span></div>
+      <div class="tl-days" aria-hidden="true"><span>Dzień 1</span><span>Dzień 2</span></div>
       <div class="tl-body" id="tl">
         <div class="tl-track" aria-hidden="true"><i class="tl-fill" id="tlFill"></i></div>
         <ol class="tl-steps">
-          <li class="tl-step"><span class="tl-n">1</span><h3>We talk</h3><p>We learn about your goals and analyse the market and competitors.</p></li>
-          <li class="tl-step"><span class="tl-n">2</span><h3>Design</h3><p>We design the look and write the copy for your brand.</p></li>
-          <li class="tl-step"><span class="tl-n">3</span><h3>Build</h3><p>Development, SEO and design work on your project in parallel.</p></li>
-          <li class="tl-step"><span class="tl-n">4</span><h3>Testing and launch</h3><p>We test on 16 screen sizes, publish and stay in touch.</p></li>
+          <li class="tl-step"><span class="tl-n">1</span><h3>Rozmawiamy</h3><p>Poznajemy Twoje cele, analizujemy rynek i konkurencję.</p></li>
+          <li class="tl-step"><span class="tl-n">2</span><h3>Projekt</h3><p>Projektujemy wygląd i piszemy teksty pod Twoją markę.</p></li>
+          <li class="tl-step"><span class="tl-n">3</span><h3>Wdrożenie</h3><p>Development, SEO i grafika pracują równolegle nad Twoim projektem.</p></li>
+          <li class="tl-step"><span class="tl-n">4</span><h3>Testy i start</h3><p>Testujemy na 16 rozmiarach ekranu, publikujemy i zostajemy w kontakcie.</p></li>
         </ol>
       </div>
     </div>
@@ -2897,16 +2905,16 @@ summary{font-size:16px!important}
 
 <section class="wf" id="faq-www">
   <div class="wrap faq-grid">
-    <div class="faq-side" data-reveal><span class="eyebrow">FAQ · Websites &amp; SEO</span><h2 class="h2">Questions about <em>websites and SEO</em></h2><p class="lead">In short: pricing, timelines and how we work. Don't see your question? Get in touch — we'll give you a straight answer.</p><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Message us on WhatsApp <span class="arr">→</span></a></div>
+    <div class="faq-side" data-reveal><span class="eyebrow">FAQ · Strony i SEO</span><h2 class="h2">Pytania o <em>strony i SEO</em></h2><p class="lead">Krótko o cenach, terminach i o tym, jak pracujemy. Nie ma tu Twojego pytania? Napisz — odpowiemy konkretnie.</p><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Napisz na WhatsApp <span class="arr">→</span></a></div>
     <div class="faq-list" data-reveal style="--i:1">
-          <details class="q"><summary>How much does a website cost?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Our prices are fixed, with no “from”: website / landing page (one-pager) <strong>400 PLN</strong>, online shop <strong>950 PLN</strong>, SEO <strong>400 PLN</strong>, online payments <strong>200 PLN</strong>, logo <strong>100 PLN</strong>, branding <strong>400 PLN</strong>, printed business cards <strong>200 PLN</strong>. Multi-page websites, language versions, GEO and website care are quoted individually. You can work it all out in the <a href="/pricing/#strony">price list</a>.</div></details>
-          <details class="q"><summary>How quickly will my website be ready?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">We deliver a landing page or one-pager in as little as <strong>2 working days</strong>. Deadline guarantee: if it isn't ready in 2 working days, the website is free. The deadline is counted from when we receive all the materials — copy, photos and logo. A business website takes from a few days, and a shop usually a few weeks; we give you the exact timeline before we start.</div></details>
-          <details class="q"><summary>What do you need from me to get started?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Copy or information about your offer, photos, a logo and contact details. If anything is missing, we'll help: we can write the copy for you, and design a logo as a separate service. We agree the rest on a short online call.</div></details>
-          <details class="q"><summary>Do you help with the domain and hosting?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. We help you choose a domain and hosting, connect them, set up the SSL certificate and publish the website. If you already have a domain or hosting, we use them. Domain and hosting fees are separate and depend on the provider you choose.</div></details>
-          <details class="q"><summary>Will I be able to change the content on my website myself?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. If you want to change copy, photos or prices yourself, we build the website with a simple admin panel, e.g. on WordPress, and show you how to use it. Prefer not to deal with it? We'll make the changes for you as part of website care.</div></details>
-          <details class="q"><summary>What is the difference between SEO and GEO?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">SEO helps your website show up well in Google results. GEO prepares it so that AI assistants — ChatGPT, Perplexity or Google AI Overviews — understand your offer and can cite your website as a source. Both rest on the same foundations: a fast website, clear facts, an FAQ and structured data. We don't guarantee specific rankings — nobody can honestly promise that.</div></details>
-          <details class="q"><summary>Can you build a website in several languages?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. We quote language versions individually, depending on the number of pages and languages. Each version gets its own URLs, hreflang tags for Google and a switcher in the menu. You can supply the translations yourself, or we can include them in the quote.</div></details>
-          <details class="q"><summary>Do you look after the website after launch?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. Website care covers updates, backups, uptime monitoring and small changes. If you want to keep growing your visibility in Google, we also offer ongoing SEO. We agree the scope and price of care individually.</div></details>
+          <details class="q"><summary>Ile kosztuje strona internetowa?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Mamy stałe ceny, bez „od”: strona / landing (one page) <strong>400 zł</strong>, sklep internetowy <strong>950 zł</strong>, SEO <strong>400 zł</strong>, płatności online <strong>200 zł</strong>, logo <strong>100 zł</strong>, branding <strong>400 zł</strong>, wizytówki do druku <strong>200 zł</strong>. Stronę wielostronicową, wersje językowe, GEO i opiekę wyceniamy indywidualnie. Wszystko policzysz w <a href="/pricing/#strony">cenniku</a>.</div></details>
+          <details class="q"><summary>Jak szybko będzie gotowa moja strona?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Landing page lub one page oddajemy nawet w <strong>2 dni robocze</strong>. Gwarancja terminu: jeśli nie zdążymy w 2 dni robocze, strona jest za darmo. Termin liczymy od otrzymania wszystkich materiałów — tekstów, zdjęć i logo. Strona firmowa powstaje od kilku dni, a sklep zwykle w kilka tygodni; dokładny termin podajemy przed startem.</div></details>
+          <details class="q"><summary>Czego potrzebujecie ode mnie na start?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tekstów lub informacji o ofercie, zdjęć, logo i danych kontaktowych. Jeśli czegoś brakuje, pomożemy: teksty możemy napisać za Ciebie, a logo zaprojektować w ramach osobnej usługi. Resztę ustalamy w krótkiej rozmowie online.</div></details>
+          <details class="q"><summary>Czy pomagacie z domeną i hostingiem?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Pomagamy wybrać domenę i hosting, podpinamy je, konfigurujemy certyfikat SSL i publikujemy stronę. Jeśli masz już domenę lub hosting, korzystamy z nich. Opłaty za domenę i hosting są osobne i zależą od wybranego dostawcy.</div></details>
+          <details class="q"><summary>Czy będę mógł sam zmieniać treści na stronie?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Jeśli chcesz samodzielnie zmieniać teksty, zdjęcia czy ceny, budujemy stronę z prostym panelem, np. na WordPressie, i pokazujemy, jak z niego korzystać. Wolisz się tym nie zajmować? Zmiany wprowadzimy za Ciebie w ramach opieki nad stroną.</div></details>
+          <details class="q"><summary>Czym różni się SEO od GEO?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">SEO pomaga, żeby Twoja strona była dobrze widoczna w wynikach Google. GEO przygotowuje ją tak, żeby asystenci AI — ChatGPT, Perplexity czy Google AI Overviews — rozumieli Twoją ofertę i mogli wskazać stronę jako źródło. Oba opierają się na tych samych podstawach: szybkiej stronie, jasnych faktach, FAQ i danych strukturalnych. Nie gwarantujemy konkretnych pozycji — nikt uczciwie nie może tego obiecać.</div></details>
+          <details class="q"><summary>Czy zrobicie stronę w kilku językach?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Wersje językowe wyceniamy indywidualnie, zależnie od liczby podstron i języków. Każda wersja dostaje własne adresy, oznaczenia hreflang dla Google i przełącznik w menu. Tłumaczenia możesz dostarczyć sam albo ustalimy ich przygotowanie w wycenie.</div></details>
+          <details class="q"><summary>Czy opiekujecie się stroną po publikacji?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Opieka nad stroną obejmuje aktualizacje, kopie zapasowe, monitoring działania oraz drobne zmiany. Jeśli chcesz stale rozwijać widoczność w Google, prowadzimy też opiekę SEO. Zakres i cenę opieki ustalamy indywidualnie.</div></details>
     </div>
   </div>
 </section>
@@ -2916,11 +2924,11 @@ summary{font-size:16px!important}
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/web/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/web/" hreflang="pl" lang="pl">PL</a><a href="/ua/web/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/web/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/web/" hreflang="en" lang="en">EN</a><a href="/ua/web/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -2930,21 +2938,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -3048,13 +3056,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -3316,66 +3324,66 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How much does a website cost?",
+      "name": "Ile kosztuje strona internetowa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our prices are fixed, with no “from”: website / landing page (one-pager) 400 PLN, online shop 950 PLN, SEO 400 PLN, online payments 200 PLN, logo 100 PLN, branding 400 PLN, printed business cards 200 PLN. Multi-page websites, language versions, GEO and website care are quoted individually. You can work it all out in the price list."
+        "text": "Mamy stałe ceny, bez „od”: strona / landing (one page) 400 zł, sklep internetowy 950 zł, SEO 400 zł, płatności online 200 zł, logo 100 zł, branding 400 zł, wizytówki do druku 200 zł. Stronę wielostronicową, wersje językowe, GEO i opiekę wyceniamy indywidualnie. Wszystko policzysz w cenniku."
       }
     },
     {
       "@type": "Question",
-      "name": "How quickly will my website be ready?",
+      "name": "Jak szybko będzie gotowa moja strona?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We deliver a landing page or one-pager in as little as 2 working days. Deadline guarantee: if it isn't ready in 2 working days, the website is free. The deadline is counted from when we receive all the materials — copy, photos and logo. A business website takes from a few days, and a shop usually a few weeks; we give you the exact timeline before we start."
+        "text": "Landing page lub one page oddajemy nawet w 2 dni robocze. Gwarancja terminu: jeśli nie zdążymy w 2 dni robocze, strona jest za darmo. Termin liczymy od otrzymania wszystkich materiałów — tekstów, zdjęć i logo. Strona firmowa powstaje od kilku dni, a sklep zwykle w kilka tygodni; dokładny termin podajemy przed startem."
       }
     },
     {
       "@type": "Question",
-      "name": "What do you need from me to get started?",
+      "name": "Czego potrzebujecie ode mnie na start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Copy or information about your offer, photos, a logo and contact details. If anything is missing, we'll help: we can write the copy for you, and design a logo as a separate service. We agree the rest on a short online call."
+        "text": "Tekstów lub informacji o ofercie, zdjęć, logo i danych kontaktowych. Jeśli czegoś brakuje, pomożemy: teksty możemy napisać za Ciebie, a logo zaprojektować w ramach osobnej usługi. Resztę ustalamy w krótkiej rozmowie online."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you help with the domain and hosting?",
+      "name": "Czy pomagacie z domeną i hostingiem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We help you choose a domain and hosting, connect them, set up the SSL certificate and publish the website. If you already have a domain or hosting, we use them. Domain and hosting fees are separate and depend on the provider you choose."
+        "text": "Tak. Pomagamy wybrać domenę i hosting, podpinamy je, konfigurujemy certyfikat SSL i publikujemy stronę. Jeśli masz już domenę lub hosting, korzystamy z nich. Opłaty za domenę i hosting są osobne i zależą od wybranego dostawcy."
       }
     },
     {
       "@type": "Question",
-      "name": "Will I be able to change the content on my website myself?",
+      "name": "Czy będę mógł sam zmieniać treści na stronie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. If you want to change copy, photos or prices yourself, we build the website with a simple admin panel, e.g. on WordPress, and show you how to use it. Prefer not to deal with it? We'll make the changes for you as part of website care."
+        "text": "Tak. Jeśli chcesz samodzielnie zmieniać teksty, zdjęcia czy ceny, budujemy stronę z prostym panelem, np. na WordPressie, i pokazujemy, jak z niego korzystać. Wolisz się tym nie zajmować? Zmiany wprowadzimy za Ciebie w ramach opieki nad stroną."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the difference between SEO and GEO?",
+      "name": "Czym różni się SEO od GEO?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SEO helps your website show up well in Google results. GEO prepares it so that AI assistants — ChatGPT, Perplexity or Google AI Overviews — understand your offer and can cite your website as a source. Both rest on the same foundations: a fast website, clear facts, an FAQ and structured data. We don't guarantee specific rankings — nobody can honestly promise that."
+        "text": "SEO pomaga, żeby Twoja strona była dobrze widoczna w wynikach Google. GEO przygotowuje ją tak, żeby asystenci AI — ChatGPT, Perplexity czy Google AI Overviews — rozumieli Twoją ofertę i mogli wskazać stronę jako źródło. Oba opierają się na tych samych podstawach: szybkiej stronie, jasnych faktach, FAQ i danych strukturalnych. Nie gwarantujemy konkretnych pozycji — nikt uczciwie nie może tego obiecać."
       }
     },
     {
       "@type": "Question",
-      "name": "Can you build a website in several languages?",
+      "name": "Czy zrobicie stronę w kilku językach?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We quote language versions individually, depending on the number of pages and languages. Each version gets its own URLs, hreflang tags for Google and a switcher in the menu. You can supply the translations yourself, or we can include them in the quote."
+        "text": "Tak. Wersje językowe wyceniamy indywidualnie, zależnie od liczby podstron i języków. Każda wersja dostaje własne adresy, oznaczenia hreflang dla Google i przełącznik w menu. Tłumaczenia możesz dostarczyć sam albo ustalimy ich przygotowanie w wycenie."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you look after the website after launch?",
+      "name": "Czy opiekujecie się stroną po publikacji?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Website care covers updates, backups, uptime monitoring and small changes. If you want to keep growing your visibility in Google, we also offer ongoing SEO. We agree the scope and price of care individually."
+        "text": "Tak. Opieka nad stroną obejmuje aktualizacje, kopie zapasowe, monitoring działania oraz drobne zmiany. Jeśli chcesz stale rozwijać widoczność w Google, prowadzimy też opiekę SEO. Zakres i cenę opieki ustalamy indywidualnie."
       }
     }
   ]

@@ -50,7 +50,7 @@
 ## Linki
 
 - Strona główna: https://pawelsweb.pl
-- Cennik: https://pawelsweb.pl/#cennik
+- Cennik: https://pawelsweb.pl/pricing/
 - Realizacje: https://pawelsweb.pl/#realizacje
 - Blog: https://pawelsweb.pl/blog/
 - Sitemap: https://pawelsweb.pl/sitemap.xml

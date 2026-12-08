@@ -68,3 +68,11 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}

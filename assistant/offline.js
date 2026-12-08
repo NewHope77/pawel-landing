@@ -91,7 +91,7 @@
   // ---------- the two pages ----------
   var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   if (LANG === 'ua') LANG = 'uk';
-  var BASE = { pl: '/pl/', uk: '/ua/', en: '/' }[LANG] || '/';
+  var BASE = { pl: '/', uk: '/ua/', en: '/en/' }[LANG] || '/';
   var URLS = { home: BASE, web: BASE + 'web/', pricing: BASE + 'pricing/' };
   var PAGES = ['home', 'web', 'pricing'];
   var HERE = document.getElementById('uslugi') ? 'web' : document.getElementById('rozwiazania') ? 'home' : document.querySelector('#cennik .pr-build') ? 'pricing' : '';

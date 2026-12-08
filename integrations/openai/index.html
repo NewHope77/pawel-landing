@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenAI integration: automation and AI | Paweł Stelmakh</title>
-<meta name="description" content="We use OpenAI models in your business processes: reading documents and photos, search by meaning, content moderation and processing large datasets, always with quality control.">
+<title>Integracja OpenAI: automatyzacje i AI | Paweł Stelmakh</title>
+<meta name="description" content="Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/integrations/openai/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/openai/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/openai/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/openai/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/openai/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/openai/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/openai/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/integrations/openai/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="OpenAI integration: automation and AI | Paweł Stelmakh">
-<meta property="og:description" content="We use OpenAI models in your business processes: reading documents and photos, search by meaning, content moderation and processing large datasets, always with quality control.">
+<meta property="og:title" content="Integracja OpenAI: automatyzacje i AI | Paweł Stelmakh">
+<meta property="og:description" content="Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OpenAI integration: automation and AI | Paweł Stelmakh">
-<meta name="twitter:description" content="We use OpenAI models in your business processes: reading documents and photos, search by meaning, content moderation and processing large datasets, always with quality control.">
+<meta name="twitter:title" content="Integracja OpenAI: automatyzacje i AI | Paweł Stelmakh">
+<meta name="twitter:description" content="Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1764,27 +1772,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/integrations/openai/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/openai/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/integrations/openai/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/integrations/openai/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/openai/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/integrations/openai/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -1825,85 +1833,85 @@ summary{font-size:16px!important}
 <section class="pf-hero ax-hero" id="aplikacja">
  <div class="wrap ax-hg">
   <div class="ax-ht">
-   <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/">Home</a><i>/</i><a href="/#integracje">Integrations</a><i>/</i><span aria-current="page">OpenAI</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><span class="ax-cat">Automation and AI</span></div>
-   <h1 class="ax-h1" data-anim style="--d:.1s"><em>OpenAI</em> integration</h1>
-   <p class="lead ax-lead" data-anim style="--d:.2s">We use OpenAI models in your business processes: reading documents and photos, search by meaning, content moderation and processing large datasets, always with quality control.</p>
-   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
-   <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
+   <nav class="ax-crumb" aria-label="Ścieżka" data-anim><a href="/">Strona główna</a><i>/</i><a href="/#integracje">Integracje</a><i>/</i><span aria-current="page">OpenAI</span></nav>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><span class="ax-cat">Automatyzacja i AI</span></div>
+   <h1 class="ax-h1" data-anim style="--d:.1s">Integracja <em>OpenAI</em></h1>
+   <p class="lead ax-lead" data-anim style="--d:.2s">Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.</p>
+   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy integrację <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">Zobacz przykład</a></div>
+   <ul class="ax-pts" data-anim style="--d:.4s"><li>Oficjalne API i webhooki</li><li>Dostępy zostają u Ciebie</li><li>Opieka po wdrożeniu</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-ai" data-t="600 1300 1900 2500 3100 3900" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><svg><use href="#ap-i-chat"/></svg><svg><use href="#ap-i-doc"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">OpenAI <i>/</i> <b>Assistant</b></span></div><div class="ap-main"><div class="ax-ai"><div class="ax-in"><span class="ap-k">Email from a customer</span><p>Hello, on 28.11 I bought a washing machine from you (order 4471). Since yesterday it has been showing error E21 and won't drain. Please repair or replace it. I'm at home after 15:00. Marek Wieczorek, tel. 600 145 902</p></div><div class="ax-proc" data-s="1"><span class="ap-bar"><i></i></span></div><div class="ap-tbl ax-out" style="--cols:minmax(0,.8fr) minmax(0,1.2fr)"><div class="ap-tr" data-s="2"><span class="ax-fk">Type</span><span>Complaint</span></div><div class="ap-tr" data-s="3"><span class="ax-fk">Order</span><span>4471</span></div><div class="ap-tr" data-s="4"><span class="ax-fk">Fault</span><span>Error E21, not draining</span></div><div class="ap-tr" data-s="5"><span class="ax-fk">Contact</span><span>600 145 902, after 15:00</span></div></div></div><div class="ap-toast" data-s="6"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-whatsapp"/></svg></span><span>Job passed to a technician, customer got a confirmation</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-ai" data-t="600 1300 1900 2500 3100 3900" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><svg><use href="#ap-i-chat"/></svg><svg><use href="#ap-i-doc"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">OpenAI <i>/</i> <b>Asystent</b></span></div><div class="ap-main"><div class="ax-ai"><div class="ax-in"><span class="ap-k">E-mail od klienta</span><p>Dzień dobry, 28.11 kupiłem u Państwa pralkę (zamówienie 4471). Od wczoraj wyświetla błąd E21 i nie odpompowuje wody. Proszę o naprawę albo wymianę. Jestem w domu po 15:00. Marek Wieczorek, tel. 600 145 902</p></div><div class="ax-proc" data-s="1"><span class="ap-bar"><i></i></span></div><div class="ap-tbl ax-out" style="--cols:minmax(0,.8fr) minmax(0,1.2fr)"><div class="ap-tr" data-s="2"><span class="ax-fk">Typ</span><span>Reklamacja</span></div><div class="ap-tr" data-s="3"><span class="ax-fk">Zamówienie</span><span>4471</span></div><div class="ap-tr" data-s="4"><span class="ax-fk">Usterka</span><span>Błąd E21, brak odpompowania</span></div><div class="ap-tr" data-s="5"><span class="ax-fk">Kontakt</span><span>600 145 902, po 15:00</span></div></div></div><div class="ap-toast" data-s="6"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-whatsapp"/></svg></span><span>Zgłoszenie u technika, klient dostał potwierdzenie</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">About the app</span><h2 class="h2">OpenAI <em>in your business</em></h2><p class="lead">The company behind the GPT models and ChatGPT. Through the OpenAI API, we use these models in your processes: for text, documents, images and speech.</p></div>
-  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>What it does for your business</h4><ul class="dt-list"><li>An assistant answers customers in your style, based on your offer.</li><li>Emails, documents and requests classified and summarised automatically.</li><li>Call recordings turned into text and ready-to-use notes.</li></ul></div>
+  <div data-reveal><span class="eyebrow">O aplikacji</span><h2 class="h2">OpenAI <em>w Twojej firmie</em></h2><p class="lead">Firma, która tworzy modele GPT i ChatGPT. Przez OpenAI API wykorzystujemy te modele w Twoich procesach: do tekstu, dokumentów, obrazów i mowy.</p></div>
+  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>Co daje Twojej firmie</h4><ul class="dt-list"><li>Asystent odpowiada klientom w Twoim stylu, na podstawie Twojej oferty.</li><li>E-maile, dokumenty i zgłoszenia klasyfikowane i streszczane automatycznie.</li><li>Nagrania rozmów zamienione na tekst i gotowe notatki.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-uses" id="mozliwosci">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Capabilities</span><h2 class="h2">What we can <em>automate</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Możliwości</span><h2 class="h2">Co możemy <em>zautomatyzować</em></h2></div>
   <div class="ax-ug">
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Data from photos and scans</h3><p>The model reads a photo of a receipt, a rating plate or a report and returns the fields in an agreed format.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Search by meaning</h3><p>Embeddings find similar tickets, products or passages of documentation, even when different words were used.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Large datasets in batch mode</h3><p>We send the categorisation of thousands of records through the Batch API: it costs less and doesn't slow down the system's day-to-day work.</p></div>
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Moderating user content</h3><p>Comments, reviews and messages are checked for spam and prohibited content before they appear publicly.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Checking replies before sending</h3><p>The model reviews draft replies to customers for tone, completeness and compliance with your terms.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Translations with your terminology</h3><p>We translate proposals and manuals into your customers' languages, keeping the names and terms from your glossary.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Dane ze zdjęć i skanów</h3><p>Model odczytuje zdjęcie paragonu, tabliczki znamionowej czy protokołu i zwraca pola w ustalonym formacie.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Wyszukiwanie po znaczeniu</h3><p>Embeddingi pozwalają znaleźć podobne zgłoszenia, produkty lub fragmenty dokumentacji, nawet gdy użyto innych słów.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Duże zbiory w trybie wsadowym</h3><p>Kategoryzację tysięcy rekordów wysyłamy przez Batch API: taniej i bez obciążania bieżącej pracy systemu.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Moderacja treści od użytkowników</h3><p>Komentarze, opinie i wiadomości są sprawdzane pod kątem spamu i treści niedozwolonych, zanim pojawią się publicznie.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Kontrola odpowiedzi przed wysłaniem</h3><p>Model ocenia szkice odpowiedzi do klientów pod kątem tonu, kompletności i zgodności z regulaminem.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Tłumaczenia z Twoją terminologią</h3><p>Oferty i instrukcje tłumaczymy na języki klientów z zachowaniem nazw i terminów z Twojego słownika.</p></div>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-scn" id="scenariusz">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Przykład</span><h2 class="h2">Przykładowy <em>scenariusz</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><p>A customer sends a photo of a fault and a description</p></li>
-   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>The model identifies the problem and its category</p></li>
-   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>The request goes to the right technician</p></li>
-   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>The customer gets a confirmation with the next step</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-openai"/></svg></span><p>Klient wysyła zdjęcie usterki i opis</p></li>
+   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Model rozpoznaje problem i kategorię</p></li>
+   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>Zgłoszenie trafia do właściwego technika</p></li>
+   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>Klient dostaje potwierdzenie z kolejnym krokiem</p></li>
   </ol>
  </div>
 </section>
 <section class="ax-sec ax-how" id="wdrozenie">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">Build</span><h2 class="h2">How we <em>integrate it</em></h2>
-   <ol class="dt-steps ax-hs"><li>We choose the right model for the task: quality, speed and cost.</li><li>We connect it via the API to your knowledge base and tools (function calling).</li><li>We set limits, response-quality tests and the points where a person decides.</li></ol>
-   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Simple integration: a few days. A full process across several systems: two to several weeks.</span></p></div>
-  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Security and access</h4><ul class="dt-list"><li>We connect through the official API and webhooks, with the narrowest permissions needed.</li><li>Accounts, keys and data stay with you — you can revoke access at any time.</li><li>We process only the data the integration needs to work, in line with GDPR.</li></ul></div>
+  <div data-reveal><span class="eyebrow">Wdrożenie</span><h2 class="h2">Jak to <em>integrujemy</em></h2>
+   <ol class="dt-steps ax-hs"><li>Dobieramy model do zadania: jakość, szybkość i koszt.</li><li>Łączymy go przez API z Twoją bazą wiedzy i narzędziami (function calling).</li><li>Ustawiamy limity, testy jakości odpowiedzi i momenty, w których decyduje człowiek.</li></ol>
+   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Prosta integracja: kilka dni. Pełny proces z kilkoma systemami: od dwóch do kilku tygodni.</span></p></div>
+  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Bezpieczeństwo i dostęp</h4><ul class="dt-list"><li>Łączymy się przez oficjalne API i webhooki, z najwęższymi potrzebnymi uprawnieniami.</li><li>Konta, klucze i dane zostają u Ciebie — w każdej chwili możesz odebrać dostęp.</li><li>Przetwarzamy tylko dane potrzebne do działania integracji, zgodnie z RODO.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-faq" id="pytania">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked <em>questions</em></h2><p class="lead">Don't see your question here? Write to us — we'll reply within a few hours.</p></div>
+  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Najczęstsze <em>pytania</em></h2><p class="lead">Nie ma tu Twojego pytania? Napisz — odpowiemy w ciągu kilku godzin.</p></div>
   <div class="faq-list" data-reveal style="--i:1">
-   <details class="q"><summary>Does OpenAI train its models on our data?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">By default, data sent through the API is not used to train OpenAI models. It may be retained for a limited time to detect abuse. For sensitive processes, we also limit what reaches the model in the first place.</div></details>
-   <details class="q"><summary>Who pays for using the models?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">OpenAI bills your business directly for API use, based on token consumption. We set spending limits and cost alerts, and choose models so that simple tasks don't run on the most expensive one. We quote the cost of the integration after a short conversation.</div></details>
-   <details class="q"><summary>What if the model makes a mistake?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">We check the results in code: format, value ranges, consistency with the data in your system. For decisions about money and customers, a person has the final say, and uncertain cases go to your team.</div></details>
-   <details class="q"><summary>What happens when OpenAI retires a model?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">OpenAI announces model retirements in advance. As part of ongoing care, we switch the integration to the successor model and check quality on a set of your sample cases before the change goes live.</div></details>
+   <details class="q"><summary>Czy OpenAI trenuje modele na naszych danych?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Dane przesyłane przez API nie są domyślnie używane do trenowania modeli OpenAI. Mogą być przez ograniczony czas przechowywane na potrzeby wykrywania nadużyć. Przy wrażliwych procesach ograniczamy też to, co w ogóle trafia do modelu.</div></details>
+   <details class="q"><summary>Kto płaci za korzystanie z modeli?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Opłaty za API pobiera OpenAI bezpośrednio od Twojej firmy, według zużycia tokenów. Ustawiamy limity i alerty kosztów, a model dobieramy tak, żeby proste zadania nie korzystały z najdroższego. Koszt integracji wyceniamy po krótkiej rozmowie.</div></details>
+   <details class="q"><summary>Co, jeśli model się pomyli?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Wyniki sprawdzamy w kodzie: format, zakres wartości, zgodność z danymi w systemie. Przy decyzjach o pieniądzach i klientach ostatnie słowo ma człowiek, a przypadki niepewne trafiają do zespołu.</div></details>
+   <details class="q"><summary>Co, gdy OpenAI wycofa model?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">OpenAI zapowiada wycofanie modeli z wyprzedzeniem. W ramach opieki przełączamy integrację na następcę i sprawdzamy jakość na zestawie Twoich przykładowych przypadków, zanim zmiana trafi na produkcję.</div></details>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-rel" id="powiazane">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Integrations</span><h2 class="h2">Often connected <em>together</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Integracje</span><h2 class="h2">Często łączymy <em>razem</em></h2></div>
   <div class="ax-rg">
-   <a class="ax-rc" href="/integrations/claude/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-claude"/></svg></span><b>Claude</b><small>Automation and AI</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/elevenlabs/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-elevenlabs"/></svg></span><b>ElevenLabs</b><small>Automation and AI</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/whatsapp/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-whatsapp"/></svg></span><b>WhatsApp</b><small>Communication and telephony</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/claude/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-claude"/></svg></span><b>Claude</b><small>Automatyzacja i AI</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/elevenlabs/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-elevenlabs"/></svg></span><b>ElevenLabs</b><small>Automatyzacja i AI</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/whatsapp/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-whatsapp"/></svg></span><b>WhatsApp</b><small>Komunikacja i telefonia</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
   </div>
-  <p class="ax-all" data-reveal><a href="/#integracje">All integrations</a></p>
+  <p class="ax-all" data-reveal><a href="/#integracje">Wszystkie integracje</a></p>
  </div>
 </section>
 </article>
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/integrations/openai/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/integrations/openai/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/openai/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/integrations/openai/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/integrations/openai/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/openai/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -1913,21 +1921,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -2031,13 +2039,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -2274,34 +2282,34 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does OpenAI train its models on our data?",
+      "name": "Czy OpenAI trenuje modele na naszych danych?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "By default, data sent through the API is not used to train OpenAI models. It may be retained for a limited time to detect abuse. For sensitive processes, we also limit what reaches the model in the first place."
+        "text": "Dane przesyłane przez API nie są domyślnie używane do trenowania modeli OpenAI. Mogą być przez ograniczony czas przechowywane na potrzeby wykrywania nadużyć. Przy wrażliwych procesach ograniczamy też to, co w ogóle trafia do modelu."
       }
     },
     {
       "@type": "Question",
-      "name": "Who pays for using the models?",
+      "name": "Kto płaci za korzystanie z modeli?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OpenAI bills your business directly for API use, based on token consumption. We set spending limits and cost alerts, and choose models so that simple tasks don't run on the most expensive one. We quote the cost of the integration after a short conversation."
+        "text": "Opłaty za API pobiera OpenAI bezpośrednio od Twojej firmy, według zużycia tokenów. Ustawiamy limity i alerty kosztów, a model dobieramy tak, żeby proste zadania nie korzystały z najdroższego. Koszt integracji wyceniamy po krótkiej rozmowie."
       }
     },
     {
       "@type": "Question",
-      "name": "What if the model makes a mistake?",
+      "name": "Co, jeśli model się pomyli?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We check the results in code: format, value ranges, consistency with the data in your system. For decisions about money and customers, a person has the final say, and uncertain cases go to your team."
+        "text": "Wyniki sprawdzamy w kodzie: format, zakres wartości, zgodność z danymi w systemie. Przy decyzjach o pieniądzach i klientach ostatnie słowo ma człowiek, a przypadki niepewne trafiają do zespołu."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens when OpenAI retires a model?",
+      "name": "Co, gdy OpenAI wycofa model?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OpenAI announces model retirements in advance. As part of ongoing care, we switch the integration to the successor model and check quality on a set of your sample cases before the change goes live."
+        "text": "OpenAI zapowiada wycofanie modeli z wyprzedzeniem. W ramach opieki przełączamy integrację na następcę i sprawdzamy jakość na zestawie Twoich przykładowych przypadków, zanim zmiana trafi na produkcję."
       }
     }
   ]

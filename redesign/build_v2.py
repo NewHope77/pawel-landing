@@ -261,6 +261,16 @@ for page, doc in PAGES:
         dest.write_text(out_html, encoding='utf-8')
 print(len(PAGES), 'pages x 3 languages:', ', '.join(p or '/' for p, _ in PAGES[:4]), f'+ {len(APP_PAGES)} app pages')
 
+# ---------- old Polish addresses /pl/… (Polish moved to the root on 08.12.2026): tiny redirect pages, so shared links keep working ----------
+if LANGS['pl'][0] == '/':
+    for page, _ in PAGES:
+        to = '/' + page
+        stub = (f'<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>pawelsweb.pl</title><meta name="robots" content="noindex,follow">'
+                f'<link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}">'
+                f'<script>location.replace({json.dumps(to)}+location.search+location.hash)</script></head>'
+                f'<body><a href="{to}">pawelsweb.pl{to}</a></body></html>\n')
+        d = ROOT / 'pl' / page / 'index.html'; d.parent.mkdir(parents=True, exist_ok=True); d.write_text(stub, encoding='utf-8')
+
 # ---------- sitemap: every page in three languages (with alternates) + the Polish blog ----------
 import datetime
 today = datetime.date.today().isoformat()

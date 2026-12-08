@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salesforce integration: automation and AI | Paweł Stelmakh</title>
-<meta name="description" content="We integrate Salesforce with the rest of your business: leads from every channel, invoicing and ERP data and team notifications flow automatically, and your sales reps see the full picture of each customer.">
+<title>Integracja Salesforce: automatyzacje i AI | Paweł Stelmakh</title>
+<meta name="description" content="Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/integrations/salesforce/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/salesforce/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/salesforce/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/salesforce/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/salesforce/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/salesforce/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/salesforce/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/integrations/salesforce/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="Salesforce integration: automation and AI | Paweł Stelmakh">
-<meta property="og:description" content="We integrate Salesforce with the rest of your business: leads from every channel, invoicing and ERP data and team notifications flow automatically, and your sales reps see the full picture of each customer.">
+<meta property="og:title" content="Integracja Salesforce: automatyzacje i AI | Paweł Stelmakh">
+<meta property="og:description" content="Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Salesforce integration: automation and AI | Paweł Stelmakh">
-<meta name="twitter:description" content="We integrate Salesforce with the rest of your business: leads from every channel, invoicing and ERP data and team notifications flow automatically, and your sales reps see the full picture of each customer.">
+<meta name="twitter:title" content="Integracja Salesforce: automatyzacje i AI | Paweł Stelmakh">
+<meta name="twitter:description" content="Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1764,27 +1772,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/integrations/salesforce/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/salesforce/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/integrations/salesforce/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/integrations/salesforce/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/salesforce/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/integrations/salesforce/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -1825,85 +1833,85 @@ summary{font-size:16px!important}
 <section class="pf-hero ax-hero" id="aplikacja">
  <div class="wrap ax-hg">
   <div class="ax-ht">
-   <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/">Home</a><i>/</i><a href="/#integracje">Integrations</a><i>/</i><span aria-current="page">Salesforce</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><span class="ax-cat">CRM, sales and team</span></div>
-   <h1 class="ax-h1" data-anim style="--d:.1s"><em>Salesforce</em> integration</h1>
-   <p class="lead ax-lead" data-anim style="--d:.2s">We integrate Salesforce with the rest of your business: leads from every channel, invoicing and ERP data and team notifications flow automatically, and your sales reps see the full picture of each customer.</p>
-   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
-   <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
+   <nav class="ax-crumb" aria-label="Ścieżka" data-anim><a href="/">Strona główna</a><i>/</i><a href="/#integracje">Integracje</a><i>/</i><span aria-current="page">Salesforce</span></nav>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><span class="ax-cat">CRM, sprzedaż i zespół</span></div>
+   <h1 class="ax-h1" data-anim style="--d:.1s">Integracja <em>Salesforce</em></h1>
+   <p class="lead ax-lead" data-anim style="--d:.2s">Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.</p>
+   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy integrację <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">Zobacz przykład</a></div>
+   <ul class="ax-pts" data-anim style="--d:.4s"><li>Oficjalne API i webhooki</li><li>Dostępy zostają u Ciebie</li><li>Opieka po wdrożeniu</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-kanban" data-t="900 2100 3200" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><svg><use href="#ap-i-users"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Salesforce <i>/</i> <b>Opportunities · B2B</b></span></div><div class="ap-main"><div class="ap-h"><span>Opportunities · B2B</span><span class="ap-pill">5</span></div><div class="ax-kb"><div class="ax-kcol"><span class="ax-kh">Proposal <i>2</i></span><span class="ax-kc"><b>Forklifts – Lisowski</b><small>186,000 PLN</small></span><span class="ax-kc"><b>Warehouse racking</b><small>42,500 PLN</small></span></div><div class="ax-kcol"><span class="ax-kh">Negotiation <i>1</i></span><span class="ax-kc"><b>Fleet servicing – Kubiak</b><small>68,000 PLN</small></span><span class="ax-kc ax-lift" data-e="2"><b>Leasing 3 forklifts – Baran</b><small>124,800 PLN</small><svg class="ap-cur ax-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg></span></div><div class="ax-kcol"><span class="ax-kh">Won <i>2</i></span><span class="ax-kc ax-new" data-s="2"><b>Leasing 3 forklifts – Baran</b><small>124,800 PLN</small></span><span class="ax-kc"><b>Spare parts – Sowa</b><small>15,300 PLN</small></span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-fakturownia"/></svg></span><span>Opportunity won, invoice in Fakturownia</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-kanban" data-t="900 2100 3200" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><svg><use href="#ap-i-users"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Salesforce <i>/</i> <b>Szanse sprzedaży · B2B</b></span></div><div class="ap-main"><div class="ap-h"><span>Szanse sprzedaży · B2B</span><span class="ap-pill">5</span></div><div class="ax-kb"><div class="ax-kcol"><span class="ax-kh">Propozycja <i>2</i></span><span class="ax-kc"><b>Wózki widłowe – Lisowski</b><small>186 000 zł</small></span><span class="ax-kc"><b>Regały magazynowe</b><small>42 500 zł</small></span></div><div class="ax-kcol"><span class="ax-kh">Negocjacje <i>1</i></span><span class="ax-kc"><b>Serwis floty – Kubiak</b><small>68 000 zł</small></span><span class="ax-kc ax-lift" data-e="2"><b>Leasing 3 wózków – Baran</b><small>124 800 zł</small><svg class="ap-cur ax-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg></span></div><div class="ax-kcol"><span class="ax-kh">Wygrana <i>2</i></span><span class="ax-kc ax-new" data-s="2"><b>Leasing 3 wózków – Baran</b><small>124 800 zł</small></span><span class="ax-kc"><b>Części zamienne – Sowa</b><small>15 300 zł</small></span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-fakturownia"/></svg></span><span>Szansa wygrana, faktura w Fakturowni</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">About the app</span><h2 class="h2">Salesforce <em>in your business</em></h2><p class="lead">One of the world's largest CRM systems: sales, customer service and marketing. Integrations run on the REST API, Bulk API 2.0 and events (Platform Events, Change Data Capture), with OAuth 2.0 authorisation.</p></div>
-  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>What it does for your business</h4><ul class="dt-list"><li>Enquiries from forms, chats and phone calls reach Salesforce as leads with full context.</li><li>Invoices, payments and orders from other systems are visible on the customer's account.</li><li>AI prepares an account summary and suggests the next step to the sales rep.</li></ul></div>
+  <div data-reveal><span class="eyebrow">O aplikacji</span><h2 class="h2">Salesforce <em>w Twojej firmie</em></h2><p class="lead">Jeden z największych systemów CRM na świecie: sprzedaż, obsługa klienta i marketing. Integracje działają przez REST API, Bulk API 2.0 oraz zdarzenia (Platform Events, Change Data Capture), z autoryzacją OAuth 2.0.</p></div>
+  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>Co daje Twojej firmie</h4><ul class="dt-list"><li>Zapytania z formularzy, czatów i telefonów trafiają do Salesforce jako leady z pełnym kontekstem.</li><li>Faktury, płatności i zamówienia z innych systemów widoczne przy koncie klienta.</li><li>AI przygotowuje podsumowanie konta i proponuje handlowcowi kolejny krok.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-uses" id="mozliwosci">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Capabilities</span><h2 class="h2">What we can <em>automate</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Możliwości</span><h2 class="h2">Co możemy <em>zautomatyzować</em></h2></div>
   <div class="ax-ug">
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Migration from your previous CRM</h3><p>At launch, we move contacts and history from your previous system, merging duplicates and standardising fields.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Contract for signature from an opportunity</h3><p>A won opportunity creates a contract from a template and sends it for signature in DocuSign, and the status flows back to Salesforce.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Service cases from email</h3><p>Customer messages create cases linked to the account, with a priority set by AI.</p></div>
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>ERP data on the account</h3><p>Balance, credit limit and recent orders from the ERP sync to the customer's account.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>One source for prices</h3><p>The product catalogue and prices from the ERP update in Salesforce, so quotes always carry current prices.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Management report</h3><p>Every Monday, management gets a summary of the pipeline, won deals and at-risk opportunities, by email or in Teams.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Przeniesienie z poprzedniego CRM</h3><p>Przy starcie przenosimy kontakty i historię z poprzedniego systemu, łącząc duplikaty i ujednolicając pola.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Umowa do podpisu z szansy</h3><p>Wygrana szansa tworzy umowę z szablonu i wysyła ją do podpisu w DocuSign, a status wraca do Salesforce.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Zgłoszenia serwisowe z e-maila</h3><p>Wiadomości od klientów tworzą zgłoszenia (Cases) przypisane do konta, z priorytetem nadanym przez AI.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Dane z ERP przy koncie</h3><p>Saldo, limit kredytowy i ostatnie zamówienia z ERP synchronizują się z kontem klienta.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Cennik z jednego źródła</h3><p>Katalog produktów i ceny z ERP aktualizują się w Salesforce, więc oferty mają zawsze aktualne ceny.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Raport dla zarządu</h3><p>Co poniedziałek kierownictwo dostaje zestawienie lejka, wygranych i zagrożonych szans, e-mailem lub w Teams.</p></div>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-scn" id="scenariusz">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Przykład</span><h2 class="h2">Przykładowy <em>scenariusz</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><p>An opportunity is won in Salesforce</p></li>
-   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Change Data Capture sends an event</p></li>
-   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>An invoice is created in Fakturownia</p></li>
-   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>The delivery team gets a task in Teams</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-w" style="--w:1.43" aria-hidden="true" focusable="false"><use href="#bi-salesforce"/></svg></span><p>Szansa sprzedaży wygrana w Salesforce</p></li>
+   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Change Data Capture wysyła zdarzenie</p></li>
+   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>Faktura powstaje w Fakturowni</p></li>
+   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>Zespół realizacji dostaje zadanie w Teams</p></li>
   </ol>
  </div>
 </section>
 <section class="ax-sec ax-how" id="wdrozenie">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">Build</span><h2 class="h2">How we <em>integrate it</em></h2>
-   <ol class="dt-steps ax-hs"><li>We create a dedicated integration user with access only to the objects and fields needed.</li><li>We connect via the REST API and move large volumes of data via Bulk API 2.0.</li><li>We pick up changes via Change Data Capture or Platform Events and test everything in a sandbox.</li></ol>
-   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Simple integration: a few days. A full process across several systems: two to several weeks.</span></p></div>
-  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Security and access</h4><ul class="dt-list"><li>We connect through the official API and webhooks, with the narrowest permissions needed.</li><li>Accounts, keys and data stay with you — you can revoke access at any time.</li><li>We process only the data the integration needs to work, in line with GDPR.</li></ul></div>
+  <div data-reveal><span class="eyebrow">Wdrożenie</span><h2 class="h2">Jak to <em>integrujemy</em></h2>
+   <ol class="dt-steps ax-hs"><li>Tworzymy osobnego użytkownika integracyjnego z dostępem tylko do potrzebnych obiektów i pól.</li><li>Łączymy przez REST API, a duże ilości danych przenosimy przez Bulk API 2.0.</li><li>Zmiany odbieramy przez Change Data Capture lub Platform Events i testujemy całość w sandboksie.</li></ol>
+   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Prosta integracja: kilka dni. Pełny proces z kilkoma systemami: od dwóch do kilku tygodni.</span></p></div>
+  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Bezpieczeństwo i dostęp</h4><ul class="dt-list"><li>Łączymy się przez oficjalne API i webhooki, z najwęższymi potrzebnymi uprawnieniami.</li><li>Konta, klucze i dane zostają u Ciebie — w każdej chwili możesz odebrać dostęp.</li><li>Przetwarzamy tylko dane potrzebne do działania integracji, zgodnie z RODO.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-faq" id="pytania">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked <em>questions</em></h2><p class="lead">Don't see your question here? Write to us — we'll reply within a few hours.</p></div>
+  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Najczęstsze <em>pytania</em></h2><p class="lead">Nie ma tu Twojego pytania? Napisz — odpowiemy w ciągu kilku godzin.</p></div>
   <div class="faq-list" data-reveal style="--i:1">
-   <details class="q"><summary>Does our Salesforce edition have API access?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">API access is included in the Enterprise and Unlimited editions, among others. In lower editions it may require an add-on or not be available at all. We check this at the start, together with the daily request limit, which depends on the edition and the number of licences.</div></details>
-   <details class="q"><summary>How is the integration's access secured?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">The integration runs as a dedicated user with permissions only to the objects and fields needed, with OAuth 2.0 authorisation. Its actions are visible in the change history, and you can revoke access at any time.</div></details>
-   <details class="q"><summary>Do you test on our production data?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">No. We build and test in a sandbox and move a finished, tested configuration to production. If your edition has no sandbox, we use a separate developer environment.</div></details>
-   <details class="q"><summary>Who pays for licences and the integration?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">You pay for Salesforce licences directly to Salesforce. The cost of the integration depends on the number of systems, objects and rules. We quote it after a short conversation.</div></details>
+   <details class="q"><summary>Czy nasza edycja Salesforce ma dostęp do API?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Dostęp do API jest m.in. w edycjach Enterprise i Unlimited. W niższych edycjach może wymagać dodatku albo nie być dostępny. Sprawdzamy to na początku, razem z dziennym limitem zapytań, który zależy od edycji i liczby licencji.</div></details>
+   <details class="q"><summary>Jak zabezpieczony jest dostęp integracji?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Integracja działa na osobnym użytkowniku z uprawnieniami tylko do potrzebnych obiektów i pól, z autoryzacją OAuth 2.0. Jej działania widać w historii zmian, a dostęp możesz w każdej chwili odebrać.</div></details>
+   <details class="q"><summary>Czy testujecie na naszych danych produkcyjnych?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Nie. Budujemy i testujemy w sandboksie, a na produkcję przenosimy gotową, sprawdzoną konfigurację. Jeśli Twoja edycja nie ma sandboksa, używamy osobnego środowiska deweloperskiego.</div></details>
+   <details class="q"><summary>Kto płaci za licencje i integrację?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Licencje Salesforce opłacasz bezpośrednio w Salesforce. Koszt integracji zależy od liczby systemów, obiektów i reguł. Wyceniamy go po krótkiej rozmowie.</div></details>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-rel" id="powiazane">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Integrations</span><h2 class="h2">Often connected <em>together</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Integracje</span><h2 class="h2">Często łączymy <em>razem</em></h2></div>
   <div class="ax-rg">
-   <a class="ax-rc" href="/integrations/outlook/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-outlook"/></svg></span><b>Outlook</b><small>Communication and telephony</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/microsoft-teams/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-microsoftteams"/></svg></span><b>Microsoft Teams</b><small>Communication and telephony</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/docusign/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><b>DocuSign</b><small>Documents and signatures</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/outlook/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-outlook"/></svg></span><b>Outlook</b><small>Komunikacja i telefonia</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/microsoft-teams/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-microsoftteams"/></svg></span><b>Microsoft Teams</b><small>Komunikacja i telefonia</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/docusign/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-docusign"/></svg></span><b>DocuSign</b><small>Dokumenty i podpis</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
   </div>
-  <p class="ax-all" data-reveal><a href="/#integracje">All integrations</a></p>
+  <p class="ax-all" data-reveal><a href="/#integracje">Wszystkie integracje</a></p>
  </div>
 </section>
 </article>
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/integrations/salesforce/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/integrations/salesforce/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/salesforce/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/integrations/salesforce/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/integrations/salesforce/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/salesforce/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -1913,21 +1921,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -2031,13 +2039,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -2274,34 +2282,34 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does our Salesforce edition have API access?",
+      "name": "Czy nasza edycja Salesforce ma dostęp do API?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "API access is included in the Enterprise and Unlimited editions, among others. In lower editions it may require an add-on or not be available at all. We check this at the start, together with the daily request limit, which depends on the edition and the number of licences."
+        "text": "Dostęp do API jest m.in. w edycjach Enterprise i Unlimited. W niższych edycjach może wymagać dodatku albo nie być dostępny. Sprawdzamy to na początku, razem z dziennym limitem zapytań, który zależy od edycji i liczby licencji."
       }
     },
     {
       "@type": "Question",
-      "name": "How is the integration's access secured?",
+      "name": "Jak zabezpieczony jest dostęp integracji?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The integration runs as a dedicated user with permissions only to the objects and fields needed, with OAuth 2.0 authorisation. Its actions are visible in the change history, and you can revoke access at any time."
+        "text": "Integracja działa na osobnym użytkowniku z uprawnieniami tylko do potrzebnych obiektów i pól, z autoryzacją OAuth 2.0. Jej działania widać w historii zmian, a dostęp możesz w każdej chwili odebrać."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you test on our production data?",
+      "name": "Czy testujecie na naszych danych produkcyjnych?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. We build and test in a sandbox and move a finished, tested configuration to production. If your edition has no sandbox, we use a separate developer environment."
+        "text": "Nie. Budujemy i testujemy w sandboksie, a na produkcję przenosimy gotową, sprawdzoną konfigurację. Jeśli Twoja edycja nie ma sandboksa, używamy osobnego środowiska deweloperskiego."
       }
     },
     {
       "@type": "Question",
-      "name": "Who pays for licences and the integration?",
+      "name": "Kto płaci za licencje i integrację?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You pay for Salesforce licences directly to Salesforce. The cost of the integration depends on the number of systems, objects and rules. We quote it after a short conversation."
+        "text": "Licencje Salesforce opłacasz bezpośrednio w Salesforce. Koszt integracji zależy od liczby systemów, obiektów i reguł. Wyceniamy go po krótkiej rozmowie."
       }
     }
   ]

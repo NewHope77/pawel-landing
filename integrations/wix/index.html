@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wix integration: automation and AI | Paweł Stelmakh</title>
-<meta name="description" content="We connect Wix websites and shops with your CRM, invoicing, payments and messaging apps through the Wix REST API and Velo code, so the site stays easy for your team to edit.">
+<title>Integracja Wix: automatyzacje i AI | Paweł Stelmakh</title>
+<meta name="description" content="Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/integrations/wix/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/wix/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/wix/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/wix/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/wix/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/wix/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/wix/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/integrations/wix/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="Wix integration: automation and AI | Paweł Stelmakh">
-<meta property="og:description" content="We connect Wix websites and shops with your CRM, invoicing, payments and messaging apps through the Wix REST API and Velo code, so the site stays easy for your team to edit.">
+<meta property="og:title" content="Integracja Wix: automatyzacje i AI | Paweł Stelmakh">
+<meta property="og:description" content="Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wix integration: automation and AI | Paweł Stelmakh">
-<meta name="twitter:description" content="We connect Wix websites and shops with your CRM, invoicing, payments and messaging apps through the Wix REST API and Velo code, so the site stays easy for your team to edit.">
+<meta name="twitter:title" content="Integracja Wix: automatyzacje i AI | Paweł Stelmakh">
+<meta name="twitter:description" content="Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1764,27 +1772,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/integrations/wix/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/wix/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/integrations/wix/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/integrations/wix/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/wix/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/integrations/wix/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -1825,85 +1833,85 @@ summary{font-size:16px!important}
 <section class="pf-hero ax-hero" id="aplikacja">
  <div class="wrap ax-hg">
   <div class="ax-ht">
-   <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/">Home</a><i>/</i><a href="/#integracje">Integrations</a><i>/</i><span aria-current="page">Wix</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><span class="ax-cat">Shops, websites and marketplaces</span></div>
-   <h1 class="ax-h1" data-anim style="--d:.1s"><em>Wix</em> integration</h1>
-   <p class="lead ax-lead" data-anim style="--d:.2s">We connect Wix websites and shops with your CRM, invoicing, payments and messaging apps through the Wix REST API and Velo code, so the site stays easy for your team to edit.</p>
-   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
-   <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
+   <nav class="ax-crumb" aria-label="Ścieżka" data-anim><a href="/">Strona główna</a><i>/</i><a href="/#integracje">Integracje</a><i>/</i><span aria-current="page">Wix</span></nav>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><span class="ax-cat">Sklepy, strony i marketplace</span></div>
+   <h1 class="ax-h1" data-anim style="--d:.1s">Integracja <em>Wix</em></h1>
+   <p class="lead ax-lead" data-anim style="--d:.2s">Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.</p>
+   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy integrację <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">Zobacz przykład</a></div>
+   <ul class="ax-pts" data-anim style="--d:.4s"><li>Oficjalne API i webhooki</li><li>Dostępy zostają u Ciebie</li><li>Opieka po wdrożeniu</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Wix <i>/</i> <b>Orders · Wix Stores</b></span></div><div class="ap-main"><div class="ap-h"><span>Orders · Wix Stores</span><span class="ap-pill"><i class="live-dot"></i>Live</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>No.</span><span>Client</span><span>Amount</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>#10034</span><span>Julian Marciniak</span><span>228.00 PLN</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">New</span><span class="ap-pill ok" data-s="2">Completed</span></span></div><div class="ap-tr"><span>#10031</span><span>Natalia Górska</span><span>149.00 PLN</span><span class="ap-pill ok">Completed</span></div><div class="ap-tr"><span>#10032</span><span>Bartek Lewandowski</span><span>79.00 PLN</span><span class="ap-pill ok">Completed</span></div><div class="ap-tr"><span>#10033</span><span>Irena Sadowska</span><span>312.00 PLN</span><span class="ap-pill">Cancelled</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><span>Contact and order saved in HubSpot</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Wix <i>/</i> <b>Zamówienia · Wix Stores</b></span></div><div class="ap-main"><div class="ap-h"><span>Zamówienia · Wix Stores</span><span class="ap-pill"><i class="live-dot"></i>Na żywo</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>Nr</span><span>Klient</span><span>Kwota</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>#10034</span><span>Julian Marciniak</span><span>228,00 zł</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">Nowe</span><span class="ap-pill ok" data-s="2">Zrealizowane</span></span></div><div class="ap-tr"><span>#10031</span><span>Natalia Górska</span><span>149,00 zł</span><span class="ap-pill ok">Zrealizowane</span></div><div class="ap-tr"><span>#10032</span><span>Bartek Lewandowski</span><span>79,00 zł</span><span class="ap-pill ok">Zrealizowane</span></div><div class="ap-tr"><span>#10033</span><span>Irena Sadowska</span><span>312,00 zł</span><span class="ap-pill">Anulowane</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><span>Kontakt i zamówienie zapisane w HubSpot</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">About the app</span><h2 class="h2">Wix <em>in your business</em></h2><p class="lead">A SaaS website builder with a built-in shop (Wix Stores), bookings and forms. Integrations work through the Wix REST API with API keys, Wix apps with OAuth and webhooks, and Velo code.</p></div>
-  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>What it does for your business</h4><ul class="dt-list"><li>Forms and orders from the site go straight to the CRM and your messaging app.</li><li>Orders from Wix Stores move on to invoicing and shipping with no re-typing.</li><li>The site stays easy to edit, and the integration logic runs alongside it.</li></ul></div>
+  <div data-reveal><span class="eyebrow">O aplikacji</span><h2 class="h2">Wix <em>w Twojej firmie</em></h2><p class="lead">Kreator stron w modelu SaaS z wbudowanym sklepem (Wix Stores), rezerwacjami i formularzami. Integracje działają przez Wix REST API z kluczami API, aplikacje Wix z OAuth i webhookami oraz kod Velo.</p></div>
+  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>Co daje Twojej firmie</h4><ul class="dt-list"><li>Formularze i zamówienia ze strony trafiają od razu do CRM i komunikatora.</li><li>Zamówienia z Wix Stores przechodzą do faktur i wysyłek bez przepisywania.</li><li>Strona zostaje prosta w edycji, a logika integracji działa obok niej.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-uses" id="mozliwosci">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Capabilities</span><h2 class="h2">What we can <em>automate</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Możliwości</span><h2 class="h2">Co możemy <em>zautomatyzować</em></h2></div>
   <div class="ax-ug">
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Wix Bookings reservations in the CRM</h3><p>Every booking goes into the CRM with the client's details, and a reminder goes out by email or SMS the day before the appointment.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Invoice after an order</h3><p>A paid order from Wix Stores creates an invoice in your invoicing software and sends it to the customer.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Content from a spreadsheet in the CMS</h3><p>Price lists, job offers or a list of completed projects update in CMS collections from a spreadsheet, with no manual editing of the site.</p></div>
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>An AI assistant on your website</h3><p>The website chat answers questions about your offer based on your content and passes the contact to the team.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Leads with their campaign source</h3><p>Form submissions go into the CRM with their source and campaign, so you can see which activities bring in clients.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Stock levels from your inventory software</h3><p>Product stock levels in the Wix shop update from your inventory software, so you don't sell goods that are out of stock.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Rezerwacje z Wix Bookings w CRM</h3><p>Każda rezerwacja trafia do CRM z danymi klienta, a dzień przed wizytą wychodzi przypomnienie e-mail lub SMS.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Faktura po zamówieniu</h3><p>Opłacone zamówienie z Wix Stores tworzy fakturę w Twoim programie do faktur i wysyła ją klientowi.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Treści z arkusza w CMS</h3><p>Cennik, oferty pracy czy lista realizacji aktualizują się w kolekcjach CMS z arkusza, bez ręcznej edycji strony.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Asystent AI na stronie</h3><p>Czat na stronie odpowiada na pytania o ofertę na podstawie Twoich treści i przekazuje kontakt zespołowi.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Leady ze źródłem kampanii</h3><p>Zgłoszenia z formularzy trafiają do CRM ze źródłem i kampanią, więc widać, które działania przynoszą klientów.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Stany z programu magazynowego</h3><p>Stany produktów w sklepie Wix aktualizują się z programu magazynowego, żeby nie sprzedawać towaru, którego brakuje.</p></div>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-scn" id="scenariusz">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Przykład</span><h2 class="h2">Przykładowy <em>scenariusz</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><p>A client submits a form on the Wix site</p></li>
-   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Velo code passes the submission on</p></li>
-   <li class="ax-st" style="--i:2"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><p>A contact with the answers is created in HubSpot</p></li>
-   <li class="ax-st" style="--i:3"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-slack"/></svg></span><p>The team gets a notification on Slack</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:currentColor" aria-hidden="true" focusable="false"><use href="#bi-wix"/></svg></span><p>Klient wysyła formularz na stronie Wix</p></li>
+   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Kod Velo przekazuje zgłoszenie dalej</p></li>
+   <li class="ax-st" style="--i:2"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><p>W HubSpot powstaje kontakt z odpowiedziami</p></li>
+   <li class="ax-st" style="--i:3"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-slack"/></svg></span><p>Zespół dostaje powiadomienie na Slacku</p></li>
   </ol>
  </div>
 </section>
 <section class="ax-sec ax-how" id="wdrozenie">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">Build</span><h2 class="h2">How we <em>integrate it</em></h2>
-   <ol class="dt-steps ax-hs"><li>We create an API key with permissions only for the areas needed, e.g. the shop or forms.</li><li>We pass site events, e.g. a new order, on with Velo code in the site's backend.</li><li>We test in preview mode or on a copy of the site before changes reach the published version.</li></ol>
-   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Simple integration: a few days. A full process across several systems: two to several weeks.</span></p></div>
-  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Security and access</h4><ul class="dt-list"><li>We connect through the official API and webhooks, with the narrowest permissions needed.</li><li>Accounts, keys and data stay with you — you can revoke access at any time.</li><li>We process only the data the integration needs to work, in line with GDPR.</li></ul></div>
+  <div data-reveal><span class="eyebrow">Wdrożenie</span><h2 class="h2">Jak to <em>integrujemy</em></h2>
+   <ol class="dt-steps ax-hs"><li>Tworzymy klucz API z uprawnieniami tylko do potrzebnych obszarów, np. sklepu lub formularzy.</li><li>Zdarzenia na stronie, np. nowe zamówienie, przekazujemy dalej kodem Velo w backendzie strony.</li><li>Testujemy w trybie podglądu lub na kopii strony, zanim zmiany trafią na opublikowaną wersję.</li></ol>
+   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Prosta integracja: kilka dni. Pełny proces z kilkoma systemami: od dwóch do kilku tygodni.</span></p></div>
+  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Bezpieczeństwo i dostęp</h4><ul class="dt-list"><li>Łączymy się przez oficjalne API i webhooki, z najwęższymi potrzebnymi uprawnieniami.</li><li>Konta, klucze i dane zostają u Ciebie — w każdej chwili możesz odebrać dostęp.</li><li>Przetwarzamy tylko dane potrzebne do działania integracji, zgodnie z RODO.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-faq" id="pytania">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked <em>questions</em></h2><p class="lead">Don't see your question here? Write to us — we'll reply within a few hours.</p></div>
+  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Najczęstsze <em>pytania</em></h2><p class="lead">Nie ma tu Twojego pytania? Napisz — odpowiemy w ciągu kilku godzin.</p></div>
   <div class="faq-list" data-reveal style="--i:1">
-   <details class="q"><summary>Does Wix allow integrations like these?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. Wix has a REST API for the shop, bookings, forms and CMS, and in Velo code we can respond to site events. Some features require a premium plan, e.g. accepting payments in the shop. We check this before launch.</div></details>
-   <details class="q"><summary>What access do you need?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">The Wix account owner creates the API key, with permissions only for the areas needed, e.g. the shop. For work with Velo code, you invite us as site collaborators. You can revoke both kinds of access at any time.</div></details>
-   <details class="q"><summary>Does the team still edit the site itself?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Yes. You edit text, photos and products as before. The integration runs in the background and doesn't change how the site looks, and we document the added code so it's clear what not to delete.</div></details>
-   <details class="q"><summary>Who pays for Wix, and how much does the integration cost?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">You pay for the Wix plan and any apps directly in Wix, and payment fees to the payment operator. The cost of the integration depends on the scope, and we quote it after a short conversation.</div></details>
+   <details class="q"><summary>Czy Wix pozwala na takie integracje?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Wix ma REST API do sklepu, rezerwacji, formularzy i CMS, a w kodzie Velo możemy reagować na zdarzenia strony. Część funkcji wymaga planu premium, np. przyjmowanie płatności w sklepie. Sprawdzamy to przed startem.</div></details>
+   <details class="q"><summary>Jakiego dostępu potrzebujecie?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Klucz API tworzy właściciel konta Wix, z uprawnieniami tylko do potrzebnych obszarów, np. sklepu. Do pracy z kodem Velo zapraszasz nas jako współpracowników strony. Oba dostępy możesz w każdej chwili cofnąć.</div></details>
+   <details class="q"><summary>Czy zespół dalej sam edytuje stronę?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Tak. Teksty, zdjęcia i produkty edytujesz jak dotąd. Integracja działa w tle i nie zmienia wyglądu strony, a dodany kod opisujemy, żeby było wiadomo, czego nie usuwać.</div></details>
+   <details class="q"><summary>Kto płaci za Wix i ile kosztuje integracja?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Plan Wix i ewentualne aplikacje opłacasz bezpośrednio w Wix, a prowizje od płatności operatorowi. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie.</div></details>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-rel" id="powiazane">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Integrations</span><h2 class="h2">Often connected <em>together</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Integracje</span><h2 class="h2">Często łączymy <em>razem</em></h2></div>
   <div class="ax-rg">
-   <a class="ax-rc" href="/integrations/hubspot/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><b>HubSpot</b><small>CRM, sales and team</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/mailchimp/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-mailchimp"/></svg></span><b>Mailchimp</b><small>CRM, sales and team</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/google-analytics/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><b>Google Analytics</b><small>Data and analytics</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/hubspot/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#FF7A59" aria-hidden="true" focusable="false"><use href="#bi-hubspot"/></svg></span><b>HubSpot</b><small>CRM, sprzedaż i zespół</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/mailchimp/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-mailchimp"/></svg></span><b>Mailchimp</b><small>CRM, sprzedaż i zespół</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/google-analytics/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><b>Google Analytics</b><small>Dane i analityka</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
   </div>
-  <p class="ax-all" data-reveal><a href="/#integracje">All integrations</a></p>
+  <p class="ax-all" data-reveal><a href="/#integracje">Wszystkie integracje</a></p>
  </div>
 </section>
 </article>
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/integrations/wix/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/integrations/wix/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/wix/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/integrations/wix/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/integrations/wix/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/wix/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -1913,21 +1921,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -2031,13 +2039,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -2274,34 +2282,34 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Does Wix allow integrations like these?",
+      "name": "Czy Wix pozwala na takie integracje?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Wix has a REST API for the shop, bookings, forms and CMS, and in Velo code we can respond to site events. Some features require a premium plan, e.g. accepting payments in the shop. We check this before launch."
+        "text": "Tak. Wix ma REST API do sklepu, rezerwacji, formularzy i CMS, a w kodzie Velo możemy reagować na zdarzenia strony. Część funkcji wymaga planu premium, np. przyjmowanie płatności w sklepie. Sprawdzamy to przed startem."
       }
     },
     {
       "@type": "Question",
-      "name": "What access do you need?",
+      "name": "Jakiego dostępu potrzebujecie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Wix account owner creates the API key, with permissions only for the areas needed, e.g. the shop. For work with Velo code, you invite us as site collaborators. You can revoke both kinds of access at any time."
+        "text": "Klucz API tworzy właściciel konta Wix, z uprawnieniami tylko do potrzebnych obszarów, np. sklepu. Do pracy z kodem Velo zapraszasz nas jako współpracowników strony. Oba dostępy możesz w każdej chwili cofnąć."
       }
     },
     {
       "@type": "Question",
-      "name": "Does the team still edit the site itself?",
+      "name": "Czy zespół dalej sam edytuje stronę?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You edit text, photos and products as before. The integration runs in the background and doesn't change how the site looks, and we document the added code so it's clear what not to delete."
+        "text": "Tak. Teksty, zdjęcia i produkty edytujesz jak dotąd. Integracja działa w tle i nie zmienia wyglądu strony, a dodany kod opisujemy, żeby było wiadomo, czego nie usuwać."
       }
     },
     {
       "@type": "Question",
-      "name": "Who pays for Wix, and how much does the integration cost?",
+      "name": "Kto płaci za Wix i ile kosztuje integracja?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You pay for the Wix plan and any apps directly in Wix, and payment fees to the payment operator. The cost of the integration depends on the scope, and we quote it after a short conversation."
+        "text": "Plan Wix i ewentualne aplikacje opłacasz bezpośrednio w Wix, a prowizje od płatności operatorowi. Koszt integracji zależy od zakresu i wyceniamy go po krótkiej rozmowie."
       }
     }
   ]

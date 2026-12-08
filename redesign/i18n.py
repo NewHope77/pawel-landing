@@ -16,12 +16,12 @@ HERE = pathlib.Path(__file__).parent
 DIR = HERE / 'i18n'
 SITE = 'https://pawelsweb.pl'
 
-LANGS = {            # code: (url path, html lang, og:locale, name, short)
-    'en': ('/',    'en', 'en_GB', 'English',    'EN'),
-    'pl': ('/pl/', 'pl', 'pl_PL', 'Polski',     'PL'),
+LANGS = {            # code: (url path, html lang, og:locale, name, short); Paul 08.12.2026: Polish is the default, at the root
+    'pl': ('/',    'pl', 'pl_PL', 'Polski',     'PL'),
+    'en': ('/en/', 'en', 'en_GB', 'English',    'EN'),
     'ua': ('/ua/', 'uk', 'uk_UA', 'Українська', 'UA'),
 }
-ORDER = ['en', 'pl', 'ua']
+ORDER = ['pl', 'en', 'ua']
 
 INLINE = {'a', 'b', 'strong', 'em', 'i', 'br', 'small', 'code', 'u', 's', 'sup', 'sub', 'abbr', 'time', 'q'}
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr'}
@@ -262,7 +262,7 @@ def localize(doc, lang, page=''):
     if page:
         ids = set(re.findall(r'\sid="([^"]+)"', out))
         out = re.sub(r'href="#([^"]+)"', lambda m: m.group(0) if m.group(1) in ids else f'href="{path}#{m.group(1)}"', out)
-    # root-relative assets, so /pl/ and /ua/ find the same files
+    # root-relative assets, so /en/ and /ua/ find the same files
     out = re.sub(r'(\s(?:src|href|data-lb)=")([^"]*)"', lambda m: m.group(1) + _abs(m.group(2)) + '"', out)
     out = re.sub(r'(\ssrcset=")([^"]*)"', lambda m: m.group(1) + ', '.join(
         _abs(c.strip().split(' ')[0]) + ' ' + ' '.join(c.strip().split(' ')[1:]) for c in m.group(2).split(',')) + '"', out)

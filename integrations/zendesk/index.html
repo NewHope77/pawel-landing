@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zendesk integration: automation and AI | Paweł Stelmakh</title>
-<meta name="description" content="We connect Zendesk with your shop, CRM and telephony: tickets arrive with a category and customer details, and AI drafts replies that an agent checks and sends.">
+<title>Integracja Zendesk: automatyzacje i AI | Paweł Stelmakh</title>
+<meta name="description" content="Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/integrations/zendesk/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/zendesk/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/zendesk/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/zendesk/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/zendesk/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/zendesk/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/zendesk/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/integrations/zendesk/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="Zendesk integration: automation and AI | Paweł Stelmakh">
-<meta property="og:description" content="We connect Zendesk with your shop, CRM and telephony: tickets arrive with a category and customer details, and AI drafts replies that an agent checks and sends.">
+<meta property="og:title" content="Integracja Zendesk: automatyzacje i AI | Paweł Stelmakh">
+<meta property="og:description" content="Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zendesk integration: automation and AI | Paweł Stelmakh">
-<meta name="twitter:description" content="We connect Zendesk with your shop, CRM and telephony: tickets arrive with a category and customer details, and AI drafts replies that an agent checks and sends.">
+<meta name="twitter:title" content="Integracja Zendesk: automatyzacje i AI | Paweł Stelmakh">
+<meta name="twitter:description" content="Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1764,27 +1772,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/integrations/zendesk/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/zendesk/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/integrations/zendesk/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/integrations/zendesk/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/zendesk/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/integrations/zendesk/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -1825,85 +1833,85 @@ summary{font-size:16px!important}
 <section class="pf-hero ax-hero" id="aplikacja">
  <div class="wrap ax-hg">
   <div class="ax-ht">
-   <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/">Home</a><i>/</i><a href="/#integracje">Integrations</a><i>/</i><span aria-current="page">Zendesk</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><span class="ax-cat">CRM, sales and team</span></div>
-   <h1 class="ax-h1" data-anim style="--d:.1s"><em>Zendesk</em> integration</h1>
-   <p class="lead ax-lead" data-anim style="--d:.2s">We connect Zendesk with your shop, CRM and telephony: tickets arrive with a category and customer details, and AI drafts replies that an agent checks and sends.</p>
-   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
-   <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
+   <nav class="ax-crumb" aria-label="Ścieżka" data-anim><a href="/">Strona główna</a><i>/</i><a href="/#integracje">Integracje</a><i>/</i><span aria-current="page">Zendesk</span></nav>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><span class="ax-cat">CRM, sprzedaż i zespół</span></div>
+   <h1 class="ax-h1" data-anim style="--d:.1s">Integracja <em>Zendesk</em></h1>
+   <p class="lead ax-lead" data-anim style="--d:.2s">Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.</p>
+   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy integrację <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">Zobacz przykład</a></div>
+   <ul class="ax-pts" data-anim style="--d:.4s"><li>Oficjalne API i webhooki</li><li>Dostępy zostają u Ciebie</li><li>Opieka po wdrożeniu</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-mail" data-t="700 1700 2800 4000" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><svg><use href="#ap-i-mail"/></svg><svg><use href="#ap-i-users"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Zendesk <i>/</i> <b>Tickets · open</b></span></div><div class="ap-main"><div class="ap-h"><span>Tickets · open</span><span class="ap-pill">AI</span></div><div class="ax-mail"><div class="ax-mr ax-new" data-s="1"><span class="ap-av">DK</span><span class="ax-mt"><b>Dariusz Kołodziej</b><span>Damaged parcel, order 7714</span><small>The box was crushed and one shelf was cracked. Photos attached. What happens now?</small></span><span class="ax-ms"><time>10:12</time><span class="ap-pill go" data-s="2">Complaint · urgent</span></span></div><div class="ax-mr"><span class="ap-av">GK</span><span class="ax-mt"><b>Grażyna Kowalewska</b><span>Credit note for an order</span></span><time>09:41</time></div><div class="ax-mr"><span class="ap-av">HN</span><span class="ax-mt"><b>Hubert Nowicki</b><span>Re: Shelving unit delivery date</span></span><time>08:57</time></div><div class="ax-mr"><span class="ap-av">SP</span><span class="ax-mt"><b>Sylwia Pawlik</b><span>I can't log in to my account</span></span><time>Yesterday</time></div></div><div class="ax-draft" data-s="3"><span class="ap-k">Draft reply · AI</span><p>Hello, we're very sorry. We'll send a new shelf on Thursday 10 December, with no need to return the damaged one. The tracking number will come by email.</p><span class="ax-btn ax-pri">Send</span></div><div class="ap-toast" data-s="4"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-baselinker"/></svg></span><span>Shipment of the new shelf added in BaseLinker</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-mail" data-t="700 1700 2800 4000" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><svg><use href="#ap-i-mail"/></svg><svg><use href="#ap-i-users"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Zendesk <i>/</i> <b>Zgłoszenia · otwarte</b></span></div><div class="ap-main"><div class="ap-h"><span>Zgłoszenia · otwarte</span><span class="ap-pill">AI</span></div><div class="ax-mail"><div class="ax-mr ax-new" data-s="1"><span class="ap-av">DK</span><span class="ax-mt"><b>Dariusz Kołodziej</b><span>Uszkodzona paczka, zamówienie 7714</span><small>Karton był zgnieciony, a jedna półka pęknięta. Zdjęcia w załączniku. Co dalej?</small></span><span class="ax-ms"><time>10:12</time><span class="ap-pill go" data-s="2">Reklamacja · pilne</span></span></div><div class="ax-mr"><span class="ap-av">GK</span><span class="ax-mt"><b>Grażyna Kowalewska</b><span>Faktura korygująca do zamówienia</span></span><time>09:41</time></div><div class="ax-mr"><span class="ap-av">HN</span><span class="ax-mt"><b>Hubert Nowicki</b><span>Re: Termin dostawy regału</span></span><time>08:57</time></div><div class="ax-mr"><span class="ap-av">SP</span><span class="ax-mt"><b>Sylwia Pawlik</b><span>Nie mogę zalogować się do konta</span></span><time>Wczoraj</time></div></div><div class="ax-draft" data-s="3"><span class="ap-k">Szkic odpowiedzi · AI</span><p>Dzień dobry, bardzo przepraszamy. Nową półkę wyślemy w czwartek, 10 grudnia, bez odsyłania uszkodzonej. Numer przesyłki przyjdzie e-mailem.</p><span class="ax-btn ax-pri">Wyślij</span></div><div class="ap-toast" data-s="4"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-baselinker"/></svg></span><span>Wysyłka nowej półki dodana w BaseLinkerze</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">About the app</span><h2 class="h2">Zendesk <em>in your business</em></h2><p class="lead">A customer service system: tickets from email, chat, phone and messaging apps in one place. Integrations work through the Zendesk API, webhooks fired by rules (triggers) and apps in the agent workspace.</p></div>
-  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>What it does for your business</h4><ul class="dt-list"><li>Tickets go straight to the right person, with priority and category assigned automatically.</li><li>The agent sees the customer's orders and payments alongside the ticket, without logging in to other systems.</li><li>AI drafts a reply based on the history and knowledge base, and the agent checks it.</li></ul></div>
+  <div data-reveal><span class="eyebrow">O aplikacji</span><h2 class="h2">Zendesk <em>w Twojej firmie</em></h2><p class="lead">System obsługi klienta: zgłoszenia (tickety) z e-maila, czatu, telefonu i komunikatorów w jednym miejscu. Integracje działają przez Zendesk API, webhooki uruchamiane regułami (triggers) i aplikacje w panelu agenta.</p></div>
+  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>Co daje Twojej firmie</h4><ul class="dt-list"><li>Zgłoszenia trafiają od razu do właściwej osoby, z priorytetem i kategorią nadanymi automatycznie.</li><li>Agent widzi przy zgłoszeniu zamówienia i płatności klienta, bez logowania do innych systemów.</li><li>AI przygotowuje szkic odpowiedzi na podstawie historii i bazy wiedzy, a agent go sprawdza.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-uses" id="mozliwosci">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Capabilities</span><h2 class="h2">What we can <em>automate</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Możliwości</span><h2 class="h2">Co możemy <em>zautomatyzować</em></h2></div>
   <div class="ax-ug">
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Rule-based returns and complaints</h3><p>A return request gets a form with the order number, and the return status updates from the shop system.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Response times under control</h3><p>SLA policies keep track of response times, and tickets at risk go to the shift lead.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Phone calls as tickets</h3><p>Calls from Aircall or Zendesk Talk are saved as tickets with a recording and a note.</p></div>
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>A knowledge base from resolved cases</h3><p>AI identifies the most frequently recurring questions and drafts articles for the help centre.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Service in the customer's language</h3><p>Tickets in other languages are translated for the agent, and the reply goes back to the customer in their language.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Ticket topics report</h3><p>Every week, the manager sees what customers are writing about and how long replies take in each category.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Zwroty i reklamacje według reguł</h3><p>Zgłoszenie zwrotu dostaje formularz z numerem zamówienia, a status zwrotu aktualizuje się z systemu sklepu.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Terminy odpowiedzi pod kontrolą</h3><p>Zasady SLA pilnują czasu odpowiedzi, a zagrożone zgłoszenia trafiają do kierownika zmiany.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Rozmowy telefoniczne jako zgłoszenia</h3><p>Połączenia z Aircall lub Zendesk Talk zapisują się jako zgłoszenia z nagraniem i notatką.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Baza wiedzy z rozwiązanych spraw</h3><p>AI wskazuje pytania, które wracają najczęściej, i przygotowuje projekty artykułów do centrum pomocy.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Obsługa w języku klienta</h3><p>Zgłoszenia w innych językach są tłumaczone dla agenta, a odpowiedź wraca do klienta w jego języku.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Raport tematów zgłoszeń</h3><p>Co tydzień kierownik widzi, z jakimi sprawami piszą klienci i ile trwa odpowiedź w każdej kategorii.</p></div>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-scn" id="scenariusz">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Przykład</span><h2 class="h2">Przykładowy <em>scenariusz</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><p>A customer emails about a damaged shipment</p></li>
-   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Zendesk creates a ticket, AI assigns a category</p></li>
-   <li class="ax-st" style="--i:2"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-baselinker"/></svg></span><p>The agent sees the order from BaseLinker</p></li>
-   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>The agent approves the draft, the customer gets a reply</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#03363D" aria-hidden="true" focusable="false"><use href="#bi-zendesk"/></svg></span><p>Klient pisze e-mail o uszkodzonej przesyłce</p></li>
+   <li class="ax-st" style="--i:1"><span class="ax-sn">02</span><p>Zendesk tworzy zgłoszenie, AI nadaje kategorię</p></li>
+   <li class="ax-st" style="--i:2"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-baselinker"/></svg></span><p>Agent widzi zamówienie z BaseLinkera</p></li>
+   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>Agent zatwierdza szkic, klient dostaje odpowiedź</p></li>
   </ol>
  </div>
 </section>
 <section class="ax-sec ax-how" id="wdrozenie">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">Build</span><h2 class="h2">How we <em>integrate it</em></h2>
-   <ol class="dt-steps ax-hs"><li>We connect with an API token or via OAuth, using an account with a restricted role.</li><li>Rules (triggers) send webhooks on a new ticket or a status change.</li><li>We show data from your shop or CRM in a sidebar app in the agent workspace.</li></ol>
-   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Simple integration: a few days. A full process across several systems: two to several weeks.</span></p></div>
-  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Security and access</h4><ul class="dt-list"><li>We connect through the official API and webhooks, with the narrowest permissions needed.</li><li>Accounts, keys and data stay with you — you can revoke access at any time.</li><li>We process only the data the integration needs to work, in line with GDPR.</li></ul></div>
+  <div data-reveal><span class="eyebrow">Wdrożenie</span><h2 class="h2">Jak to <em>integrujemy</em></h2>
+   <ol class="dt-steps ax-hs"><li>Łączymy się tokenem API lub przez OAuth, z kontem o ograniczonej roli.</li><li>Reguły (triggers) wysyłają webhooki przy nowym zgłoszeniu lub zmianie statusu.</li><li>W panelu agenta pokazujemy dane z Twojego sklepu lub CRM w aplikacji bocznej.</li></ol>
+   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Prosta integracja: kilka dni. Pełny proces z kilkoma systemami: od dwóch do kilku tygodni.</span></p></div>
+  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Bezpieczeństwo i dostęp</h4><ul class="dt-list"><li>Łączymy się przez oficjalne API i webhooki, z najwęższymi potrzebnymi uprawnieniami.</li><li>Konta, klucze i dane zostają u Ciebie — w każdej chwili możesz odebrać dostęp.</li><li>Przetwarzamy tylko dane potrzebne do działania integracji, zgodnie z RODO.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-faq" id="pytania">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked <em>questions</em></h2><p class="lead">Don't see your question here? Write to us — we'll reply within a few hours.</p></div>
+  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Najczęstsze <em>pytania</em></h2><p class="lead">Nie ma tu Twojego pytania? Napisz — odpowiemy w ciągu kilku godzin.</p></div>
   <div class="faq-list" data-reveal style="--i:1">
-   <details class="q"><summary>What access to Zendesk do you need?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">An administrator account for the setup period, and a separate API token or OAuth client for the integration. We limit permissions to the tickets and fields needed. You can revoke access at any time in the Admin Center.</div></details>
-   <details class="q"><summary>Isn't Zendesk's built-in AI enough?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Zendesk has its own AI features, some of them in paid add-ons. We use them when they fit, and add our own AI steps where data from your systems or a different model is needed.</div></details>
-   <details class="q"><summary>Where does Zendesk store data?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Zendesk lets you choose where data is located, e.g. in the EU, as an add-on to selected plans. We pass only the content needed for a reply to AI models, through the APIs of providers that don't train on this data by default.</div></details>
-   <details class="q"><summary>Who pays for Zendesk, and how much does the integration cost?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">You pay for agent licences and add-ons directly in Zendesk. The cost of the integration depends on the number of channels, systems and rules. We quote it after a short conversation.</div></details>
+   <details class="q"><summary>Jakiego dostępu do Zendesk potrzebujecie?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Konta administratora na czas konfiguracji, a dla integracji osobnego tokenu API lub klienta OAuth. Uprawnienia ograniczamy do potrzebnych zgłoszeń i pól. Dostęp możesz w każdej chwili cofnąć w Centrum administracyjnym.</div></details>
+   <details class="q"><summary>Czy wbudowane AI Zendesk nie wystarczy?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Zendesk ma własne funkcje AI, część z nich w płatnych dodatkach. Korzystamy z nich, gdy pasują, a własne kroki AI dodajemy tam, gdzie potrzebne są dane z Twoich systemów lub inny model.</div></details>
+   <details class="q"><summary>Gdzie Zendesk przechowuje dane?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Zendesk pozwala wybrać lokalizację danych, np. w UE, w ramach dodatku do wybranych planów. Do modeli AI przekazujemy tylko treść potrzebną do odpowiedzi, przez API dostawców, którzy domyślnie nie trenują na tych danych.</div></details>
+   <details class="q"><summary>Kto płaci za Zendesk i ile kosztuje integracja?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Licencje agentów i dodatki opłacasz bezpośrednio w Zendesk. Koszt integracji zależy od liczby kanałów, systemów i reguł. Wyceniamy go po krótkiej rozmowie.</div></details>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-rel" id="powiazane">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Integrations</span><h2 class="h2">Often connected <em>together</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Integracje</span><h2 class="h2">Często łączymy <em>razem</em></h2></div>
   <div class="ax-rg">
-   <a class="ax-rc" href="/integrations/aircall/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-aircall"/></svg></span><b>Aircall</b><small>Communication and telephony</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/shopify/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-shopify"/></svg></span><b>Shopify</b><small>Shops, websites and marketplaces</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/claude/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-claude"/></svg></span><b>Claude</b><small>Automation and AI</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/aircall/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-aircall"/></svg></span><b>Aircall</b><small>Komunikacja i telefonia</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/shopify/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-shopify"/></svg></span><b>Shopify</b><small>Sklepy, strony i marketplace</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/claude/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-claude"/></svg></span><b>Claude</b><small>Automatyzacja i AI</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
   </div>
-  <p class="ax-all" data-reveal><a href="/#integracje">All integrations</a></p>
+  <p class="ax-all" data-reveal><a href="/#integracje">Wszystkie integracje</a></p>
  </div>
 </section>
 </article>
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/integrations/zendesk/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/integrations/zendesk/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/zendesk/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/integrations/zendesk/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/integrations/zendesk/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/zendesk/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -1913,21 +1921,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -2031,13 +2039,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -2274,34 +2282,34 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What access to Zendesk do you need?",
+      "name": "Jakiego dostępu do Zendesk potrzebujecie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An administrator account for the setup period, and a separate API token or OAuth client for the integration. We limit permissions to the tickets and fields needed. You can revoke access at any time in the Admin Center."
+        "text": "Konta administratora na czas konfiguracji, a dla integracji osobnego tokenu API lub klienta OAuth. Uprawnienia ograniczamy do potrzebnych zgłoszeń i pól. Dostęp możesz w każdej chwili cofnąć w Centrum administracyjnym."
       }
     },
     {
       "@type": "Question",
-      "name": "Isn't Zendesk's built-in AI enough?",
+      "name": "Czy wbudowane AI Zendesk nie wystarczy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zendesk has its own AI features, some of them in paid add-ons. We use them when they fit, and add our own AI steps where data from your systems or a different model is needed."
+        "text": "Zendesk ma własne funkcje AI, część z nich w płatnych dodatkach. Korzystamy z nich, gdy pasują, a własne kroki AI dodajemy tam, gdzie potrzebne są dane z Twoich systemów lub inny model."
       }
     },
     {
       "@type": "Question",
-      "name": "Where does Zendesk store data?",
+      "name": "Gdzie Zendesk przechowuje dane?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Zendesk lets you choose where data is located, e.g. in the EU, as an add-on to selected plans. We pass only the content needed for a reply to AI models, through the APIs of providers that don't train on this data by default."
+        "text": "Zendesk pozwala wybrać lokalizację danych, np. w UE, w ramach dodatku do wybranych planów. Do modeli AI przekazujemy tylko treść potrzebną do odpowiedzi, przez API dostawców, którzy domyślnie nie trenują na tych danych."
       }
     },
     {
       "@type": "Question",
-      "name": "Who pays for Zendesk, and how much does the integration cost?",
+      "name": "Kto płaci za Zendesk i ile kosztuje integracja?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You pay for agent licences and add-ons directly in Zendesk. The cost of the integration depends on the number of channels, systems and rules. We quote it after a short conversation."
+        "text": "Licencje agentów i dodatki opłacasz bezpośrednio w Zendesk. Koszt integracji zależy od liczby kanałów, systemów i reguł. Wyceniamy go po krótkiej rozmowie."
       }
     }
   ]

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Looker Studio integration: automation and AI | Paweł Stelmakh</title>
-<meta name="description" content="We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.">
+<title>Integracja Looker Studio: automatyzacje i AI | Paweł Stelmakh</title>
+<meta name="description" content="Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.">
 <meta name="author" content="Paweł">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#201e1f">
@@ -12,8 +12,8 @@
 <meta name="geo.region" content="PL">
 <meta name="geo.placename" content="Polska">
 <link rel="canonical" href="https://pawelsweb.pl/integrations/looker-studio/">
-<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/integrations/looker-studio/">
-<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/pl/integrations/looker-studio/">
+<link rel="alternate" hreflang="pl" href="https://pawelsweb.pl/integrations/looker-studio/">
+<link rel="alternate" hreflang="en" href="https://pawelsweb.pl/en/integrations/looker-studio/">
 <link rel="alternate" hreflang="uk" href="https://pawelsweb.pl/ua/integrations/looker-studio/">
 <link rel="alternate" hreflang="x-default" href="https://pawelsweb.pl/integrations/looker-studio/">
 
@@ -26,21 +26,21 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pawelsweb.pl/integrations/looker-studio/">
-<meta property="og:site_name" content="Paweł Stelmakh — AI and automation">
-<meta property="og:locale" content="en_GB">
-<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:site_name" content="Paweł Stelmakh — AI i automatyzacje">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:locale:alternate" content="uk_UA">
-<meta property="og:title" content="Looker Studio integration: automation and AI | Paweł Stelmakh">
-<meta property="og:description" content="We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.">
+<meta property="og:title" content="Integracja Looker Studio: automatyzacje i AI | Paweł Stelmakh">
+<meta property="og:description" content="Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.">
 <meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
+<meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Looker Studio integration: automation and AI | Paweł Stelmakh">
-<meta name="twitter:description" content="We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.">
+<meta name="twitter:title" content="Integracja Looker Studio: automatyzacje i AI | Paweł Stelmakh">
+<meta name="twitter:description" content="Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.">
 <meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1755,6 +1755,14 @@ summary{font-size:16px!important}
 @keyframes lg3Spin{from{transform:rotateX(-28deg) rotateY(38deg)}to{transform:rotateX(-28deg) rotateY(398deg)}}
 @keyframes lg3Core{from{transform:rotateY(-38deg) rotateX(28deg)}to{transform:rotateY(-398deg) rotateX(28deg)}}
 @media (prefers-reduced-motion:reduce){.lg3-c,.lg3-c b{animation:none}}
+/* Paul, 2026-12-08: WhatsApp and Telegram icons were too big on desktop and phone. Header: 28 px logo in the same 42 px tap area;
+   floating: WhatsApp 44 px, Telegram 38 px, both centred on the chat button above it */
+.nav a.wa svg{width:28px!important;height:28px!important}
+@media(max-width:440px){.nav a.wa svg{width:26px!important;height:26px!important}}
+html a.fab{width:44px!important;height:44px!important;right:22px!important}
+html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
+html a.fab.fab-tg{bottom:76px!important}
+body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
 </style>
 </head>
 <body id="top">
@@ -1764,27 +1772,27 @@ summary{font-size:16px!important}
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span><span class="caret"></span></a>
     <nav class="menu" aria-label="Menu">
-      <a href="/#rozwiazania">Solutions</a><a href="/#wdrozenia">Case studies</a><a href="/web/">Websites &amp; SEO</a><a href="/pricing/">Pricing</a><a href="/#omnie">About us</a><a href="/#faq">FAQ</a>
+      <a href="/#rozwiazania">Rozwiązania</a><a href="/#wdrozenia">Wdrożenia</a><a href="/web/">Strony i SEO</a><a href="/pricing/">Cennik</a><a href="/#omnie">O nas</a><a href="/#faq">FAQ</a><a href="/blog/">Blog</a>
     </nav>
     <div class="nav-r">
-      <span class="clock" title="Time in Warsaw"><span class="clock-c">Warsaw</span><time id="clockT">--:--</time></span>
-      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Language: English" aria-expanded="false" aria-controls="langPop">EN</button><div class="lang-pop" id="langPop" aria-label="Language" hidden><a class="lang-o on" href="/integrations/looker-studio/" hreflang="en" lang="en" aria-current="page"><b>EN</b><span>English</span></a><a class="lang-o" href="/pl/integrations/looker-studio/" hreflang="pl" lang="pl"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/ua/integrations/looker-studio/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
+      <span class="clock" title="Czas w Warszawie"><span class="clock-c">Warszawa</span><time id="clockT">--:--</time></span>
+      <div class="lang"><button class="lang-btn" id="langBtn" type="button" aria-label="Język: Polski" aria-expanded="false" aria-controls="langPop">PL</button><div class="lang-pop" id="langPop" aria-label="Język" hidden><a class="lang-o on" href="/integrations/looker-studio/" hreflang="pl" lang="pl" aria-current="page"><b>PL</b><span>Polski</span></a><a class="lang-o" href="/en/integrations/looker-studio/" hreflang="en" lang="en"><b>EN</b><span>English</span></a><a class="lang-o" href="/ua/integrations/looker-studio/" hreflang="uk" lang="uk"><b>UA</b><span>Українська</span></a></div></div>
       <div class="pal">
-        <button class="pal-btn" id="palBtn" type="button" aria-label="Colour palette" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
-        <div class="pal-pop" id="palPop" role="dialog" aria-label="Colour palette" hidden>
-          <div class="pal-h">Colour palette</div>
+        <button class="pal-btn" id="palBtn" type="button" aria-label="Paleta kolorów" aria-expanded="false" aria-controls="palPop"><span class="pal-ic"></span></button>
+        <div class="pal-pop" id="palPop" role="dialog" aria-label="Paleta kolorów" hidden>
+          <div class="pal-h">Paleta kolorów</div>
           <div class="pal-grid">
             <button class="pal-o" type="button" data-pal="pin" style="--p1:#daff02;--p2:#fe572a;--p3:#685bc7"><span class="pal-d"><i></i><i></i><i></i></span><span>Pantone</span></button>
-            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Orange</span></button>
+            <button class="pal-o" type="button" data-pal="orange" style="--p1:#ffd166;--p2:#ff6d29;--p3:#c2410c"><span class="pal-d"><i></i><i></i><i></i></span><span>Pomarańcz</span></button>
             <button class="pal-o" type="button" data-pal="ocean" style="--p1:#9ef0ff;--p2:#2f6bff;--p3:#0ea5a4"><span class="pal-d"><i></i><i></i><i></i></span><span>Ocean</span></button>
-            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Berry</span></button>
-            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Forest</span></button>
+            <button class="pal-o" type="button" data-pal="berry" style="--p1:#ffc8e6;--p2:#ff2e7e;--p3:#7c3aed"><span class="pal-d"><i></i><i></i><i></i></span><span>Jagoda</span></button>
+            <button class="pal-o" type="button" data-pal="forest" style="--p1:#c6f68d;--p2:#12a26b;--p3:#0e7490"><span class="pal-d"><i></i><i></i><i></i></span><span>Las</span></button>
             <button class="pal-o" type="button" data-pal="mono" style="--p1:#f3f0eb;--p2:#55535a;--p3:#8d8a93"><span class="pal-d"><i></i><i></i><i></i></span><span>Mono</span></button>
           </div>
-          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Custom colour"><span class="pal-own-sw"></span><span>Custom colour <small>pick any — everything else adapts to it</small></span></label>
+          <label class="pal-own"><input type="color" id="palOwn" value="#fe572a" aria-label="Własny kolor"><span class="pal-own-sw"></span><span>Własny kolor <small>wybierz dowolny — reszta dopasuje się sama</small></span></label>
         </div>
       </div>
-      <button class="tt" id="themeToggle" type="button" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="tt" id="themeToggle" type="button" aria-label="Przełącz tryb jasny/ciemny"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="wa" href="https://wa.me/48500864204" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic-wa" viewBox="-20 -20 400 402" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#25D366" stroke-width="40" stroke-linejoin="round" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Z"/><path fill="#fff" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Z"/><path fill="#fff" d="M262.475 216.777c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z"/></svg><span>WhatsApp</span></a>
       <a class="wa wa-tg" href="https://t.me/Paulstelmakh" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic-tg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><use href="#bi-telegram"/></svg></a>
     </div>
@@ -1825,85 +1833,85 @@ summary{font-size:16px!important}
 <section class="pf-hero ax-hero" id="aplikacja">
  <div class="wrap ax-hg">
   <div class="ax-ht">
-   <nav class="ax-crumb" aria-label="Breadcrumb" data-anim><a href="/">Home</a><i>/</i><a href="/#integracje">Integrations</a><i>/</i><span aria-current="page">Looker Studio</span></nav>
-   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><span class="ax-cat">Data and analytics</span></div>
-   <h1 class="ax-h1" data-anim style="--d:.1s"><em>Looker Studio</em> integration</h1>
-   <p class="lead ax-lead" data-anim style="--d:.2s">We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.</p>
-   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Let's discuss the integration <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">See an example</a></div>
-   <ul class="ax-pts" data-anim style="--d:.4s"><li>Official API and webhooks</li><li>Access stays with you</li><li>Support after launch</li></ul>
+   <nav class="ax-crumb" aria-label="Ścieżka" data-anim><a href="/">Strona główna</a><i>/</i><a href="/#integracje">Integracje</a><i>/</i><span aria-current="page">Looker Studio</span></nav>
+   <div class="ax-id" data-anim style="--d:.05s"><span class="ax-logo"><svg class="ax-lg bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><span class="ax-cat">Dane i analityka</span></div>
+   <h1 class="ax-h1" data-anim style="--d:.1s">Integracja <em>Looker Studio</em></h1>
+   <p class="lead ax-lead" data-anim style="--d:.2s">Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.</p>
+   <div class="hero-cta ax-cta" data-anim style="--d:.3s"><a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy integrację <span class="arr">→</span></a><a class="btn btn-line" href="#scenariusz">Zobacz przykład</a></div>
+   <ul class="ax-pts" data-anim style="--d:.4s"><li>Oficjalne API i webhooki</li><li>Dostępy zostają u Ciebie</li><li>Opieka po wdrożeniu</li></ul>
   </div>
-  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Looker Studio <i>/</i> <b>Report data sources</b></span></div><div class="ap-main"><div class="ap-h"><span>Report data sources</span><span class="ap-pill"><i class="live-dot"></i>Live</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>Source</span><span>Connector</span><span>Updated</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>Orders</span><span>BigQuery</span><span>10.12 07:15</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">Connecting</span><span class="ap-pill ok" data-s="2">Up to date</span></span></div><div class="ap-tr"><span>GA4 – shop</span><span>Google Analytics</span><span>10.12 07:00</span><span class="ap-pill ok">Up to date</span></div><div class="ap-tr"><span>Campaigns</span><span>Google Ads</span><span>10.12 07:00</span><span class="ap-pill ok">Up to date</span></div><div class="ap-tr"><span>Leads</span><span>Google Sheets</span><span>10.12 06:45</span><span class="ap-pill ok">Up to date</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-gmail"/></svg></span><span>Weekly report emailed to the team</span></div></div></div></div>
+  <div class="ax-stage" data-anim style="--d:.25s" aria-hidden="true"><div class="ap ap-sc ax-sc ax-k-grid" data-t="700 2100 3300" data-hold="3400"><div class="ap-side"><span class="ax-brand"><svg class="ax-bl bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><svg><use href="#ap-i-grid"/></svg><svg><use href="#ap-i-chart"/></svg><svg><use href="#ap-i-gear"/></svg></div><div class="ap-top"><span class="ap-crumb">Looker Studio <i>/</i> <b>Źródła danych raportu</b></span></div><div class="ap-main"><div class="ap-h"><span>Źródła danych raportu</span><span class="ap-pill"><i class="live-dot"></i>Na żywo</span></div><div class="ap-tbl ax-tbl"><div class="ap-tr ap-th"><span>Źródło</span><span>Konektor</span><span>Aktualizacja</span><span>Status</span></div><div class="ap-tr ax-new" data-s="1"><span>Zamówienia</span><span>BigQuery</span><span>10.12 07:15</span><span class="ap-sw r"><span class="ap-pill wait" data-e="2">Łączenie</span><span class="ap-pill ok" data-s="2">Aktualne</span></span></div><div class="ap-tr"><span>GA4 – sklep</span><span>Google Analytics</span><span>10.12 07:00</span><span class="ap-pill ok">Aktualne</span></div><div class="ap-tr"><span>Kampanie</span><span>Google Ads</span><span>10.12 07:00</span><span class="ap-pill ok">Aktualne</span></div><div class="ap-tr"><span>Leady</span><span>Google Sheets</span><span>10.12 06:45</span><span class="ap-pill ok">Aktualne</span></div></div><div class="ap-toast" data-s="3"><span class="ax-ti"><svg class="bi" aria-hidden="true" focusable="false"><use href="#bi-gmail"/></svg></span><span>Raport tygodniowy wysłany e-mailem do zespołu</span></div></div></div></div>
  </div>
 </section>
 <section class="ax-sec ax-about" id="o-aplikacji">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">About the app</span><h2 class="h2">Looker Studio <em>in your business</em></h2><p class="lead">Google's free tool for browser-based reports. It has built-in connectors for Google Analytics, Google Ads, Sheets and BigQuery, and links other sources through partner or custom connectors.</p></div>
-  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>What it does for your business</h4><ul class="dt-list"><li>One link to the report instead of summaries compiled every week.</li><li>Data from ads, your website and sales side by side, in one view.</li><li>The report opens in the browser, with no software to install and no extra licences.</li></ul></div>
+  <div data-reveal><span class="eyebrow">O aplikacji</span><h2 class="h2">Looker Studio <em>w Twojej firmie</em></h2><p class="lead">Bezpłatne narzędzie Google do raportów w przeglądarce. Ma wbudowane konektory do Google Analytics, Google Ads, Sheets i BigQuery, a inne źródła łączy przez konektory partnerów lub własne.</p></div>
+  <div class="dt-card ax-ben" data-reveal style="--i:1"><h4>Co daje Twojej firmie</h4><ul class="dt-list"><li>Jeden link do raportu zamiast co tygodnia składanych zestawień.</li><li>Dane z reklam, strony i sprzedaży obok siebie, w jednym widoku.</li><li>Raport otwiera się w przeglądarce, bez instalowania programów i dodatkowych licencji.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-uses" id="mozliwosci">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Capabilities</span><h2 class="h2">What we can <em>automate</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Możliwości</span><h2 class="h2">Co możemy <em>zautomatyzować</em></h2></div>
   <div class="ax-ug">
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Customer acquisition cost</h3><p>Campaign costs from Google Ads and Meta set against shop orders show what each customer costs.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Google Business Profile performance</h3><p>Views, calls and direction requests from Google Business Profile for every location on one page.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Filters for managers</h3><p>A manager picks the region, period and channel, and the charts recalculate without anyone having to request a new summary.</p></div>
-   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>A connector for your system</h3><p>When a system has no ready-made connector, we write a custom one in Apps Script that pulls data via the API.</p></div>
-   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Search Console data</h3><p>Queries, clicks and positions from Google Search Console show which pages bring in customers from search.</p></div>
-   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Comparison with the previous period</h3><p>Every metric shows the change against the previous period, so a drop is visible straight away.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg></span><h3>Koszt pozyskania klienta</h3><p>Koszty kampanii z Google Ads i Meta zestawione z zamówieniami ze sklepu pokazują, ile kosztuje jeden klient.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chat"/></svg></span><h3>Wyniki Profilu Firmy w Google</h3><p>Wyświetlenia, telefony i prośby o trasę z Profilu Firmy w Google dla każdej lokalizacji na jednej stronie.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-bell"/></svg></span><h3>Filtry dla kierowników</h3><p>Kierownik wybiera region, okres i kanał, a wykresy przeliczają się bez zamawiania nowego zestawienia.</p></div>
+   <div class="ax-u" data-reveal style="--i:0"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-doc"/></svg></span><h3>Konektor do Twojego systemu</h3><p>Gdy system nie ma gotowego konektora, piszemy własny w Apps Script, który pobiera dane przez API.</p></div>
+   <div class="ax-u" data-reveal style="--i:1"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-users"/></svg></span><h3>Dane z Search Console</h3><p>Frazy, kliknięcia i pozycje z Google Search Console pokazują, które strony przyprowadzają klientów z wyszukiwarki.</p></div>
+   <div class="ax-u" data-reveal style="--i:2"><span class="ax-ui" aria-hidden="true"><svg class="ax-sv"><use href="#ap-i-chart"/></svg></span><h3>Porównanie z poprzednim okresem</h3><p>Każdy wskaźnik pokazuje zmianę względem poprzedniego okresu, więc spadek widać od razu.</p></div>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-scn" id="scenariusz">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Example</span><h2 class="h2">Example <em>scenario</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Przykład</span><h2 class="h2">Przykładowy <em>scenariusz</em></h2></div>
   <ol class="ax-steps" data-reveal style="--i:1">
-   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><p>WooCommerce orders flow into BigQuery</p></li>
-   <li class="ax-st" style="--i:1"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><p>Google Analytics data comes in automatically</p></li>
-   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>The report links sales to campaigns</p></li>
-   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>On Monday, the team gets the report by email</p></li>
+   <li class="ax-st" style="--i:0"><span class="ax-sn"><svg class="bi ax-si bi-m" style="--c:#4285F4" aria-hidden="true" focusable="false"><use href="#bi-lookerstudio"/></svg></span><p>Zamówienia z WooCommerce trafiają do BigQuery</p></li>
+   <li class="ax-st" style="--i:1"><span class="ax-sn"><svg class="bi ax-si" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><p>Dane z Google Analytics dochodzą same</p></li>
+   <li class="ax-st" style="--i:2"><span class="ax-sn">03</span><p>Raport łączy sprzedaż z kampaniami</p></li>
+   <li class="ax-st" style="--i:3"><span class="ax-sn">04</span><p>W poniedziałek zespół dostaje raport e-mailem</p></li>
   </ol>
  </div>
 </section>
 <section class="ax-sec ax-how" id="wdrozenie">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">Build</span><h2 class="h2">How we <em>integrate it</em></h2>
-   <ol class="dt-steps ax-hs"><li>We agree the metrics and the report's audience before choosing any charts.</li><li>We move non-Google data into Sheets or BigQuery and connect it with built-in connectors.</li><li>We build the report with filters and set up permissions and email delivery.</li></ol>
-   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Simple integration: a few days. A full process across several systems: two to several weeks.</span></p></div>
-  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Security and access</h4><ul class="dt-list"><li>We connect through the official API and webhooks, with the narrowest permissions needed.</li><li>Accounts, keys and data stay with you — you can revoke access at any time.</li><li>We process only the data the integration needs to work, in line with GDPR.</li></ul></div>
+  <div data-reveal><span class="eyebrow">Wdrożenie</span><h2 class="h2">Jak to <em>integrujemy</em></h2>
+   <ol class="dt-steps ax-hs"><li>Ustalamy wskaźniki i odbiorców raportu, zanim wybierzemy wykresy.</li><li>Dane spoza Google przenosimy do Sheets lub BigQuery i łączymy wbudowanymi konektorami.</li><li>Budujemy raport z filtrami, ustawiamy uprawnienia i wysyłkę e-mailem.</li></ol>
+   <p class="ax-time"><svg class="ax-sv"><use href="#ap-i-bolt"/></svg><span>Prosta integracja: kilka dni. Pełny proces z kilkoma systemami: od dwóch do kilku tygodni.</span></p></div>
+  <div class="dt-card ax-sec-card" data-reveal style="--i:1"><h4>Bezpieczeństwo i dostęp</h4><ul class="dt-list"><li>Łączymy się przez oficjalne API i webhooki, z najwęższymi potrzebnymi uprawnieniami.</li><li>Konta, klucze i dane zostają u Ciebie — w każdej chwili możesz odebrać dostęp.</li><li>Przetwarzamy tylko dane potrzebne do działania integracji, zgodnie z RODO.</li></ul></div>
  </div>
 </section>
 <section class="ax-sec ax-faq" id="pytania">
  <div class="wrap ax-two">
-  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Frequently asked <em>questions</em></h2><p class="lead">Don't see your question here? Write to us — we'll reply within a few hours.</p></div>
+  <div data-reveal><span class="eyebrow">FAQ</span><h2 class="h2">Najczęstsze <em>pytania</em></h2><p class="lead">Nie ma tu Twojego pytania? Napisz — odpowiemy w ciągu kilku godzin.</p></div>
   <div class="faq-list" data-reveal style="--i:1">
-   <details class="q"><summary>Is Looker Studio paid?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">The basic version is free. The paid Looker Studio Pro adds, among other things, team report management and Google support. Partner connectors and BigQuery with large data volumes can also cost money, paid directly to the providers.</div></details>
-   <details class="q"><summary>How often is the data refreshed?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Looker Studio fetches data at the refresh frequency set for each data source. We match it to the report's needs and query costs, and show the date of the latest data in the report.</div></details>
-   <details class="q"><summary>Who can see the data in the report?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">You share the report like any Google file: with specific people, a group or your company domain. We also set whether data is fetched with the owner's or the viewer's credentials, which lets you restrict access to the sources.</div></details>
-   <details class="q"><summary>What about data from non-Google tools?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">We move it into Google Sheets or BigQuery with an automation, or use a partner connector. For larger data volumes BigQuery is the better choice, because the report runs faster and the history is preserved.</div></details>
+   <details class="q"><summary>Czy Looker Studio jest płatne?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Podstawowa wersja jest bezpłatna. Płatna wersja Looker Studio Pro dodaje m.in. zarządzanie raportami w zespole i wsparcie Google. Płatne bywają też konektory partnerów oraz BigQuery przy dużych danych, opłacane bezpośrednio u dostawców.</div></details>
+   <details class="q"><summary>Jak często odświeżają się dane?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Looker Studio pobiera dane ze źródła z częstotliwością odświeżania ustawioną dla każdego źródła danych. Dobieramy ją do potrzeb raportu i kosztów zapytań, a w raporcie pokazujemy datę ostatnich danych.</div></details>
+   <details class="q"><summary>Kto widzi dane w raporcie?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Raport udostępniasz jak plik Google: konkretnym osobom, grupie lub domenie firmy. Ustawiamy też, czy dane są pobierane z uprawnieniami właściciela, czy osoby oglądającej, co pozwala ograniczyć dostęp do źródeł.</div></details>
+   <details class="q"><summary>Co z danymi z narzędzi spoza Google?<span class="q-ic" aria-hidden="true"></span></summary><div class="q-a">Przenosimy je do Google Sheets lub BigQuery automatyzacją albo używamy konektora partnera. Przy większych ilościach danych lepsza jest baza BigQuery, bo raport działa szybciej, a historia zostaje zachowana.</div></details>
   </div>
  </div>
 </section>
 <section class="ax-sec ax-rel" id="powiazane">
  <div class="wrap">
-  <div class="sec-head" data-reveal><span class="eyebrow">Integrations</span><h2 class="h2">Often connected <em>together</em></h2></div>
+  <div class="sec-head" data-reveal><span class="eyebrow">Integracje</span><h2 class="h2">Często łączymy <em>razem</em></h2></div>
   <div class="ax-rg">
-   <a class="ax-rc" href="/integrations/google-analytics/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><b>Google Analytics</b><small>Data and analytics</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/bigquery/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#669DF6" aria-hidden="true" focusable="false"><use href="#bi-bigquery"/></svg></span><b>BigQuery</b><small>Data and analytics</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
-   <a class="ax-rc" href="/integrations/google-sheets/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googlesheets"/></svg></span><b>Google Sheets</b><small>Data and analytics</small><span class="ax-go">See the integration <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/google-analytics/" data-reveal style="--i:0"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googleanalytics"/></svg></span><b>Google Analytics</b><small>Dane i analityka</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/bigquery/" data-reveal style="--i:1"><span class="ax-rl"><svg class="ax-lg bi-m" style="--c:#669DF6" aria-hidden="true" focusable="false"><use href="#bi-bigquery"/></svg></span><b>BigQuery</b><small>Dane i analityka</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
+   <a class="ax-rc" href="/integrations/google-sheets/" data-reveal style="--i:2"><span class="ax-rl"><svg class="ax-lg" aria-hidden="true" focusable="false"><use href="#bi-googlesheets"/></svg></span><b>Google Sheets</b><small>Dane i analityka</small><span class="ax-go">Zobacz integrację <span aria-hidden="true">→</span></span></a>
   </div>
-  <p class="ax-all" data-reveal><a href="/#integracje">All integrations</a></p>
+  <p class="ax-all" data-reveal><a href="/#integracje">Wszystkie integracje</a></p>
  </div>
 </section>
 </article>
 <footer class="foot" id="kontakt">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">An AI, automation and web studio. Poland · EU · USA.</p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="/#rozwiazania">Solutions</a></li><li><a href="/#wdrozenia">Case studies</a></li><li><a href="/#zespol">Team</a></li><li><a href="/web/">Websites &amp; SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Mon – Fri: 9:00 – 18:00</li><li>Message us on WhatsApp or Telegram — we reply within a few hours and will prepare a free quote.</li></ul></div>
+      <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
+      <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="/#rozwiazania">Rozwiązania</a></li><li><a href="/#wdrozenia">Wdrożenia</a></li><li><a href="/#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
-    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. All rights reserved.</span><span class="foot-lang"><a href="/integrations/looker-studio/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/pl/integrations/looker-studio/" hreflang="pl" lang="pl">PL</a><a href="/ua/integrations/looker-studio/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warsaw · <time id="clockF">--:--:--</time></span><a href="/privacy/">Privacy policy</a><a href="#top">↑ Back to top</a></div>
+    <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/integrations/looker-studio/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/integrations/looker-studio/" hreflang="en" lang="en">EN</a><a href="/ua/integrations/looker-studio/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
 </footer>
 
@@ -1913,21 +1921,21 @@ summary{font-size:16px!important}
 <div class="dt" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtTitle" hidden>
  <div class="dt-scrim" data-dt-close></div>
  <div class="dt-win" tabindex="-1">
-  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dt-top"><span class="dt-crumb" id="dtCrumb"></span><button class="dt-x" type="button" data-dt-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dt-body" id="dtBody"></div>
  </div>
 </div>
 
-<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-  <span class="lb-hint">↕ Scroll to see the whole page</span>
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Project preview"><figcaption></figcaption></figure>
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd projektu">
+  <span class="lb-hint">↕ Przewiń, aby zobaczyć całą stronę</span>
+  <button class="lb-close" type="button" aria-label="Zamknij">×</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Podgląd projektu"><figcaption></figcaption></figure>
 </div>
-<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="App screenshots">
-  <button class="gal-close" type="button" aria-label="Close">×</button>
-  <button class="gal-nav gal-prev" type="button" aria-label="Previous">‹</button>
-  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="App screenshot">
-  <button class="gal-nav gal-next" type="button" aria-label="Next">›</button>
+<div class="gal" id="gallery" role="dialog" aria-modal="true" aria-label="Zrzuty ekranu aplikacji">
+  <button class="gal-close" type="button" aria-label="Zamknij">×</button>
+  <button class="gal-nav gal-prev" type="button" aria-label="Poprzedni">‹</button>
+  <img class="gal-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Zrzut ekranu aplikacji">
+  <button class="gal-nav gal-next" type="button" aria-label="Następny">›</button>
   <div class="gal-counter"></div>
 </div>
 
@@ -2031,13 +2039,13 @@ summary{font-size:16px!important}
     const order=[2,5,0,7,3,6,1,4]; let k=0, timers=[], running=false;
     const T=(f,ms)=>timers.push(setTimeout(f,ms));
     function step(){
-      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Done ✓';
+      const a=A[order[k++%order.length]%A.length]; a.box.classList.add('done'); a.st.textContent='Gotowe ✓';
       T(()=>a.box.classList.add('sw'),1100);
-      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='In progress'; a.box.classList.remove('done','sw')},1450);
+      T(()=>{a.i=(a.i+1)%a.tasks.length; const [p,x]=a.tasks[a.i]; a.p.textContent=p; a.t.textContent=x; a.st.textContent='W toku'; a.box.classList.remove('done','sw')},1450);
       T(step,1700);
     }
     const start=()=>{if(running)return; running=true; T(step,900)}, stop=()=>{running=false; timers.forEach(clearTimeout); timers=[];
-      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='In progress'})};
+      A.forEach(a=>{a.box.classList.remove('done','sw'); a.st.textContent='W toku'})};
     let vis=false;
     new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting; vis&&!document.hidden?start():stop()}),{threshold:.15}).observe(sec);
     document.addEventListener('visibilitychange',()=>{document.hidden?stop():(vis&&start())});
@@ -2274,34 +2282,34 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Looker Studio paid?",
+      "name": "Czy Looker Studio jest płatne?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The basic version is free. The paid Looker Studio Pro adds, among other things, team report management and Google support. Partner connectors and BigQuery with large data volumes can also cost money, paid directly to the providers."
+        "text": "Podstawowa wersja jest bezpłatna. Płatna wersja Looker Studio Pro dodaje m.in. zarządzanie raportami w zespole i wsparcie Google. Płatne bywają też konektory partnerów oraz BigQuery przy dużych danych, opłacane bezpośrednio u dostawców."
       }
     },
     {
       "@type": "Question",
-      "name": "How often is the data refreshed?",
+      "name": "Jak często odświeżają się dane?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Looker Studio fetches data at the refresh frequency set for each data source. We match it to the report's needs and query costs, and show the date of the latest data in the report."
+        "text": "Looker Studio pobiera dane ze źródła z częstotliwością odświeżania ustawioną dla każdego źródła danych. Dobieramy ją do potrzeb raportu i kosztów zapytań, a w raporcie pokazujemy datę ostatnich danych."
       }
     },
     {
       "@type": "Question",
-      "name": "Who can see the data in the report?",
+      "name": "Kto widzi dane w raporcie?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You share the report like any Google file: with specific people, a group or your company domain. We also set whether data is fetched with the owner's or the viewer's credentials, which lets you restrict access to the sources."
+        "text": "Raport udostępniasz jak plik Google: konkretnym osobom, grupie lub domenie firmy. Ustawiamy też, czy dane są pobierane z uprawnieniami właściciela, czy osoby oglądającej, co pozwala ograniczyć dostęp do źródeł."
       }
     },
     {
       "@type": "Question",
-      "name": "What about data from non-Google tools?",
+      "name": "Co z danymi z narzędzi spoza Google?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We move it into Google Sheets or BigQuery with an automation, or use a partner connector. For larger data volumes BigQuery is the better choice, because the report runs faster and the history is preserved."
+        "text": "Przenosimy je do Google Sheets lub BigQuery automatyzacją albo używamy konektora partnera. Przy większych ilościach danych lepsza jest baza BigQuery, bo raport działa szybciej, a historia zostaje zachowana."
       }
     }
   ]
