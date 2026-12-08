@@ -76,3 +76,76 @@ html a.fab{width:44px!important;height:44px!important;right:22px!important}
 html a.fab.fab-tg{width:38px!important;height:38px!important;right:25px!important}
 html a.fab.fab-tg{bottom:76px!important}
 body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px)!important}
+/* ===== Paul, 2026-12-08: big 3D cube (the logo mark) on the right of the home hero — glass faces with a digital grid and a scan line,
+   glowing core, counter-rotating wire cube inside, two orbits. Motion: transform/opacity only; paused off screen. ===== */
+.hero-3d .wrap.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:clamp(6px,2vw,24px)}
+.hero-3d .hero-txt{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hc{--S:clamp(118px,34vw,150px);--h:calc(var(--S) / 2);--tx:0deg;--ty:0deg;position:relative;width:calc(var(--S) * 1.85);height:calc(var(--S) * 1.75);display:grid;place-items:center;perspective:calc(var(--S) * 4.2)}
+.hc::before{content:"";position:absolute;inset:-6%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--or) 20%,transparent),color-mix(in srgb,var(--a3) 10%,transparent) 55%,transparent)}
+.hc-scene{position:relative;width:var(--S);height:var(--S);transform-style:preserve-3d;transform:rotateX(var(--ty)) rotateY(var(--tx));transition:transform .9s var(--ease)}
+.hc-float{position:absolute;inset:0;transform-style:preserve-3d;animation:hcBob 6s ease-in-out infinite alternate}
+.hc-rot{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(36deg);animation:hcSpin 18s linear infinite}
+.hc-cube{position:absolute;inset:0;transform-style:preserve-3d}
+.hc-f{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--S) * .07);box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--or) 85%,#fff);
+  background:radial-gradient(70% 60% at 25% 20%,rgba(255,255,255,.28),transparent 60%),
+    repeating-linear-gradient(0deg,color-mix(in srgb,#fff 22%,transparent) 0 1px,transparent 1px 12.5%),
+    repeating-linear-gradient(90deg,color-mix(in srgb,#fff 22%,transparent) 0 1px,transparent 1px 12.5%),
+    linear-gradient(135deg,color-mix(in srgb,var(--or) 26%,transparent),color-mix(in srgb,var(--a3) 28%,transparent));
+  box-shadow:inset 0 0 calc(var(--S) * .14) color-mix(in srgb,var(--or) 40%,transparent)}
+.hc-f::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(255,255,255,.38),transparent);
+  transform:translateY(0);animation:hcScan 4.8s linear infinite}
+.hc-f:nth-child(1){transform:translateZ(var(--h))}
+.hc-f:nth-child(2){transform:rotateY(180deg) translateZ(var(--h))}
+.hc-f:nth-child(3){transform:rotateY(90deg) translateZ(var(--h))}
+.hc-f:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h))}
+.hc-f:nth-child(5){transform:rotateX(90deg) translateZ(var(--h))}
+.hc-f:nth-child(6){transform:rotateX(-90deg) translateZ(var(--h))}
+.hc-f:nth-child(2)::after{animation-delay:-1.2s}.hc-f:nth-child(3)::after{animation-delay:-2.4s}.hc-f:nth-child(4)::after{animation-delay:-3.6s}
+.hc-f:nth-child(5)::after{animation-delay:-.6s}.hc-f:nth-child(6)::after{animation-delay:-3s}
+/* inner wire cube, turning the other way */
+.hc-in{--s2:calc(var(--S) * .44);position:absolute;left:50%;top:50%;width:var(--s2);height:var(--s2);margin:calc(var(--s2) / -2) 0 0 calc(var(--s2) / -2);transform-style:preserve-3d;animation:hcIn 11s linear infinite}
+.hc-in i{position:absolute;inset:0;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--a3) 75%,#fff);border-radius:calc(var(--S) * .03);background:color-mix(in srgb,var(--a3) 8%,transparent)}
+.hc-in i:nth-child(1){transform:translateZ(calc(var(--s2) / 2))}
+.hc-in i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s2) / 2))}
+.hc-in i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s2) / 2))}
+.hc-in i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s2) / 2))}
+.hc-in i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s2) / 2))}
+.hc-in i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s2) / 2))}
+/* glowing core: counter-rotates so it always faces the viewer, and pulses */
+.hc-core{position:absolute;left:50%;top:50%;width:calc(var(--S) * .26);height:calc(var(--S) * .26);margin:calc(var(--S) * -.13) 0 0 calc(var(--S) * -.13);
+  transform:rotateY(-36deg) rotateX(24deg);animation:hcCore 18s linear infinite}
+.hc-core i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fff 0 14%,var(--or) 50%,color-mix(in srgb,var(--or) 25%,transparent) 74%,transparent);
+  box-shadow:0 0 calc(var(--S) * .12) color-mix(in srgb,var(--or) 70%,transparent);animation:hcPulse 2.6s ease-in-out infinite}
+/* orbits with a travelling dot */
+.hc-ring{position:absolute;left:50%;top:50%;width:calc(var(--S) * 1.72);height:calc(var(--S) * 1.72);margin:calc(var(--S) * -.86) 0 0 calc(var(--S) * -.86);border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--a3) 38%,transparent)}
+.hc-ring::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or)}
+.hc-r1{transform:rotateX(74deg) rotateZ(0deg);animation:hcOrbit1 9s linear infinite}
+.hc-r2{width:calc(var(--S) * 1.5);height:calc(var(--S) * 1.5);margin:calc(var(--S) * -.75) 0 0 calc(var(--S) * -.75);border-color:color-mix(in srgb,var(--or) 34%,transparent);
+  transform:rotateY(64deg) rotateX(70deg) rotateZ(0deg);animation:hcOrbit2 13s linear infinite}
+.hc-r2::after{background:var(--a3);box-shadow:0 0 10px var(--a3)}
+.hc-sh{position:absolute;left:50%;bottom:2%;width:calc(var(--S) * 1.1);height:calc(var(--S) * .2);margin-left:calc(var(--S) * -.55);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--a3) 30%,transparent),transparent);animation:hcSh 6s ease-in-out infinite alternate}
+@keyframes hcSpin{0%{transform:rotateX(-24deg) rotateY(36deg)}50%{transform:rotateX(-36deg) rotateY(216deg)}100%{transform:rotateX(-24deg) rotateY(396deg)}}
+@keyframes hcCore{0%{transform:rotateY(-36deg) rotateX(24deg)}50%{transform:rotateY(-216deg) rotateX(36deg)}100%{transform:rotateY(-396deg) rotateX(24deg)}}
+@keyframes hcIn{from{transform:rotate3d(1,1,0,0deg)}to{transform:rotate3d(1,1,0,-360deg)}}
+@keyframes hcPulse{0%,100%{transform:scale(.86);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+@keyframes hcScan{to{transform:translateY(350%)}}
+@keyframes hcBob{from{transform:translateY(calc(var(--S) * -.04))}to{transform:translateY(calc(var(--S) * .04))}}
+@keyframes hcSh{from{transform:scale(.88);opacity:.75}to{transform:scale(1.04);opacity:1}}
+@keyframes hcOrbit1{to{transform:rotateX(74deg) rotateZ(360deg)}}
+@keyframes hcOrbit2{to{transform:rotateY(64deg) rotateX(70deg) rotateZ(-360deg)}}
+.hc-off *,.hc-off::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.hc *{animation:none!important}}
+@media(max-width:899px){.hero-3d .hero-cube{margin-top:clamp(8px,3vw,20px)}.hc-f::after{display:none}}
+@media(min-width:900px){
+  .hero-3d .wrap.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);justify-items:stretch;gap:clamp(24px,4vw,64px)}
+  .hero-3d .hero-txt{align-items:flex-start;text-align:left}
+  .hero-3d .hero-cube{justify-self:center;margin-top:0}
+  .hero-3d .hero-sub{margin-left:0;margin-right:0}
+  .hero-3d .hero-cta{justify-content:flex-start}
+  .hc{--S:clamp(180px,18vw,270px)}
+}
+/* header is tight around 1024 px: the Telegram button stays in the floating column there (was 1 px of horizontal scroll) */
+@media (min-width:981px) and (max-width:1080px){.nav .wa-tg{display:none}}

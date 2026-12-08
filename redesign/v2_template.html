@@ -991,8 +991,9 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140p
 
 <main>
 <!--ONLY:home-->
-<section class="hero hero-clean" id="hero">
-  <div class="wrap">
+<section class="hero hero-clean hero-3d" id="hero">
+  <div class="wrap hero-grid">
+   <div class="hero-txt">
     <span class="eyebrow live" data-anim><span class="live-dot"></span>Przyjmujemy nowe projekty · odpowiadamy w kilka godzin</span>
     <h1><span class="l1"><span class="w" style="--k:0">Systemy AI,</span></span><span class="l2"><em class="w" style="--k:1">które pracują</em> <span class="mark w" style="--k:2"><span class="mk" aria-hidden="true"><i></i></span>24/7.</span></span></h1>
     <p class="hero-sub" data-anim style="--d:.2s"><b>Projektujemy i wdrażamy rozwiązania AI dla firm.</b> Asystenci, automatyzacje, integracje, aplikacje i strony — tak, żeby rutyna działała sama, od pierwszej wiadomości klienta po fakturę.</p>
@@ -1000,6 +1001,20 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140p
       <a class="btn btn-blue" href="https://wa.me/48500864204" target="_blank" rel="noopener">Omówmy Twój projekt <span class="arr">→</span></a>
       <a class="btn btn-line" href="#rozwiazania">Zobacz rozwiązania</a>
     </div>
+   </div>
+   <div class="hero-cube" data-anim style="--d:.25s" aria-hidden="true">
+    <div class="hc">
+     <div class="hc-scene"><div class="hc-float">
+      <div class="hc-rot">
+       <div class="hc-cube"><i class="hc-f"></i><i class="hc-f"></i><i class="hc-f"></i><i class="hc-f"></i><i class="hc-f"></i><i class="hc-f"></i></div>
+       <div class="hc-in"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+       <b class="hc-core"><i></i></b>
+      </div>
+      <i class="hc-ring hc-r1"></i><i class="hc-ring hc-r2"></i>
+     </div></div>
+     <i class="hc-sh"></i>
+    </div>
+   </div>
   </div>
 </section>
 
@@ -1362,6 +1377,17 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
  const check=()=>{raf=0; const lim=innerHeight*.9; left=left.filter(h=>{if(h.getBoundingClientRect().top<lim){h.classList.add('hw-in'); return false} return true}); if(!left.length) removeEventListener('scroll',onS)};
  const onS=()=>{if(!raf) raf=requestAnimationFrame(check)};
  addEventListener('scroll',onS,{passive:true}); addEventListener('resize',onS); requestAnimationFrame(check);
+})();
+</script>
+<script>
+/* Paul, 2026-12-08: hero 3D cube: pauses off screen; on desktop it leans towards the cursor */
+(()=>{const hc=document.querySelector('.hc'); if(!hc) return;
+ new IntersectionObserver(es=>es.forEach(e=>hc.classList.toggle('hc-off',!e.isIntersecting))).observe(hc);
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const hero=document.getElementById('hero'); let raf=0,x=0,y=0;
+ hero.addEventListener('pointermove',e=>{x=e.clientX/innerWidth-.5; y=e.clientY/innerHeight-.5;
+  if(!raf) raf=requestAnimationFrame(()=>{raf=0; hc.style.setProperty('--tx',(x*26).toFixed(2)+'deg'); hc.style.setProperty('--ty',(-y*18).toFixed(2)+'deg')})},{passive:true});
+ hero.addEventListener('pointerleave',()=>{hc.style.setProperty('--tx','0deg'); hc.style.setProperty('--ty','0deg')});
 })();
 </script>
 </body>
