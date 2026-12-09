@@ -3549,6 +3549,12 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 140p
 .on-txt>p.on-lead{margin-top:28px;font-size:clamp(17px,1.4vw,19.5px);color:var(--ink)}
 .on-founder{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--ink)!important}
 .on-founder::before{content:"";width:22px;height:1.5px;border-radius:2px;background:var(--a2)}
+.on-li{display:flex;width:fit-content;align-items:center;gap:10px;margin-top:18px;padding:9px 16px 9px 11px;border-radius:999px;border:1px solid var(--glass-bd);background:var(--glass);box-shadow:inset 0 1px 0 var(--glass-hl);color:var(--ink);font-weight:500;font-size:15px;line-height:1;text-decoration:none;transition:border-color .2s,transform .2s}
+.on-li svg{width:20px;height:20px;flex:none;fill:rgb(10 102 194)}
+.on-li-ar{opacity:.55;font-size:13px;transition:transform .2s,opacity .2s}
+.on-li:hover{border-color:rgb(10 102 194);transform:translateY(-1px)}
+.on-li:hover .on-li-ar{opacity:1;transform:translate(2px,-2px)}
+.on-li:focus-visible{outline:2px solid rgb(10 102 194);outline-offset:3px}
 .on-txt .h2{font-size:clamp(36px,4.6vw,60px)}
 .on-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px;max-width:580px}
 .on-facts div{padding:16px 16px 14px;border-radius:var(--r);background:linear-gradient(180deg,var(--glass-hl),transparent 40%),var(--glass);border:1px solid var(--glass-bd);box-shadow:inset 0 1px 0 var(--glass-hl)}
@@ -5656,6 +5662,7 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126p
       <p class="on-lead">Prowadzimy własny sklep internetowy z oprogramowaniem dla małych firm i klientów indywidualnych w Ukrainie. Działa automatycznie przez całą dobę — od płatności, przez wydanie zamówienia, po obsługę klienta.</p>
       <p>Dziś te same rozwiązania wdrażamy dla firm i organizacji z Polski, UE i USA: asystentów AI, automatyzacje, integracje z CRM, dokumenty i aplikacje. Każdy projekt ma opiekuna, który odpowiada za termin i efekt.</p>
       <p class="on-founder">Studio założył Paweł Stelmakh.</p>
+      <a class="on-li" href="https://www.linkedin.com/in/pavlostelmakh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Profil na LinkedIn<span class="on-li-ar" aria-hidden="true">↗</span></a>
       <dl class="on-facts">
         <div><dt>24/7</dt><dd>tak działa nasz własny sklep</dd></div>
         <div><dt>PL · UE · USA</dt><dd>firmy, dla których pracujemy</dd></div>
@@ -5729,7 +5736,7 @@ body.pwa-on .fab.fab-tg{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126p
     <div class="foot-grid">
       <div><a class="brand" href="#top"><span class="lg3" aria-hidden="true"><span class="lg3-c"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span></span><span>Paweł&nbsp;<span class="sur">Stelmakh</span></span></a><p class="foot-tag">Studio AI, automatyzacji i stron internetowych. Polska · UE · USA.</p></div>
       <div><h4>Szybkie menu</h4><ul><li><a href="#top">Strona główna</a></li><li><a href="#rozwiazania">Rozwiązania</a></li><li><a href="#wdrozenia">Wdrożenia</a></li><li><a href="#zespol">Zespół</a></li><li><a href="/web/">Strony i SEO</a></li><li><a href="/pricing/">Cennik</a></li><li><a href="#faq">FAQ</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
+      <div><h4>Kontakt</h4><ul><li><a href="mailto:pashastelmah1234@gmail.com">pashastelmah1234@gmail.com</a></li><li><a href="https://wa.me/48500864204" target="_blank" rel="noopener">+48 500 864 204</a></li><li><a href="https://t.me/Paulstelmakh" target="_blank" rel="noopener">Telegram: @Paulstelmakh</a></li><li><a href="https://www.linkedin.com/in/pavlostelmakh" target="_blank" rel="noopener">LinkedIn: /in/pavlostelmakh</a></li><li>Pon – Pt: 9:00 – 18:00</li><li>Napisz na WhatsAppie lub Telegramie — odpowiadamy w kilka godzin i przygotujemy bezpłatną wycenę.</li></ul></div>
     </div>
     <div class="foot-bot"><span>© <span id="year">2026</span> Paweł Stelmakh. Wszelkie prawa zastrzeżone.</span><span class="foot-lang"><a href="/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/ua/" hreflang="uk" lang="uk">UA</a></span><span class="foot-clock">Warszawa · <time id="clockF">--:--:--</time></span><a href="/privacy/">Polityka prywatności</a><a href="#top">↑ Na górę</a></div>
   </div>
@@ -6556,7 +6563,8 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
       },
       "sameAs": [
         "https://wa.me/48500864204",
-        "https://t.me/Paulstelmakh"
+        "https://t.me/Paulstelmakh",
+        "https://www.linkedin.com/in/pavlostelmakh"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -6664,7 +6672,8 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
       "url": "https://pawelsweb.pl/",
       "image": "https://pawelsweb.pl/shots/pawel.jpg",
       "sameAs": [
-        "https://t.me/Paulstelmakh"
+        "https://t.me/Paulstelmakh",
+        "https://www.linkedin.com/in/pavlostelmakh"
       ],
       "worksFor": {
         "@id": "https://pawelsweb.pl/#business"
