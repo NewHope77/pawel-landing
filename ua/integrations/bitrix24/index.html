@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція Bitrix24: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Упорядковуємо Bitrix24 так, щоб він став центром роботи компанії: ліди з кожного каналу, угоди, завдання й документи поєднуються з вашим магазином, виставленням рахунків і месенджерами.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція Bitrix24: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Упорядковуємо Bitrix24 так, щоб він став центром роботи компанії: ліди з кожного каналу, угоди, завдання й документи поєднуються з вашим магазином, виставленням рахунків і месенджерами.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-n8n" viewBox="0 0 228 120"><path fill-rule="evenodd" clip-rule="evenodd" d="M204 48C192.817 48 183.42 40.3514 180.756 30H153.248C147.382 30 142.376 34.241 141.412 40.0272L140.425 45.9456C139.489 51.5648 136.646 56.4554 132.626 60C136.646 63.5446 139.489 68.4352 140.425 74.0544L141.412 79.9728C142.376 85.759 147.382 90 153.248 90H156.756C159.42 79.6486 168.817 72 180 72C193.255 72 204 82.7452 204 96C204 109.255 193.255 120 180 120C168.817 120 159.42 112.351 156.756 102H153.248C141.516 102 131.504 93.5181 129.575 81.9456L128.588 76.0272C127.624 70.241 122.618 66 116.752 66H107.244C104.58 76.3514 95.183 84 84 84C72.817 84 63.4204 76.3514 60.7561 66H47.2439C44.5796 76.3514 35.183 84 24 84C10.7452 84 0 73.2548 0 60C0 46.7452 10.7452 36 24 36C35.183 36 44.5796 43.6486 47.2439 54H60.7561C63.4204 43.6486 72.817 36 84 36C95.183 36 104.58 43.6486 107.244 54H116.752C122.618 54 127.624 49.759 128.588 43.9728L129.575 38.0544C131.504 26.4819 141.516 18 153.248 18L180.756 18C183.42 7.64864 192.817 0 204 0C217.255 0 228 10.7452 228 24C228 37.2548 217.255 48 204 48ZM204 36C210.627 36 216 30.6274 216 24C216 17.3726 210.627 12 204 12C197.373 12 192 17.3726 192 24C192 30.6274 197.373 36 204 36ZM24 72C30.6274 72 36 66.6274 36 60C36 53.3726 30.6274 48 24 48C17.3726 48 12 53.3726 12 60C12 66.6274 17.3726 72 24 72ZM96 60C96 66.6274 90.6274 72 84 72C77.3726 72 72 66.6274 72 60C72 53.3726 77.3726 48 84 48C90.6274 48 96 53.3726 96 60ZM192 96C192 102.627 186.627 108 180 108C173.373 108 168 102.627 168 96C168 89.3726 173.373 84 180 84C186.627 84 192 89.3726 192 96Z" fill="#ea4b71"/></symbol><symbol id="bi-bitrix24" viewBox="0 0 64 40"><image width="64" height="40" href="data:image/png;base64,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"/></symbol><symbol id="bi-fakturownia" viewBox="0 0 55 64"><image width="55" height="64" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/bitrix24/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/bitrix24/",
+      "name": "Інтеграція Bitrix24: автоматизація та AI | Paweł Stelmakh",
+      "description": "Упорядковуємо Bitrix24 так, щоб він став центром роботи компанії: ліди з кожного каналу, угоди, завдання й документи поєднуються з вашим магазином, виставленням рахунків і месенджерами.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/bitrix24/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/bitrix24/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/bitrix24/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція Bitrix24",
+          "item": "https://pawelsweb.pl/ua/integrations/bitrix24/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/bitrix24/#service",
+      "name": "Інтеграція Bitrix24",
+      "serviceType": "Інтеграція Bitrix24",
+      "description": "Упорядковуємо Bitrix24 так, щоб він став центром роботи компанії: ліди з кожного каналу, угоди, завдання й документи поєднуються з вашим магазином, виставленням рахунків і месенджерами.",
+      "url": "https://pawelsweb.pl/ua/integrations/bitrix24/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "CRM, продажі та команда"
+    }
+  ]
+}
+</script>
 </body>
 </html>

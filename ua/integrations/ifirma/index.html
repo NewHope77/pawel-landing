@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція iFirma: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Поєднуємо iFirma з магазином, платежами й системою продажів: рахунки виставляються через API iFirma, замовлення надходять через API замовлень, а бухгалтерія отримує повний комплект документів без переписування.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція iFirma: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Поєднуємо iFirma з магазином, платежами й системою продажів: рахунки виставляються через API iFirma, замовлення надходять через API замовлень, а бухгалтерія отримує повний комплект документів без переписування.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-allegro" viewBox="0 0 145 50"><g fill="#ff5a00"><path d="M141.72 16.69a13.1 13.1 0 0 0-20.7 0 13.59 13.59 0 0 0-2.46 8 13.59 13.59 0 0 0 2.46 8 13.1 13.1 0 0 0 20.7 0 13.6 13.6 0 0 0 2.46-8 13.6 13.6 0 0 0-2.46-8zm-4.1 11c-.94 2.81-3.17 5-6.26 5.07s-5.32-2.26-6.25-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5 6.25-5.07s5.32 2.26 6.26 5.07a9.28 9.28 0 0 1 0 5.99zm-94.25 9.4a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .74-.74h4.3a.74.74 0 0 1 .74.74v35.35zm-10.1 0a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .73-.74h4.3a.74.74 0 0 1 .74.74v35.35zm84.32-24v3a.78.78 0 0 1-1 .85c-4.86-1-7.85 1.16-7.85 5.65v14.5a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V22.28a10 10 0 0 1 3.17-7.49 11.16 11.16 0 0 1 7.87-3.18 16.69 16.69 0 0 1 3 .28c.51.17.59.47.59 1.24zM99.18 24.68a13.41 13.41 0 0 0-2.46-8 13.1 13.1 0 0 0-20.7 0 14.07 14.07 0 0 0 0 16 12.73 12.73 0 0 0 10.35 5.07 13.2 13.2 0 0 0 7.37-2.22v3.16c0 4.29-3.75 5.07-6.15 5.22a28.26 28.26 0 0 1-4.94-.27c-.66-.1-1.12 0-1.12.71v3.8a.65.65 0 0 0 .68.62c5.57.48 9.32.38 12.14-1.23a9.18 9.18 0 0 0 4.11-5.23 17.49 17.49 0 0 0 .71-5.22V24.68zm-12.81 8.06c-3.09 0-5.32-2.26-6.26-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5.07 6.26-5.07 6.91 0 7.14 7.05 7.14 8.07s-.23 8.07-7.14 8.07zM23.55 22.09c0-3.41-.76-6-2.4-7.79s-4.94-2.68-8-2.68a17.34 17.34 0 0 0-8.75 2.33.55.55 0 0 0-.27.48l.23 3.76a.67.67 0 0 0 1.1.39C9.21 16.27 13.71 15.84 16 17a4 4 0 0 1 2 3.61v.55h-6.25c-2.69 0-10.93 1-10.93 8.57v.08a7.34 7.34 0 0 0 2.67 6.08 10.56 10.56 0 0 0 6.68 1.91h12.65a.74.74 0 0 0 .74-.74v-15zM18 33.18h-7.47a4.62 4.62 0 0 1-2.65-.93 2.94 2.94 0 0 1-1.25-2.46c0-1.35.91-4.05 5.46-4.05H18v7.44zm41.2-21.56c-7.65 0-11 5.13-12.07 9.47a14.58 14.58 0 0 0-.44 3.58 13.6 13.6 0 0 0 2.46 8 13.13 13.13 0 0 0 10.35 5.07c4.13.15 6.89-.55 9-1.75a1.17 1.17 0 0 0 .5-1.27v-3.33c0-.68-.41-1-1-.59a13.05 13.05 0 0 1-8.32 2A6.81 6.81 0 0 1 53 26.73h17a.7.7 0 0 0 .7-.69c.3-4.65-1.05-14.42-11.5-14.42zm-6.11 10.51a5.78 5.78 0 0 1 6.12-5.51 5.14 5.14 0 0 1 5.44 5.51H53.09z"/></g></symbol><symbol id="bi-shoper" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-ifirma" viewBox="0 0 64 63"><image width="64" height="63" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAA/CAYAAABQHc7KAAAFWklEQVR42u1bS4scVRT+zq1bVV12G+yMmgezGBOZReJAkIDLbjf5BwMuFEJWEnAnERdjpZJsRNwlvyCuBheKIBEi6YkQAokEIvE1JAwygzgZx8ljrK6qW+e4mO6hmSSmH9WPSeqDhm6auo/vnnvu+c65RegSIr4iCljmL72OS/7PWFu0oSwAgr5CxGCHp1Hc/yG9+/Xncqmi6e05021zuvcBhQ4e/mFjZSGL1p4OBpBYQOJm0lwGBGgB2YAmQA/AAlgA7QBKjwgBGywA0vj0fws0+sGoWAALgBQgAkj6vgUIKUAKkg3TvROgScMRC5YAlum/D0hhQScAUnfIBJwUIAA4/QuvvPU9SpM7QCrtOwHCjGLBgR77FbgO3H1VejOoTGADyt7Ym9R/I4AAkHom/oZ690lCIKL+e7/HDn7gfebIkSNHjmcJ5Pu+rtVqj/xRrVYRBEG3oR1VKhWrHwOuVqscBAF38szs7Kx17tw5ypf7cSt19OjRT9fW1hqxDEBEwsx06NChlTNnznxmTPtG4Pu+CoKAjx079kYYhu/V63UGoLISwqVSSU1MTHx5+vTpa82+njY/pZTMzMy8f/PmzdeISERk0xIKhQL0ysrKieXlZWitISIgIiRJgj179qy4rtsRAbVaTQHgpaWlqTAMT8RxvElsz7NnRqlUgud5CwCuNft6WqBaKBRw7969jxYXFyds24Y0pLSIwPM86Hq9bqIoQpqmEBEopTiOY8XMd6VL3R3HcRRFkUmSxGSVcxARE0WRZuawC/JWoygaFxFmZtUkQCkFTUSaiFpXiolIEVHXA1dKUfP5XtrZQgAaY+14SxGR1RgHtz5PRAPJ4m2dSNqlcDLMDGbOVAANnADHcaxu/AIza8/zYFmWu10JECKiw4cPz+7du/f3OI61Uoo7sBwpFApWsVj8oRkPzM3NbR8CRES01nTjxo1TZ8+evdVre50GQyOzBbTW5Uqloj3Ps8Iw7DiFVqvVUqLskq9DcYKXL18209PTcuHChbQLj45t7QSJyPJ9X6+urlq+73cyG87K7IdKQBiGqw2RZTAC0ANceTLG4ODBgzPVavVPY0xbiVQiSl3XtcbHx789fvz4xTY1wEhaAAHA/Pz8O7dv30a7YbaIwHEcHDlyZDeAi21qgNHdAlEUpdKZyDDGGC0iD7f1FtgSl3ekAZRSOkNZPfxjsEMtYBoGw88EAbZtd2oB2nEcEFFpuxMgAGhycvKbsbGxZWMMtRPRNU+Bcrn8VZYaYChawLZtunPnzsfnz5+/NWwNsO20QDfZ4GdKC2Rp9q1QeM6RE5ATkBPwfEMTEbfWBVp+d33kEJEQETeSntxSbxjWPLkxL96aXdJpmqpm+atRfFBJksAY80K3A47jWBtjVJIkTrMNEVGN72rA4gvMXEySRBGRai2NGWOg9+3bt1Aul6GU2rQAEVG7du36KUmSpo7vKAl54MCBB+vr6wv1ej0lomaZXGzbJtu2w6tXrw4q5iDXdWXnzp0/Tk1NOSLCIrJZGnNdFyQi1hNES9pJYfSRq3NPXmnOMqvbZqkOaZpayPH4NBX9j3rrxyVMGeJcc+TIkSP72+LVGiygNsBhV1GtgYOAOF/CYVmAiBARyfWl+y8Hc799sLD6L7RWA3hhRNh7qaz228l3X0y/ecUXUUEPuqXrlNjJRoj8d5jsXkjcT34JI7iW6vshL6mBa1tQdD8BcKXXUlnPOUExbKIH/xhz/wGUPQACRAxZlk5flPWRSIoqoo0rcYowGLnbuC6XkarMEyJZvcwJ2XirVQZQX2LJrlCYCQGerVB0LTiDcIJCcF0LRZ0NBf8B6EiTSLe4+r0AAAAASUVORK5CYII="/></symbol><symbol id="bi-ksef" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/ifirma/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/ifirma/",
+      "name": "Інтеграція iFirma: автоматизація та AI | Paweł Stelmakh",
+      "description": "Поєднуємо iFirma з магазином, платежами й системою продажів: рахунки виставляються через API iFirma, замовлення надходять через API замовлень, а бухгалтерія отримує повний комплект документів без переписування.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/ifirma/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/ifirma/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/ifirma/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція iFirma",
+          "item": "https://pawelsweb.pl/ua/integrations/ifirma/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/ifirma/#service",
+      "name": "Інтеграція iFirma",
+      "serviceType": "Інтеграція iFirma",
+      "description": "Поєднуємо iFirma з магазином, платежами й системою продажів: рахунки виставляються через API iFirma, замовлення надходять через API замовлень, а бухгалтерія отримує повний комплект документів без переписування.",
+      "url": "https://pawelsweb.pl/ua/integrations/ifirma/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "Бухгалтерія, ERP і склад"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Integracja Zoho CRM: automatyzacje i AI | Paweł Stelmakh">
 <meta property="og:description" content="Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Integracja Zoho CRM: automatyzacje i AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-whatsapp" viewBox="0 0 360 362"><path fill="#25D366" fill-rule="evenodd" d="M307.546 52.566C273.709 18.684 228.706.017 180.756 0 81.951 0 1.538 80.404 1.504 179.235c-.017 31.594 8.242 62.432 23.928 89.609L0 361.736l95.024-24.925c26.179 14.285 55.659 21.805 85.655 21.814h.077c98.788 0 179.21-80.413 179.244-179.244.017-47.898-18.608-92.926-52.454-126.807v-.008Zm-126.79 275.788h-.06c-26.73-.008-52.952-7.194-75.831-20.765l-5.44-3.231-56.391 14.791 15.05-54.981-3.542-5.638c-14.912-23.721-22.793-51.139-22.776-79.286.035-82.14 66.867-148.973 149.051-148.973 39.793.017 77.198 15.53 105.328 43.695 28.131 28.157 43.61 65.596 43.593 105.398-.035 82.149-66.867 148.982-148.982 148.982v.008Zm81.719-111.577c-4.478-2.243-26.497-13.073-30.606-14.568-4.108-1.496-7.09-2.243-10.073 2.243-2.982 4.487-11.568 14.577-14.181 17.559-2.613 2.991-5.226 3.361-9.704 1.117-4.477-2.243-18.908-6.97-36.02-22.226-13.313-11.878-22.304-26.54-24.916-31.027-2.613-4.486-.275-6.91 1.959-9.136 2.011-2.011 4.478-5.234 6.721-7.847 2.244-2.613 2.983-4.486 4.478-7.469 1.496-2.991.748-5.603-.369-7.847-1.118-2.243-10.073-24.289-13.812-33.253-3.636-8.732-7.331-7.546-10.073-7.692-2.613-.13-5.595-.155-8.586-.155-2.991 0-7.839 1.118-11.947 5.604-4.108 4.486-15.677 15.324-15.677 37.361s16.047 43.344 18.29 46.335c2.243 2.991 31.585 48.225 76.51 67.632 10.684 4.615 19.029 7.374 25.535 9.437 10.727 3.412 20.49 2.931 28.208 1.779 8.604-1.289 26.498-10.838 30.228-21.298 3.73-10.46 3.73-19.433 2.613-21.298-1.117-1.865-4.108-2.991-8.586-5.234l.008-.017Z" clip-rule="evenodd"/></symbol><symbol id="bi-gmail" viewBox="0 0 192 192"><path fill="url(#bxgmail-gmail-a)" d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"/><path fill="#fc413d" d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"/><path fill="url(#bxgmail-gmail-b)" d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"/><defs><linearGradient id="bxgmail-gmail-a" x1="165" x2="165" y1="44" y2="166" gradientUnits="userSpaceOnUse"><stop stop-color="#60d673"/><stop offset=".17" stop-color="#42c868"/><stop offset=".39" stop-color="#0ebc5f"/><stop offset=".62" stop-color="#00a9bb"/><stop offset=".86" stop-color="#3c90ff"/><stop offset="1" stop-color="#3186ff"/></linearGradient><linearGradient id="bxgmail-gmail-b" x1="8" x2="184" y1="46.13" y2="46.13" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#ff63a0"/><stop offset=".3" stop-color="#fc413d"/><stop offset=".5" stop-color="#fc413d"/><stop offset=".65" stop-color="#fc413d"/><stop offset=".72" stop-color="#fc5c30"/><stop offset=".86" stop-color="#feb10c"/><stop offset=".91" stop-color="#fec700"/><stop offset=".96" stop-color="#ffdb0f"/></linearGradient></defs></symbol><symbol id="bi-make" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-zohocrm" viewBox="0 0 1024 362"><path d="m458.1 353c-7.7 0-15.5-1.6-23-4.9l-160-71.3c-28.6-12.7-41.5-46.4-28.8-75l71.3-160c12.7-28.6 46.4-41.5 75-28.8l160 71.3c28.6 12.7 41.5 46.4 28.8 75l-71.3 160c-9.5 21.2-30.3 33.7-52 33.7zm-9.7-34.9c12.1 5.4 26.3-0.1 31.7-12.1l71.3-160c5.4-12.1-0.1-26.3-12.1-31.7l-160.1-71.3c-12.1-5.4-26.3 0.1-31.7 12.1l-71.3 160c-5.4 12.1 0.1 26.3 12.1 31.7z" fill="#089949"/><path d="m960 353.1h-175.2c-31.3 0-56.8-25.5-56.8-56.8v-175.2c0-31.3 25.5-56.8 56.8-56.8h175.2c31.3 0 56.8 25.5 56.8 56.8v175.2c0 31.3-25.5 56.8-56.8 56.8zm-175.2-256c-13.2 0-24 10.8-24 24v175.2c0 13.2 10.8 24 24 24h175.2c13.2 0 24-10.8 24-24v-175.2c0-13.2-10.8-24-24-24z" fill="#f9b21d"/><path d="m303.9 153.2-23.6 52.8c-0.3 0.6-0.6 1.1-0.9 1.6l9.2 56.8c2.1 13.1-6.8 25.4-19.8 27.5l-173 28c-6.3 1-12.7-0.5-17.9-4.2s-8.6-9.3-9.6-15.6l-28-173c-1-6.3 0.5-12.7 4.2-17.9s9.3-8.6 15.6-9.6l173-28c1.3-0.2 2.6-0.3 3.8-0.3 11.5 0 21.8 8.4 23.7 20.2l9.3 57.2 24.4-54.7-1.3-7.7c-5-30.9-34.2-52-65.1-47l-173 28c-14.9 2.3-28.1 10.4-36.9 22.7-8.9 12.3-12.4 27.3-10 42.3l28 173c2.4 15 10.5 28.1 22.8 37 9.7 7.1 21.2 10.7 33.1 10.7 3 0 6.1-0.2 9.2-0.7l173-28c30.9-5 52-34.2 47-65.1z" fill="#e42527"/><path d="m511.4 235.8 25.4-56.9-7.2-52.9c-0.9-6.3 0.8-12.6 4.7-17.7s9.5-8.4 15.9-9.2l173.6-23.6c1.1-0.1 2.2-0.2 3.3-0.2 5.2 0 10.2 1.7 14.5 4.9 0.8 0.6 1.5 1.3 2.2 1.9 7.7-8.1 17.8-13.9 29.1-16.4-3.2-4.4-7-8.3-11.5-11.7-12.1-9.2-27-13.1-42-11.1l-173.8 23.6c-15 2-28.4 9.8-37.5 21.9-9.2 12.1-13.1 27-11.1 42z" fill="#226db4"/><path d="m806.8 265.1-22.8-168c-12.8 0.4-23.1 11-23.1 23.9v49.3l13.5 99.2c0.9 6.3-0.8 12.6-4.7 17.7s-9.5 8.4-15.9 9.2l-173.6 23.6c-6.3 0.9-12.6-0.8-17.7-4.7s-8.4-9.5-9.2-15.9l-8-58.9-25.4 56.9 0.9 6.4c2 15 9.8 28.4 21.9 37.5 10 7.6 21.9 11.6 34.3 11.6 2.6 0 5.2-0.2 7.8-0.5l173.4-23.4c15-2 28.4-9.8 37.5-21.9 9.2-12.1 13.1-27 11.1-42z" fill="#226db4"/><path d="m655.4 415.6c0-15 11-25.8 26-25.8 15.5 0 26 10.6 26 25.9 0 15.5-10.7 26.2-26.2 26.2-15.6 0-25.8-10.7-25.8-26.3zm40 0.2c0-9.1-4.4-16.9-14.3-16.9-10 0-13.8 8.1-13.8 17.3 0 8.7 4.7 16.7 14.3 16.7 9.9-0.1 13.8-8.6 13.8-17.1zm-150.9-25.2h7.4c1.1 0 2 0.9 2 2v18.6h21v-18.6c0-1.1 0.9-2 2-2h7.4c1.1 0 2 0.9 2 2v46.5c0 1.1-0.9 2-2 2h-7.3c-1.1 0-2-0.9-2-2v-18.8h-21v18.8c0 1.1-0.9 2-2 2h-7.4c-1.1 0-2-0.9-2-2v-46.5c-0.1-1.1 0.8-2 1.9-2zm-123.1 25c0-15 11-25.8 26-25.8 15.5 0 26 10.6 26 25.9 0 15.5-10.7 26.2-26.2 26.2-15.6 0-25.8-10.7-25.8-26.3zm40.1 0.2c0-9.1-4.4-16.9-14.3-16.9-10 0-13.8 8.1-13.8 17.3 0 8.7 4.7 16.7 14.3 16.7 9.9-0.1 13.8-8.6 13.8-17.1zm-144.5 20.4 24.8-36.6h-20.4c-1.1 0-2-0.9-2-2v-4.9c0-1.1 0.9-2 2-2h33.5c1.1 0 2 0.9 2 2v1.9c0 0.4-0.1 0.8-0.3 1.1l-24.3 36.6h21.8c1.1 0 2 0.9 2 2v4.9c0 1.1-0.9 2-2 2h-35.4c-1.1 0-2-0.9-2-2v-1.8c-0.1-0.5 0.1-0.9 0.3-1.2z"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/integrations/zoho-crm/#webpage",
+      "url": "https://pawelsweb.pl/integrations/zoho-crm/",
+      "name": "Integracja Zoho CRM: automatyzacje i AI | Paweł Stelmakh",
+      "description": "Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.",
+      "inLanguage": "pl",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-pl.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/integrations/zoho-crm/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/integrations/zoho-crm/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/integrations/zoho-crm/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://pawelsweb.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integracje",
+          "item": "https://pawelsweb.pl/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Integracja Zoho CRM",
+          "item": "https://pawelsweb.pl/integrations/zoho-crm/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/integrations/zoho-crm/#service",
+      "name": "Integracja Zoho CRM",
+      "serviceType": "Integracja Zoho CRM",
+      "description": "Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.",
+      "url": "https://pawelsweb.pl/integrations/zoho-crm/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        {
+          "@type": "Place",
+          "name": "Unia Europejska"
+        },
+        {
+          "@type": "Country",
+          "name": "Stany Zjednoczone"
+        }
+      ],
+      "inLanguage": "pl",
+      "category": "CRM, sprzedaż i zespół"
+    }
+  ]
+}
+</script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Looker Studio integration: automation and AI | Paweł Stelmakh">
 <meta property="og:description" content="We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Looker Studio integration: automation and AI | Paweł Stelmakh">
 <meta name="twitter:description" content="We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-gmail" viewBox="0 0 192 192"><path fill="url(#bxgmail-gmail-a)" d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"/><path fill="#fc413d" d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"/><path fill="url(#bxgmail-gmail-b)" d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"/><defs><linearGradient id="bxgmail-gmail-a" x1="165" x2="165" y1="44" y2="166" gradientUnits="userSpaceOnUse"><stop stop-color="#60d673"/><stop offset=".17" stop-color="#42c868"/><stop offset=".39" stop-color="#0ebc5f"/><stop offset=".62" stop-color="#00a9bb"/><stop offset=".86" stop-color="#3c90ff"/><stop offset="1" stop-color="#3186ff"/></linearGradient><linearGradient id="bxgmail-gmail-b" x1="8" x2="184" y1="46.13" y2="46.13" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#ff63a0"/><stop offset=".3" stop-color="#fc413d"/><stop offset=".5" stop-color="#fc413d"/><stop offset=".65" stop-color="#fc413d"/><stop offset=".72" stop-color="#fc5c30"/><stop offset=".86" stop-color="#feb10c"/><stop offset=".91" stop-color="#fec700"/><stop offset=".96" stop-color="#ffdb0f"/></linearGradient></defs></symbol><symbol id="bi-googlesheets" viewBox="0 0 192 192"><path fill="#009954" d="M8 74.6c0-8.943 0-13.415 1.404-16.962a20 20 0 0 1 11.234-11.233C24.185 45 28.656 45 37.6 45h60.8c8.943 0 13.415 0 16.962 1.404a20 20 0 0 1 11.234 11.234C128 61.185 128 65.656 128 74.6v42.8c0 8.943 0 13.415-1.404 16.962a20 20 0 0 1-11.234 11.234C111.815 147 107.343 147 98.4 147H37.6c-8.943 0-13.415 0-16.963-1.404a20 20 0 0 1-11.233-11.234C8 130.815 8 126.343 8 117.4z"/><mask id="bxgooglesheets-gsheets-a" width="160" height="128" x="24" y="32" maskUnits="userSpaceOnUse" style="mask-type:alpha"><rect width="160" height="128" x="24" y="32" fill="#0ebc5f" rx="20"/></mask><g mask="url(#bxgooglesheets-gsheets-a)"><path fill="#0ebc5f" d="M24 32h160v128H24z"/><g filter="url(#bxgooglesheets-gsheets-b)"><rect width="144" height="102" fill="url(#bxgooglesheets-gsheets-c)" rx="25.6" transform="matrix(1 0 0 -1 8 147)"/></g></g><path stroke="#fff" stroke-linecap="round" stroke-width="12" d="M80 121h84m-20 19V76"/><defs><linearGradient id="bxgooglesheets-gsheets-c" x1="122.24" x2="20.76" y1="43.31" y2="43.31" gradientUnits="userSpaceOnUse"><stop stop-color="#0ebc5f"/><stop offset=".95" stop-color="#78c9ff"/></linearGradient><filter id="bxgooglesheets-gsheets-b" width="168" height="126" x="-4" y="33" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="blur" stdDeviation="6"/></filter></defs></symbol><symbol id="bi-lookerstudio" viewBox="0 0 24 24"><path d="M11.9475 0c-1.1598.0021-2.0982.944-2.096 2.1038a2.1 2.1 0 00.356 1.166l.895-.8959a.884.884 0 11.565.564l-.895.895c.9593.6478 2.2621.3953 2.91-.564.6478-.9593.3953-2.262-.564-2.91A2.096 2.096 0 0011.9475 0zm-.835 6.1128a3.2629 3.2629 0 00-.653-1.965l-1.164 1.162a1.667 1.667 0 01-.318 2.012l.632 1.5449a3.2819 3.2819 0 001.503-2.754zm-3.2499 1.666h-.03c-.9217.0009-1.6697-.7455-1.6707-1.6673-.001-.9217.7454-1.6697 1.6672-1.6707a1.669 1.669 0 01.9195.275l1.152-1.152c-1.4069-1.141-3.4724-.9257-4.6135.4811s-.9257 3.4723.481 4.6135a3.2799 3.2799 0 002.7275.6652l-.633-1.5439v-.001zm4.1279 1.3359c-.728 0-1.452.106-2.15.315l.922 2.2519c2.6872-.6819 5.4184.9438 6.1002 3.631.6818 2.6873-.9439 5.4184-3.6311 6.1002s-5.4184-.9439-6.1002-3.631c-.5682-2.2394.4655-4.5774 2.5041-5.6643l-.91-2.2449c-3.6908 1.808-5.2173 6.2657-3.4093 9.9567l.0005.001c1.808 3.6909 6.2657 5.2173 9.9567 3.4093l.001-.0005c3.6913-1.8071 5.2187-6.2645 3.4116-9.9558a7.4417 7.4417 0 00-6.6865-4.1696h-.008l-.001.001z"/></symbol><symbol id="bi-googleanalytics" viewBox="0 0 2195.9 2430.9"><g><path d="M2195.9,2126.7c0.9,166.9-133.7,302.8-300.5,303.7c-12.4,0.1-24.9-0.6-37.2-2.1   c-154.8-22.9-268.2-157.6-264.4-314V316.1c-3.7-156.6,110-291.3,264.9-314c165.7-19.4,315.8,99.2,335.2,264.9   c1.4,12.2,2.1,24.4,2,36.7L2195.9,2126.7z" style="fill:#F9AB00;"/><path d="M301.1,1828.7c166.3,0,301.1,134.8,301.1,301.1c0,166.3-134.8,301.1-301.1,301.1   C134.8,2430.9,0,2296.1,0,2129.8C0,1963.5,134.8,1828.7,301.1,1828.7z M1093.3,916.2c-167.1,9.2-296.7,149.3-292.8,316.6v808.7   c0,219.5,96.6,352.7,238.1,381.1c163.3,33.1,322.4-72.4,355.5-235.7c4.1-20,6.1-40.3,6-60.7v-907.4   c0.3-166.9-134.7-302.4-301.6-302.7C1096.8,916.1,1095,916.1,1093.3,916.2z" style="fill:#E37400;"/></g></symbol><symbol id="bi-bigquery" viewBox="0 0 24 24"><path d="M5.676 10.595h2.052v5.244a5.892 5.892 0 0 1-2.052-2.088v-3.156zm18.179 10.836a.504.504 0 0 1 0 .708l-1.716 1.716a.504.504 0 0 1-.708 0l-4.248-4.248a.206.206 0 0 1-.007-.007c-.02-.02-.028-.045-.043-.066a10.736 10.736 0 0 1-6.334 2.065C4.835 21.599 0 16.764 0 10.799S4.835 0 10.8 0s10.799 4.835 10.799 10.8c0 2.369-.772 4.553-2.066 6.333.025.017.052.028.074.05l4.248 4.248zm-5.028-10.632a8.015 8.015 0 1 0-8.028 8.028h.024a8.016 8.016 0 0 0 8.004-8.028zm-4.86 4.98a6.002 6.002 0 0 0 2.04-2.184v-1.764h-2.04v3.948zm-4.5.948c.442.057.887.08 1.332.072.4.025.8.025 1.2 0V7.692H9.468v9.035z"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/en/integrations/looker-studio/#webpage",
+      "url": "https://pawelsweb.pl/en/integrations/looker-studio/",
+      "name": "Looker Studio integration: automation and AI | Paweł Stelmakh",
+      "description": "We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/en/integrations/looker-studio/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/en/integrations/looker-studio/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/en/integrations/looker-studio/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pawelsweb.pl/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integrations",
+          "item": "https://pawelsweb.pl/en/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Looker Studio integration",
+          "item": "https://pawelsweb.pl/en/integrations/looker-studio/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/en/integrations/looker-studio/#service",
+      "name": "Looker Studio integration",
+      "serviceType": "Looker Studio integration",
+      "description": "We build Looker Studio reports on data from your ads, website, shop and CRM. Recipients open them in the browser, and the data refreshes without anyone compiling summaries by hand.",
+      "url": "https://pawelsweb.pl/en/integrations/looker-studio/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Poland"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "inLanguage": "en",
+      "category": "Data and analytics"
+    }
+  ]
+}
+</script>
 </body>
 </html>

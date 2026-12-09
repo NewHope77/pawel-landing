@@ -1,0 +1,323 @@
+# Paweł Stelmakh — studio AI, automatyzacji i stron internetowych
+
+> Asystenci AI, automatyzacje procesów, integracje CRM, aplikacje oraz strony i sklepy internetowe dla firm z Polski, UE i USA. Studio prowadzi Paweł Stelmakh z Bielska-Białej; współpraca zdalnie lub na miejscu, po polsku, angielsku i ukraińsku. Ceny AI i automatyzacji to ceny startowe netto („od”), ceny stron i SEO są stałe; ostateczna cena jest podawana na piśmie po krótkiej, bezpłatnej rozmowie.
+
+Aktualizacja: 2026-12-09. Strona w trzech językach: polski https://pawelsweb.pl/, angielski https://pawelsweb.pl/en/, ukraiński https://pawelsweb.pl/ua/.
+
+## Najważniejsze fakty
+
+- Nazwa: Paweł Stelmakh — AI, automatyzacje i strony internetowe (domena pawelsweb.pl)
+- Założyciel: Paweł Stelmakh (w LinkedIn: Pavlo Stelmakh) — https://www.linkedin.com/in/pavlostelmakh
+- Siedziba: Bielsko-Biała, województwo śląskie, Polska; współpraca zdalna i osobiście
+- Obszar: Polska, Unia Europejska, USA
+- Języki współpracy: polski, angielski, ukraiński
+- Kontakt: WhatsApp +48 500 864 204 (https://wa.me/48500864204), Telegram @Paulstelmakh (https://t.me/Paulstelmakh), e-mail pashastelmah1234@gmail.com
+- Godziny: poniedziałek–piątek 9:00–18:00 (czas warszawski), odpowiedź zwykle w kilka godzin
+- Doświadczenie: studio prowadzi własny sklep internetowy z oprogramowaniem, który działa automatycznie 24/7 (płatności, wysyłka produktu i instrukcji PDF, asystent obsługi klienta, powiadomienia, archiwum dokumentów) — te same rozwiązania wdraża klientom
+- Gwarancja dla stron: landing page gotowy w 2 dni robocze albo gratis (termin liczony od otrzymania tekstów, zdjęć i logo)
+- Własność: kod, scenariusze automatyzacji i dostępy zostają u klienta
+
+## Najważniejsze strony
+
+- [Strona główna](https://pawelsweb.pl/): rozwiązania AI, wdrożenia, branże, zespół, proces, FAQ
+- [Strony i SEO](https://pawelsweb.pl/web/): landing page, strona firmowa, sklep internetowy, SEO i GEO, realizacje
+- [Cennik](https://pawelsweb.pl/pricing/): moduły AI, automatyzacji, CRM, aplikacji i treści AI z cenami startowymi oraz stałe ceny stron i SEO; kalkulator wyceny
+- [Integracje](https://pawelsweb.pl/integrations/): 100 aplikacji, każda z własną stroną (co automatyzujemy, przykłady, FAQ)
+- [Blog](https://pawelsweb.pl/blog/): poradniki o stronach, SEO i Wizytówce Google (po polsku)
+- [Polityka prywatności](https://pawelsweb.pl/privacy/)
+
+## Cennik — AI, automatyzacje, CRM, aplikacje (ceny startowe netto, PLN)
+
+### Asystenci AI — Agenci AI dla firmy
+W cenie: scenariusze rozmów, podłączenie do wybranego kanału, testy na Twoich danych, uruchomienie i poprawki po przekazaniu. Dostępy zostają u Ciebie.
+- Czat AI na stronie: od 1 990 zł
+- Asystent AI w Telegramie: od 2 390 zł
+- Asystent AI w WhatsAppie: od 2 590 zł
+- Asystent AI w Instagramie lub Messengerze: od 2 590 zł
+- Asystent AI do poczty przychodzącej: od 2 890 zł
+- Asystent kwalifikujący leady: od 3 290 zł
+- Asystent z bazą wiedzy firmy: od 3 990 zł
+- Asystent do dokumentów PDF i DOCX: od 5 190 zł
+- Wewnętrzny asystent zespołu: od 5 190 zł
+
+### Automatyzacje — Integracje i procesy
+W cenie: analiza procesu, budowa scenariusza, testy na Twoich danych, uruchomienie i poprawki po przekazaniu. Scenariusze i dostępy zostają u Ciebie.
+- Prosta automatyzacja (n8n, Make, Zapier): od 1 090 zł
+- Powiadomienia w Telegramie lub e-mailem: od 1 090 zł
+- Zgłoszenia ze strony do arkusza lub CRM: od 1 590 zł
+- Automatyzacja Gmaila, Arkuszy i Dysku Google: od 2 390 zł
+- Dokumenty z szablonu: umowy, oferty, faktury: od 2 590 zł
+- Odpowiedzi i teksty generowane przez AI: od 2 590 zł
+- Automatyczne publikowanie treści: od 2 890 zł
+- Monitoring stron i zbieranie danych: od 3 290 zł
+- Automatyzacja zamówień w sklepie: od 3 990 zł
+- Panel z raportami: od 3 990 zł
+- Pełna automatyzacja procesu firmy: od 5 890 zł
+
+### CRM i sprzedaż — Wdrożenie i integracje
+W cenie: analiza lejka, konfiguracja i integracje z wybranych modułów, testy na Twoich danych, przekazanie zespołowi i poprawki po przekazaniu.
+- Audyt CRM i procesu sprzedaży: od 540 zł
+- Prosty lejek sprzedaży w CRM: od 1 290 zł
+- Integracja CRM z pocztą lub kalendarzem: od 1 590 zł
+- Automatyczne zadania dla handlowców: od 1 590 zł
+- Pola, etapy, tagi i źródła leadów: od 2 390 zł
+- CRM na Google Sheets, Notion lub Airtable: od 2 590 zł
+- Integracja strony z CRM: od 2 590 zł
+- Integracja Telegrama, WhatsAppa lub Instagrama z CRM: od 2 890 zł
+- Automatyczny przydział leadów: od 2 890 zł
+- Integracja telefonii z CRM: od 3 290 zł
+- Segmentacja klientów: od 3 990 zł
+- Program lojalnościowy z CRM: od 5 190 zł
+- CRM z botem i powiadomieniami: od 7 690 zł
+
+### Aplikacje — Webowe, mobilne i panele
+W cenie: analiza procesu i prototyp, budowa w modułach o stałej cenie, testy, uruchomienie i poprawki po przekazaniu. Kod i dostępy zostają u Ciebie.
+- Prosta aplikacja — cały projekt (MVP): od 13 990 zł
+- Analiza i prototyp: wycena indywidualna
+- Dodatkowy moduł aplikacji: stała cena za moduł
+- Utrzymanie i rozwój aplikacji: abonament miesięczny
+
+### Treści AI — Wideo, grafika, teksty
+W cenie: scenariusz lub brief, produkcja, jedna runda poprawek i pliki w potrzebnych formatach.
+- Film z lektorem AI (do 60 s): od 790 zł
+- Pakiet 4 rolek z lektorem i napisami: od 1 990 zł
+- Zdjęcia produktów bez tła (do 20 szt.): od 490 zł
+- Tłumaczenie strony na kolejny język: od 690 zł
+
+### Wsparcie — Utrzymanie i rozwój
+W cenie: monitoring działających systemów, poprawki i rozwój w ramach wybranego planu.
+- Audyt procesów firmy: od 890 zł
+- Podstawowe wsparcie projektu: od 290 zł / mies.
+- Wsparcie i drobne poprawki: od 890 zł / mies.
+- Wsparcie i rozwój automatyzacji: od 1 590 zł / mies.
+- Opieka techniczna nad systemem firmy: od 2 390 zł / mies.
+
+## Cennik — strony i SEO (PLN)
+
+### Strony i SEO
+- Strona / landing (one page): 400 zł (cena stała)
+- Sklep internetowy: 950 zł (cena stała)
+- SEO: 400 zł (cena stała)
+- Płatności online: karta i BLIK: 200 zł (cena stała)
+- Logo: 100 zł (cena stała)
+- Branding — identyfikacja wizualna (logo w cenie): 400 zł (cena stała)
+- Wizytówki (druk): 200 zł (cena stała)
+
+### Na wycenę
+- Strona firmowa (wielostronicowa): wycena indywidualna
+- Dodatkowa wersja językowa: wycena indywidualna
+- GEO: widoczność w odpowiedziach AI: wycena indywidualna
+- Profil Firmy w Google: wycena indywidualna
+- Opieka nad stroną: wycena indywidualna
+- Opieka SEO: wycena indywidualna
+
+## Realizacje (wybrane projekty)
+
+- [EUCF 2026](https://eucf.info) — Strona wydarzenia: Strona międzynarodowego forum chrześcijańskiego w Brukseli (EN/UA) — program, prelegenci i rejestracja uczestników online.
+- [New Hope Church](https://newhopebielsko.pl/) — Strona · wielojęzyczna: Strona wspólnoty chrześcijańskiej w Bielsku-Białej — wielojęzyczna (UA/PL/EN), z licznikiem do nabożeństwa i integracją z social media.
+- [EKOMASZ2 — rowery elektryczne](https://ebikeserwisbulowice.pl/) — Sklep internetowy: Sklep internetowy z rowerami elektrycznymi — katalog, koszyk i checkout, nowoczesny design z trybem ciemnym.
+- [Złota Rączka Bielsko-Biała](https://zlotaraczkabielsko24.pl) — Landing page: Strona „złotej rączki” — drobne naprawy domowe, hydraulika i elektryka 24/7, z szybkim kontaktem telefonicznym i na WhatsApp.
+- [NADZÓR360](https://nadzor360.com.pl) — Strona + usługa online: Doradztwo budowlane online z płatnościami — klient wysyła zdjęcia usterki, a specjalista odpowiada. Strona z cennikiem, formularzem i płatnością online (PayU).
+- [Baśniowa Polana](https://basniowapolana.pl) — Strona + SEO: Strona wizytówka hodowli Collie z konfiguracją SEO i przygotowaniem do Google.
+- [Kris Boats Zegrze](https://krisboatszegrze.pl) — Landing page: Strona wynajmu łodzi i skuterów wodnych na Zalewie Zegrzyńskim — oferta, cennik i szybki kontakt.
+- [Fenix — Pomoc drogowa](https://pomoc-drogowa-fenix.pl) — Landing page: Jednostronicowy landing dla usług lawety i pomocy drogowej z szybkim kontaktem.
+- [Clim System](https://climsystem.pl) — Strona + wdrożenie: Strona firmy montującej klimatyzację, pompy ciepła i rekuperację — oferta, cennik i formularz kontaktowy.
+- [EcoHeat](https://ecoheatab.pl) — Pompy ciepła · montaż: Strona firmy montującej pompy ciepła — pakiety z urządzeniem, oferta, realizacje i formularz o wycenę.
+- [Znosimy](https://znosimy.com.pl) — Przeprowadzki · Warszawa: Wielostronicowa strona firmy przeprowadzkowej i transportowej — usługi, cennik, wycena online i formularz kontaktowy.
+- Worship Hub (aplikacja) — Aplikacja mobilna · PWA: Aplikacja dla zespołów uwielbienia — teksty i akordy piosenek na scenie, listy setów, tryb ciemny. Działa też offline.
+- DoodleHouse — Strona hodowli · projekt: Strona domowej hodowli Australian Labradoodle (PL/EN) — hero, galeria, dogoterapia i FAQ. Projekt graficzny i wykonanie.
+- [Kluczi](https://kluczi.com.ua) — Sklep / usługa: Strona sprzedaży kluczy i licencji z automatyzacją obsługi zamówień.
+- LogClean (w trakcie) — Wynajem sprzętu & VCI: Strona firmy wynajmującej sprzęt i dostarczającej opakowania antykorozyjne (Bielsko-Biała). Projekt jeszcze w trakcie realizacji.
+- Złoty Automat — Landing page · trading: Strona sprzedaży dostępu do bota handlującego na złocie (XAU/USD) — oferta, brokerzy, cennik i FAQ. Premium, ciemny motyw.
+- [Agata's Finca Service](https://newhope77.github.io/agatas-finca-service/) (w trakcie) — Property management · Mallorca: Wielojęzyczna strona (EN/DE/ES) firmy sprzątającej i zarządzającej nieruchomościami na Majorce. Projekt jeszcze w trakcie realizacji.
+- [NDOP Europe](https://newhope77.github.io/ndop-europe/) (w trakcie) — Strona organizacji · EN: Strona międzynarodowego ruchu National Days of Prayer w Europie. Projekt jeszcze w trakcie realizacji.
+
+## Integracje — szczegóły
+
+### Komunikacja i telefonia
+- [Telegram](https://pawelsweb.pl/integrations/telegram/): Budujemy boty Telegram, które informują zespół o tym, co dzieje się w firmie, i pozwalają reagować jednym przyciskiem. Dla klientów: statusy zamówień, zapisy i odpowiedzi w czacie.
+- [WhatsApp](https://pawelsweb.pl/integrations/whatsapp/): Podłączamy WhatsApp Twojej firmy przez Cloud API: asystent odpowiada klientom, zbiera dane i wysyła powiadomienia, a zespół przejmuje rozmowy w jednym panelu, gdy potrzebny jest człowiek.
+- [Instagram](https://pawelsweb.pl/integrations/instagram/): Łączymy wiadomości z Instagrama z asystentem AI i CRM: odpowiedzi na wiadomości prywatne, komentarze i reakcje na relacje według Twojej oferty, a gotowe kontakty trafiają do zespołu.
+- [Messenger](https://pawelsweb.pl/integrations/messenger/): Wdrażamy asystenta w Messengerze Twojej strony na Facebooku: odpowiada na pytania, zbiera zgłoszenia i przekazuje rozmowy zespołowi, a całość zapisuje się w CRM.
+- [Gmail](https://pawelsweb.pl/integrations/gmail/): Porządkujemy pocztę w Gmailu i Google Workspace: wiadomości dostają etykiety, dane trafiają do Twoich systemów, a odpowiedzi i przypomnienia przygotowują się same, z akceptacją człowieka.
+- [Outlook](https://pawelsweb.pl/integrations/outlook/): Integrujemy Outlook i Microsoft 365 przez Microsoft Graph: poczta, kalendarze i pliki współpracują z CRM i asystentem AI, a dostęp aplikacji ograniczamy do wybranych skrzynek.
+- [Slack](https://pawelsweb.pl/integrations/slack/): Robimy ze Slacka centrum operacyjne firmy: zdarzenia z CRM, sklepu i płatności trafiają na właściwe kanały, a zespół działa z poziomu wiadomości, bez przełączania się między systemami.
+- [Viber](https://pawelsweb.pl/integrations/viber/): Łączymy Vibera z Twoją firmą: chatbot odpowiada klientom i przyjmuje zgłoszenia, a powiadomienia o zamówieniach i wizytach wychodzą automatycznie, także po ukraińsku.
+- [SMSAPI](https://pawelsweb.pl/integrations/smsapi/): Podłączamy SMSAPI do Twoich systemów: potwierdzenia, przypomnienia i kody wychodzą same z nazwą firmy jako nadawcą, a raporty doręczeń i odpowiedzi klientów wracają do CRM.
+- [Twilio](https://pawelsweb.pl/integrations/twilio/): Budujemy na Twilio kanały kontaktu z klientem: infolinię z asystentem AI, SMS-y i WhatsApp z jednego systemu oraz weryfikację kodem w Twojej aplikacji.
+- [Microsoft Teams](https://pawelsweb.pl/integrations/microsoft-teams/): Robimy z Teams miejsce, w którym zespół dowiaduje się o ważnych sprawach i od razu na nie reaguje: powiadomienia, akceptacje i asystent AI działają w kanałach i czatach, z których zespół już korzysta.
+- [Aircall](https://pawelsweb.pl/integrations/aircall/): Łączymy Aircall z CRM, helpdeskiem i komunikatorami: połączenia, nagrania i notatki zapisują się przy kliencie, a nieodebrane telefony same zamieniają się w zadania.
+- [LinkedIn](https://pawelsweb.pl/integrations/linkedin/): Łączymy LinkedIn z Twoim CRM i marketingiem wyłącznie przez oficjalne API i integracje: leady z reklam, publikacja na stronie firmy i statystyki, bez ryzykownej automatyzacji konta.
+
+### CRM, sprzedaż i zespół
+- [HubSpot](https://pawelsweb.pl/integrations/hubspot/): Konfigurujemy HubSpot tak, żeby CRM uzupełniał się sam: kontakty, firmy, transakcje i zgłoszenia płyną z formularzy, czatów, sklepu i płatności, a zespół pracuje na czystych danych.
+- [Pipedrive](https://pawelsweb.pl/integrations/pipedrive/): Ustawiamy Pipedrive tak, żeby lejek prowadził się sam: zapytania z każdego kanału trafiają do skrzynki leadów, a działania, oferty i przypomnienia powstają automatycznie.
+- [Salesforce](https://pawelsweb.pl/integrations/salesforce/): Integrujemy Salesforce z resztą firmy: leady z każdego kanału, dane z fakturowania i ERP oraz powiadomienia dla zespołu płyną automatycznie, a handlowcy widzą pełny obraz klienta.
+- [Zoho CRM](https://pawelsweb.pl/integrations/zoho-crm/): Konfigurujemy Zoho CRM tak, żeby dane uzupełniały się same: leady, kontakty i transakcje płyną z formularzy, komunikatorów, sklepu i fakturowania, a reguły pilnują kolejnych kroków.
+- [Bitrix24](https://pawelsweb.pl/integrations/bitrix24/): Porządkujemy Bitrix24 tak, żeby był centrum pracy firmy: leady z każdego kanału, deale, zadania i dokumenty łączą się z Twoim sklepem, fakturowaniem i komunikatorami.
+- [monday.com](https://pawelsweb.pl/integrations/monday/): Łączymy monday.com z resztą firmy: zlecenia, leady i zadania trafiają na tablice same, a zmiana statusu uruchamia faktury, e-maile i powiadomienia w innych systemach.
+- [ActiveCampaign](https://pawelsweb.pl/integrations/activecampaign/): Wdrażamy ActiveCampaign tak, żeby marketing i sprzedaż działały na tych samych danych: zapisy, zakupy i zachowania klientów uruchamiają automatyzacje, a gorące kontakty trafiają do handlowców.
+- [Mailchimp](https://pawelsweb.pl/integrations/mailchimp/): Łączymy Mailchimp ze sklepem, CRM i formularzami: lista odbiorców uzupełnia się sama, ze zgodami i tagami, a kampanie i ścieżki trafiają do osób, których naprawdę dotyczą.
+- [Klaviyo](https://pawelsweb.pl/integrations/klaviyo/): Wdrażamy Klaviyo w sklepach internetowych: dane o zakupach i zachowaniu klientów płyną ze sklepu i innych systemów, a przepływy e-mail reagują na to, co klient naprawdę robi.
+- [Intercom](https://pawelsweb.pl/integrations/intercom/): Wdrażamy Intercom tak, żeby obsługa klienta była szybka i spójna: Fin odpowiada na podstawie Twojej wiedzy i danych o zamówieniach, a zespół dostaje sprawy z pełnym kontekstem.
+- [Zendesk](https://pawelsweb.pl/integrations/zendesk/): Łączymy Zendesk z Twoim sklepem, CRM i telefonią: zgłoszenia mają od razu kategorię i dane klienta, a AI przygotowuje szkice odpowiedzi, które agent sprawdza i wysyła.
+- [ClickUp](https://pawelsweb.pl/integrations/clickup/): Łączymy ClickUp z narzędziami, z których korzysta Twoja firma: zgłoszenia i zlecenia same zamieniają się w zadania, a zmiany statusów informują klientów, zespół i inne systemy.
+- [Trello](https://pawelsweb.pl/integrations/trello/): Łączymy Trello z formularzami, pocztą i systemami firmy: zgłoszenia same zamieniają się w karty, a przeniesienie karty uruchamia kolejne kroki poza tablicą.
+
+### Sklepy, strony i marketplace
+- [WooCommerce](https://pawelsweb.pl/integrations/woocommerce/): Łączymy WooCommerce z płatnościami, magazynem, fakturami i komunikatorami przez REST API i webhooki, a cięższą logikę przenosimy poza sklep, żeby strona działała szybko.
+- [Shopify](https://pawelsweb.pl/integrations/shopify/): Integrujemy sklepy Shopify z resztą firmy: zamówienia, klienci, stany i zwroty płyną przez Admin API do Twoich systemów, a proste reguły zostają w samym Shopify.
+- [WordPress](https://pawelsweb.pl/integrations/wordpress/): Łączymy strony WordPress z CRM, komunikatorami i AI: formularze, wpisy i zgłoszenia trafiają tam, gdzie pracuje zespół, a strona pozostaje szybka i bezpieczna.
+- [Allegro](https://pawelsweb.pl/integrations/allegro/): Łączymy Twoje konto sprzedawcy Allegro z magazynem, fakturami, wysyłkami i obsługą klienta przez Allegro REST API, tak żeby zamówienia z platformy przechodziły dalej bez ręcznej pracy.
+- [BaseLinker](https://pawelsweb.pl/integrations/baselinker/): Rozszerzamy BaseLinkera tam, gdzie kończą się jego gotowe integracje: łączymy go przez API z Twoim systemem, CRM, raportami i AI, a standardowe kroki zostawiamy w automatycznych akcjach.
+- [Shoper](https://pawelsweb.pl/integrations/shoper/): Łączymy sklepy Shoper z fakturami, magazynem, CRM i komunikatorami przez REST API i webhooki. Tam, gdzie wystarcza gotowa aplikacja z Shoper App Store, polecamy ją i dopinamy do procesu.
+- [IdoSell](https://pawelsweb.pl/integrations/idosell/): Łączymy sklepy IdoSell z ERP, fakturami, hurtowniami i komunikatorami przez Admin API i webhooki. Wbudowane moduły platformy zostawiamy tam, gdzie działają dobrze, a resztę dopinamy.
+- [PrestaShop](https://pawelsweb.pl/integrations/prestashop/): Łączymy sklepy PrestaShop z płatnościami, ERP, magazynem i marketplace'ami przez Webservice API i własne moduły, dbając o to, żeby integracja przetrwała aktualizacje sklepu.
+- [Magento (Adobe Commerce)](https://pawelsweb.pl/integrations/magento/): Integrujemy Magento i Adobe Commerce z ERP, magazynem, płatnościami i marketingiem przez REST i GraphQL API, z naciskiem na wydajność przy dużych katalogach i wielu sklepach.
+- [Wix](https://pawelsweb.pl/integrations/wix/): Łączymy strony i sklepy Wix z CRM, fakturami, płatnościami i komunikatorami przez Wix REST API i kod Velo, tak żeby strona pozostała łatwa w edycji dla Twojego zespołu.
+- [Webflow](https://pawelsweb.pl/integrations/webflow/): Łączymy strony Webflow z CRM, bazami treści, płatnościami i komunikatorami przez Data API i webhooki, a Twój zespół dalej projektuje i publikuje w edytorze Webflow.
+- [OLX](https://pawelsweb.pl/integrations/olx/): Łączymy konto firmowe OLX z Twoim katalogiem, magazynem i obsługą klienta przez OLX Partner API: ogłoszenia aktualizują się same, a wiadomości od kupujących nie giną.
+- [Amazon](https://pawelsweb.pl/integrations/amazon/): Łączymy konto sprzedawcy Amazon z magazynem, fakturami, wysyłką i raportami przez Selling Partner API, tak żeby sprzedaż na Amazonie działała w tym samym procesie co sklep i Allegro.
+
+### Płatności
+- [Stripe](https://pawelsweb.pl/integrations/stripe/): Wdrażamy Stripe od koszyka po rozliczenia: Checkout lub Payment Links, subskrypcje w Stripe Billing, webhooki z weryfikacją podpisu i powiązanie każdej płatności z zamówieniem.
+- [Przelewy24](https://pawelsweb.pl/integrations/przelewy24/): Podłączamy Przelewy24 do sklepu, aplikacji lub systemu rezerwacji przez REST API: rejestracja transakcji, powiadomienia o statusie, weryfikacja i zwroty, bez ręcznego sprawdzania konta.
+- [PayU](https://pawelsweb.pl/integrations/payu/): Integrujemy PayU ze sklepem lub aplikacją przez REST API: tworzenie zamówień płatności, powiadomienia o statusie z weryfikacją podpisu i zwroty w jednym, spójnym procesie.
+- [BLIK](https://pawelsweb.pl/integrations/blik/): BLIK nie łączy się bezpośrednio ze sklepem: wdrażamy go przez operatora, np. Przelewy24, PayU, Stripe lub innego. Dobieramy wariant płatności i łączymy jej statusy z zamówieniami w Twoim systemie.
+- [PayPal](https://pawelsweb.pl/integrations/paypal/): Wdrażamy PayPal w sklepach, aplikacjach i subskrypcjach przez REST API: przyciski płatności, potwierdzenie po stronie serwera, sprawdzane webhooki i powiązanie każdej transakcji z zamówieniem.
+- [Tpay](https://pawelsweb.pl/integrations/tpay/): Podłączamy Tpay do sklepu, aplikacji lub systemu rezerwacji przez Open API: rejestracja transakcji, BLIK na stronie, weryfikacja podpisanych powiadomień i zwroty, bez ręcznego sprawdzania panelu.
+- [Klarna](https://pawelsweb.pl/integrations/klarna/): Wdrażamy płatności Klarna przez operatora, z którym już pracujesz lub którego razem dobierzemy, i łączymy autoryzacje, wysyłki oraz zwroty z zamówieniami w Twoim sklepie.
+- [Revolut Business](https://pawelsweb.pl/integrations/revolut-business/): Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.
+- [Apple Pay](https://pawelsweb.pl/integrations/apple-pay/): Włączamy Apple Pay w sklepie, aplikacji lub systemie rezerwacji przez Twojego operatora płatności i dbamy o weryfikację domeny, przyciski płatności i statusy zamówień.
+- [Google Pay](https://pawelsweb.pl/integrations/google-pay/): Wdrażamy Google Pay na stronie i w aplikacji na Androida przez Twojego operatora płatności lub Google Pay API, ze statusami, zwrotami i powiązaniem każdej płatności z zamówieniem.
+- [SumUp](https://pawelsweb.pl/integrations/sumup/): Łączymy terminale i płatności SumUp z Twoim systemem sprzedaży, rezerwacjami i księgowością przez SumUp API i Cloud API: kwota trafia na terminal sama, a wynik płatności wraca do zamówienia.
+
+### Dostawa
+- [InPost](https://pawelsweb.pl/integrations/inpost/): Łączymy InPost z Twoim sklepem i magazynem przez ShipX API: przesyłki do Paczkomatów i kurierskie tworzą się z zamówień, etykiety drukują się seriami, a statusy wracają do zamówień.
+- [DPD](https://pawelsweb.pl/integrations/dpd/): Łączymy DPD Polska ze sklepem, magazynem i ERP przez oficjalne usługi sieciowe DPD: listy przewozowe, etykiety, protokoły, zamówienie kuriera, punkty Pickup i statusy przesyłek.
+- [DHL](https://pawelsweb.pl/integrations/dhl/): Łączymy DHL ze sklepem i magazynem: paczki krajowe DHL Parcel przez DHL24 WebAPI, punkty DHL POP w koszyku oraz przesyłki DHL Express za granicę przez MyDHL API, razem z danymi celnymi.
+- [GLS](https://pawelsweb.pl/integrations/gls/): Łączymy GLS ze sklepem i magazynem przez ADE-Plus WebAPI: przesyłki krajowe i europejskie, etykiety na drukarki termiczne, punkty ParcelShop w koszyku i potwierdzenia nadania bez ręcznej pracy.
+- [Poczta Polska](https://pawelsweb.pl/integrations/poczta-polska/): Łączymy Pocztę Polską z Twoim sklepem i systemem przez WebAPI Elektronicznego Nadawcy: paczki, Pocztex i listy polecone przygotowują się same, a statusy wracają do zamówień i spraw.
+- [UPS](https://pawelsweb.pl/integrations/ups/): Łączymy UPS z Twoim sklepem, ERP i magazynem przez UPS REST API: przesyłki krajowe i zagraniczne, wyceny w koszyku, punkty UPS Access Point, dokumenty celne i statusy w jednym procesie.
+- [Nova Post](https://pawelsweb.pl/integrations/nova-post/): Łączymy Nova Post z Twoim sklepem i systemem zamówień: przesyłki z Polski do Ukrainy i krajów Europy tworzą się z zamówień, z danymi celnymi i powiadomieniem klienta w jego języku.
+- [Furgonetka](https://pawelsweb.pl/integrations/furgonetka/): Łączymy Furgonetkę z Twoim sklepem i systemem zamówień przez jej REST API: wycena u wielu przewoźników, etykiety, zamówienie kuriera, punkty odbioru i zwroty, z regułami dopasowanymi do Twojej wysyłki.
+
+### Księgowość, ERP i magazyn
+- [Fakturownia](https://pawelsweb.pl/integrations/fakturownia/): Łączymy Fakturownię ze sklepem, płatnościami i CRM przez jej REST API: faktury, proformy i korekty powstają z zamówień, płatności zamykają należności, a dokumenty trafiają do KSeF.
+- [iFirma](https://pawelsweb.pl/integrations/ifirma/): Łączymy iFirmę ze sklepem, płatnościami i systemem sprzedaży: faktury wystawiają się przez API iFirma, zamówienia trafiają przez API Zamówień, a księgowość dostaje komplet dokumentów bez przepisywania.
+- [wFirma](https://pawelsweb.pl/integrations/wfirma/): Łączymy wFirmę ze sklepem, płatnościami i CRM przez API wFirma: faktury i kontrahenci tworzą się z zamówień, a webhooki informują o statusie każdej faktury w KSeF.
+- [inFakt](https://pawelsweb.pl/integrations/infakt/): Łączymy inFakt ze sklepem, płatnościami i narzędziami zespołu przez REST API: faktury i korekty, wysyłka do KSeF, kontrahenci i koszty, a webhooki uruchamiają kolejne kroki.
+- [KSeF](https://pawelsweb.pl/integrations/ksef/): Łączymy Twój system sprzedaży, sklep lub ERP bezpośrednio z KSeF przez API KSeF 2.0: wysyłka faktur w strukturze FA(3), numery KSeF i UPO przy dokumentach oraz pobieranie faktur zakupowych.
+- [Comarch ERP Optima](https://pawelsweb.pl/integrations/comarch-optima/): Łączymy Comarch ERP Optima ze sklepem, marketplace’ami i narzędziami zespołu: przez licencjonowane WebAPI Optimy, gotowe konektory lub wymianę plików, tak żeby księgowość i magazyn pracowały na aktualnych danych.
+- [Subiekt nexo](https://pawelsweb.pl/integrations/subiekt/): Łączymy Subiekta nexo ze sklepem, marketplace’ami i wysyłkami przez Sferę, oficjalną platformę programistyczną InsERT, albo gotowe konektory, tak żeby sprzedaż i magazyn pracowały na jednych danych.
+- [enova365](https://pawelsweb.pl/integrations/enova365/): Łączymy enova365 z CRM, sklepem, portalem B2B i narzędziami zespołu przez Web API enova365 lub dodatki w .NET, tak żeby handel, księgowość i kadry pracowały na danych bez przepisywania.
+
+### Dokumenty i podpis
+- [Google Drive](https://pawelsweb.pl/integrations/google-drive/): Porządkujemy Google Drive pod procesy firmy: foldery, dokumenty z szablonów i uprawnienia powstają automatycznie, a pliki od klientów i zespołu trafiają tam, gdzie powinny.
+- [Notion](https://pawelsweb.pl/integrations/notion/): Budujemy w Notion wspólne miejsce pracy zespołu, które aktualizuje się samo: bazy projektów, zadań i wiedzy połączone z pocztą, komunikatorem, CRM i AI.
+- [DocuSign](https://pawelsweb.pl/integrations/docusign/): Łączymy DocuSign z CRM, sklepem i archiwum: umowy wychodzą do podpisu z danymi klienta, statusy kopert wracają do Twoich systemów, a podpisane dokumenty trafiają tam, gdzie powinny.
+- [Autenti](https://pawelsweb.pl/integrations/autenti/): Podłączamy Autenti do Twoich systemów: dokumenty wychodzą do podpisu z danymi z CRM, kadr lub ERP, a podpisane wersje wracają do archiwum z informacją, kto i kiedy podpisał.
+- [Adobe Acrobat Sign](https://pawelsweb.pl/integrations/adobe-sign/): Łączymy Acrobat Sign z CRM, stroną i archiwum: umowy i formularze wychodzą do podpisu z danymi klienta, a podpisane dokumenty oraz wpisane w nich dane wracają do Twoich systemów.
+- [Dropbox](https://pawelsweb.pl/integrations/dropbox/): Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.
+- [OneDrive](https://pawelsweb.pl/integrations/onedrive/): Integrujemy OneDrive przez Microsoft Graph: dokumenty z Twoich systemów zapisują się w ustalonych folderach, pliki od klientów trafiają na miejsce, a udostępnienia mają datę ważności.
+- [SharePoint](https://pawelsweb.pl/integrations/sharepoint/): Porządkujemy SharePoint pod procesy firmy: dokumenty z Twoich systemów trafiają do bibliotek z metadanymi, listy zastępują rozproszone arkusze, a dostęp wynika z ról w zespole.
+- [Google Docs](https://pawelsweb.pl/integrations/google-docs/): Zamieniamy Google Docs w generator dokumentów: oferty, umowy i protokoły tworzą się z szablonów z danymi z CRM lub formularza, a gotowe pliki trafiają do klienta i archiwum.
+
+### Dane i analityka
+- [Google Sheets](https://pawelsweb.pl/integrations/google-sheets/): Robimy z Google Sheets uporządkowane źródło danych dla zespołu: wiersze spływają z formularzy, sklepu i płatności, a zmiany w arkuszu uruchamiają kolejne kroki w innych systemach.
+- [Supabase](https://pawelsweb.pl/integrations/supabase/): Budujemy na Supabase bazę i backend dla aplikacji, paneli klienta i narzędzi wewnętrznych: Postgres z zasadami dostępu, logowanie, pliki, funkcje serwerowe i dane aktualizowane na żywo.
+- [Cloudflare](https://pawelsweb.pl/integrations/cloudflare/): Stawiamy strony i integracje na sieci Cloudflare: DNS i ochrona ruchu, Workers do webhooków i lekkich API, D1 i R2 na dane i pliki, Turnstile w formularzach i zadania uruchamiane według harmonogramu.
+- [Airtable](https://pawelsweb.pl/integrations/airtable/): Projektujemy bazy Airtable, które zastępują rozproszone arkusze: tabele z relacjami, widoki dla każdej roli, formularze i automatyzacje połączone z resztą firmy.
+- [Power BI](https://pawelsweb.pl/integrations/power-bi/): Budujemy raporty Power BI na danych z Twoich systemów: sprzedaży, księgowości, CRM i marketingu. Dane odświeżają się same, a każda osoba widzi wskaźniki, za które odpowiada.
+- [Looker Studio](https://pawelsweb.pl/integrations/looker-studio/): Budujemy raporty w Looker Studio na danych z reklam, strony, sklepu i CRM. Odbiorcy otwierają je w przeglądarce, a dane odświeżają się bez ręcznego składania zestawień.
+- [Microsoft Excel](https://pawelsweb.pl/integrations/microsoft-excel/): Łączymy Excel z Twoimi systemami przez Microsoft 365: dane dopisują się do tabel same, raporty liczą się na aktualnych liczbach, a zespół pracuje w arkuszach, które już zna.
+- [Google Analytics](https://pawelsweb.pl/integrations/google-analytics/): Porządkujemy pomiar w Google Analytics 4 i łączymy go z Twoimi systemami: zakupy i zapytania trafiają do GA4 z serwera, a dane wracają do raportów obok wyników z CRM i sprzedaży.
+- [BigQuery](https://pawelsweb.pl/integrations/bigquery/): Budujemy w BigQuery jedno źródło danych dla firmy: zamówienia, klienci, kampanie i koszty spływają z Twoich systemów do tabel, z których korzystają raporty, analizy i AI.
+
+### Rezerwacje i kalendarze
+- [Google Calendar](https://pawelsweb.pl/integrations/google-calendar/): Łączymy Google Calendar z czatem, formularzami i CRM: system sprawdza dostępność, zapisuje wizyty u właściwych osób i pilnuje odwołań, zmian terminów oraz przypomnień.
+- [Calendly](https://pawelsweb.pl/integrations/calendly/): Łączymy Calendly z CRM, komunikatorami i płatnościami: każda rezerwacja, zmiana i odwołanie uruchamia właściwe kroki, a odpowiedzi z formularza rezerwacji nie giną po drodze.
+- [Booksy](https://pawelsweb.pl/integrations/booksy/): Łączymy Booksy z resztą Twojej komunikacji: strona, Instagram, WhatsApp i profil w Google prowadzą prosto do rezerwacji, a asystent AI odpowiada na pytania i kieruje klientów do właściwej usługi.
+- [ZnanyLekarz](https://pawelsweb.pl/integrations/znanylekarz/): Łączymy kalendarz ZnanyLekarz z systemem Twojej placówki i komunikacją z pacjentami: terminy i rezerwacje są zgodne w obu miejscach, a pytania przed wizytą obsługuje asystent.
+- [Microsoft Bookings](https://pawelsweb.pl/integrations/microsoft-bookings/): Łączymy Microsoft Bookings z CRM, stroną i asystentem AI: klienci rezerwują wizyty sami, terminy trafiają do kalendarzy Outlook, a dane z rezerwacji płyną do Twoich systemów.
+- [Cal.com](https://pawelsweb.pl/integrations/cal-com/): Wdrażamy Cal.com w chmurze lub na Twoim serwerze i łączymy go z CRM, płatnościami i komunikatorami: każda rezerwacja, zmiana terminu i odwołanie uruchamia właściwe kroki.
+- [Profil Firmy w Google](https://pawelsweb.pl/integrations/google-business/): Łączymy Profil Firmy w Google z Twoim zespołem i raportami: nowe opinie trafiają tam, gdzie ktoś je zauważy, odpowiedzi przygotowują się w Twoim tonie, a dane profilu zasilają raporty.
+
+### Automatyzacja i AI
+- [Make](https://pawelsweb.pl/integrations/make/): Projektujemy scenariusze Make dla procesów, które obejmują kilka aplikacji: od prostych powiadomień po wieloetapową obsługę zapytań i zamówień, z krokami AI i rozgałęzieniami.
+- [n8n](https://pawelsweb.pl/integrations/n8n/): Wdrażamy n8n na Twoim serwerze lub w n8n Cloud i budujemy na nim procesy z AI, kodem i warunkami, z pełną kontrolą nad tym, gdzie trafiają dane.
+- [Zapier](https://pawelsweb.pl/integrations/zapier/): Budujemy Zapy, które łączą Twoje aplikacje szybko i bez własnego serwera: z filtrami, formatowaniem danych i opóźnionymi krokami, a tam, gdzie brakuje gotowych integracji, z webhookami.
+- [OpenAI](https://pawelsweb.pl/integrations/openai/): Wykorzystujemy modele OpenAI w procesach Twojej firmy: odczyt dokumentów i zdjęć, wyszukiwanie po znaczeniu, kontrolę treści i przetwarzanie dużych zbiorów danych, zawsze z kontrolą jakości.
+- [Claude](https://pawelsweb.pl/integrations/claude/): Wdrażamy modele Claude tam, gdzie liczy się praca na długich dokumentach i dokładne trzymanie się zasad: analiza umów i przetargów, asystenci zespołu oraz agenci w Twoich narzędziach.
+- [ElevenLabs](https://pawelsweb.pl/integrations/elevenlabs/): Wdrażamy głos ElevenLabs w Twojej firmie: agentów głosowych na telefon, lektora do filmów i instrukcji oraz wersje językowe nagrań, po polsku i w innych językach.
+- [Google Gemini](https://pawelsweb.pl/integrations/gemini/): Wykorzystujemy modele Gemini w procesach Twojej firmy: odczyt dokumentów, zdjęć i nagrań, analiza długich materiałów i asystenci pracujący na Twoich danych, z kontrolą jakości i kosztów.
+- [Mistral AI](https://pawelsweb.pl/integrations/mistral/): Wdrażamy modele Mistral AI tam, gdzie liczy się europejskie przetwarzanie danych lub praca na własnym serwerze: odczyt dokumentów z OCR, klasyfikacja wiadomości i asystenci w Twoich narzędziach.
+- [Power Automate](https://pawelsweb.pl/integrations/power-automate/): Budujemy przepływy Power Automate dla firm pracujących w Microsoft 365: e-maile, pliki, akceptacje i dane przechodzą między Outlookiem, Teams, SharePoint i Twoimi systemami bez przepisywania.
+
+## FAQ — AI i automatyzacje
+
+### Co możecie zautomatyzować w mojej firmie?
+Wszystko, co powtarza się według stałych zasad: odpowiedzi na typowe pytania klientów, przepisywanie zgłoszeń do arkusza lub CRM, dokumenty z szablonu, powiadomienia, raporty i obsługę zamówień. Na pierwszej rozmowie wskazujemy, od czego warto zacząć.
+
+### Ile kosztuje wdrożenie?
+Pracujemy w modułach z ceną startową: prosta automatyzacja od 1 090 zł, prosty lejek w CRM od 1 290 zł, czat AI na stronie od 1 990 zł, aplikacja (MVP) od 13 990 zł — ceny netto. Stałą cenę podajemy na piśmie po krótkiej rozmowie. Wszystkie moduły znajdziesz w cenniku.
+
+### Jak długo trwa wdrożenie?
+Prostą automatyzację lub integrację uruchamiamy w kilka dni. Pełny proces łączący kilka systemów zajmuje od dwóch do kilku tygodni. Dokładny termin podajemy razem z wyceną.
+
+### Czy muszę zmieniać narzędzia, z których korzystam?
+Zwykle nie. Podłączamy się do tego, czego już używasz — na przykład Gmaila, Arkuszy Google, Notion, HubSpot, Pipedrive, WooCommerce, Telegrama czy WhatsAppa. Jeśli narzędzie ma API lub webhooki, zwykle możemy je zintegrować.
+
+### Co z moimi danymi i dostępami?
+Scenariusze, kod i dostępy zostają u Ciebie. Prosimy tylko o uprawnienia potrzebne do wdrożenia, a zasady pracy z danymi — także z tymi, które trafiają do modeli AI — ustalamy z Tobą przed startem.
+
+### Z jakich modeli AI korzystacie? Czy moje dane posłużą do trenowania AI?
+Pracujemy głównie z modelami Claude (Anthropic) i OpenAI, a model dobieramy do zadania. Korzystamy z biznesowych planów API i odpowiednich ustawień, a to, jakie dane trafiają do modelu i jak są przechowywane, ustalamy z Tobą przed wdrożeniem.
+
+### Co dzieje się po uruchomieniu?
+Poprawki po przekazaniu są w cenie wdrożenia. Potem możesz wybrać plan wsparcia — od 290 zł netto miesięcznie: monitoring działających systemów, poprawki i rozwój, gdy zmienia się Twój proces.
+
+### Czy możemy zacząć od czegoś małego?
+Tak, i zwykle tak radzimy. Zaczynamy od jednego procesu — na przykład powiadomień o zamówieniach albo przekazywania zgłoszeń do CRM — a kolejne moduły dokładamy, gdy zobaczysz efekt.
+
+### Czy asystent AI zastąpi mój zespół?
+Nie o to chodzi. Asystent przejmuje powtarzalne pytania i zadania, a sprawy nietypowe przekazuje ludziom razem z kontekstem rozmowy. Twój zespół ma więcej czasu na to, czego AI nie zrobi.
+
+### Z jakimi branżami pracujecie?
+Między innymi z e-commerce, usługami lokalnymi, nieruchomościami i budownictwem, medycyną i beauty, gastronomią i hotelami, edukacją, prawem i finansami oraz z fundacjami. Pracujemy zdalnie dla firm z Polski, UE i USA.
+
+### Czy robicie też strony internetowe?
+Tak, w stałych cenach: strona / landing 400 zł, sklep internetowy 950 zł, SEO 400 zł — szybkie, gotowe na telefon i przygotowane pod Google. Przykłady i cennik znajdziesz na stronie Strony i SEO.
+
+### Jak zacząć?
+Napisz do nas na WhatsAppie lub e-mailem i opisz w kilku zdaniach, co chcesz usprawnić. Odpowiadamy w kilka godzin i umawiamy krótką rozmowę — bezpłatnie i bez zobowiązań.
+
+## FAQ — strony i SEO
+
+### Ile kosztuje strona internetowa?
+Mamy stałe ceny, bez „od”: strona / landing (one page) 400 zł, sklep internetowy 950 zł, SEO 400 zł, płatności online 200 zł, logo 100 zł, branding 400 zł, wizytówki do druku 200 zł. Stronę wielostronicową, wersje językowe, GEO i opiekę wyceniamy indywidualnie. Wszystko policzysz w cenniku.
+
+### Jak szybko będzie gotowa moja strona?
+Landing page lub one page oddajemy nawet w 2 dni robocze. Gwarancja terminu: jeśli nie zdążymy w 2 dni robocze, strona jest za darmo. Termin liczymy od otrzymania wszystkich materiałów — tekstów, zdjęć i logo. Strona firmowa powstaje od kilku dni, a sklep zwykle w kilka tygodni; dokładny termin podajemy przed startem.
+
+### Czego potrzebujecie ode mnie na start?
+Tekstów lub informacji o ofercie, zdjęć, logo i danych kontaktowych. Jeśli czegoś brakuje, pomożemy: teksty możemy napisać za Ciebie, a logo zaprojektować w ramach osobnej usługi. Resztę ustalamy w krótkiej rozmowie online.
+
+### Czy pomagacie z domeną i hostingiem?
+Tak. Pomagamy wybrać domenę i hosting, podpinamy je, konfigurujemy certyfikat SSL i publikujemy stronę. Jeśli masz już domenę lub hosting, korzystamy z nich. Opłaty za domenę i hosting są osobne i zależą od wybranego dostawcy.
+
+### Czy będę mógł sam zmieniać treści na stronie?
+Tak. Jeśli chcesz samodzielnie zmieniać teksty, zdjęcia czy ceny, budujemy stronę z prostym panelem, np. na WordPressie, i pokazujemy, jak z niego korzystać. Wolisz się tym nie zajmować? Zmiany wprowadzimy za Ciebie w ramach opieki nad stroną.
+
+### Czym różni się SEO od GEO?
+SEO pomaga, żeby Twoja strona była dobrze widoczna w wynikach Google. GEO przygotowuje ją tak, żeby asystenci AI — ChatGPT, Perplexity czy Google AI Overviews — rozumieli Twoją ofertę i mogli wskazać stronę jako źródło. Oba opierają się na tych samych podstawach: szybkiej stronie, jasnych faktach, FAQ i danych strukturalnych. Nie gwarantujemy konkretnych pozycji — nikt uczciwie nie może tego obiecać.
+
+### Czy zrobicie stronę w kilku językach?
+Tak. Wersje językowe wyceniamy indywidualnie, zależnie od liczby podstron i języków. Każda wersja dostaje własne adresy, oznaczenia hreflang dla Google i przełącznik w menu. Tłumaczenia możesz dostarczyć sam albo ustalimy ich przygotowanie w wycenie.
+
+### Czy opiekujecie się stroną po publikacji?
+Tak. Opieka nad stroną obejmuje aktualizacje, kopie zapasowe, monitoring działania oraz drobne zmiany. Jeśli chcesz stale rozwijać widoczność w Google, prowadzimy też opiekę SEO. Zakres i cenę opieki ustalamy indywidualnie.
+
+## In English
+
+Paweł Stelmakh (LinkedIn: Pavlo Stelmakh) runs a small studio in Bielsko-Biała, Poland, that designs and deploys AI assistants, business process automation, CRM integrations, custom apps, websites and online shops for companies in Poland, the EU and the USA. Work is remote, in English, Polish or Ukrainian. AI and automation modules have starting prices (net, PLN, also shown in EUR/USD on the pricing page); websites and SEO have fixed prices, e.g. a one-page website/landing page for 400 PLN, delivered in 2 working days or free. English site: https://pawelsweb.pl/en/ · pricing: https://pawelsweb.pl/en/pricing/ · integrations: https://pawelsweb.pl/en/integrations/ · contact: WhatsApp +48 500 864 204, Telegram @Paulstelmakh.

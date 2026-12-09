@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Poczta Polska integration: automation and AI | Paweł Stelmakh">
 <meta property="og:description" content="We connect Poczta Polska (Polish Post) to your shop and systems via the Elektroniczny Nadawca WebAPI: parcels, Pocztex shipments and registered letters are prepared automatically, and statuses flow back to orders and cases.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Poczta Polska integration: automation and AI | Paweł Stelmakh">
 <meta name="twitter:description" content="We connect Poczta Polska (Polish Post) to your shop and systems via the Elektroniczny Nadawca WebAPI: parcels, Pocztex shipments and registered letters are prepared automatically, and statuses flow back to orders and cases.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-woocommerce" viewBox="0 0 64 36"><image width="64" height="36" href="data:image/png;base64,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"/></symbol><symbol id="bi-allegro" viewBox="0 0 145 50"><g fill="#ff5a00"><path d="M141.72 16.69a13.1 13.1 0 0 0-20.7 0 13.59 13.59 0 0 0-2.46 8 13.59 13.59 0 0 0 2.46 8 13.1 13.1 0 0 0 20.7 0 13.6 13.6 0 0 0 2.46-8 13.6 13.6 0 0 0-2.46-8zm-4.1 11c-.94 2.81-3.17 5-6.26 5.07s-5.32-2.26-6.25-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5 6.25-5.07s5.32 2.26 6.26 5.07a9.28 9.28 0 0 1 0 5.99zm-94.25 9.4a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .74-.74h4.3a.74.74 0 0 1 .74.74v35.35zm-10.1 0a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .73-.74h4.3a.74.74 0 0 1 .74.74v35.35zm84.32-24v3a.78.78 0 0 1-1 .85c-4.86-1-7.85 1.16-7.85 5.65v14.5a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V22.28a10 10 0 0 1 3.17-7.49 11.16 11.16 0 0 1 7.87-3.18 16.69 16.69 0 0 1 3 .28c.51.17.59.47.59 1.24zM99.18 24.68a13.41 13.41 0 0 0-2.46-8 13.1 13.1 0 0 0-20.7 0 14.07 14.07 0 0 0 0 16 12.73 12.73 0 0 0 10.35 5.07 13.2 13.2 0 0 0 7.37-2.22v3.16c0 4.29-3.75 5.07-6.15 5.22a28.26 28.26 0 0 1-4.94-.27c-.66-.1-1.12 0-1.12.71v3.8a.65.65 0 0 0 .68.62c5.57.48 9.32.38 12.14-1.23a9.18 9.18 0 0 0 4.11-5.23 17.49 17.49 0 0 0 .71-5.22V24.68zm-12.81 8.06c-3.09 0-5.32-2.26-6.26-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5.07 6.26-5.07 6.91 0 7.14 7.05 7.14 8.07s-.23 8.07-7.14 8.07zM23.55 22.09c0-3.41-.76-6-2.4-7.79s-4.94-2.68-8-2.68a17.34 17.34 0 0 0-8.75 2.33.55.55 0 0 0-.27.48l.23 3.76a.67.67 0 0 0 1.1.39C9.21 16.27 13.71 15.84 16 17a4 4 0 0 1 2 3.61v.55h-6.25c-2.69 0-10.93 1-10.93 8.57v.08a7.34 7.34 0 0 0 2.67 6.08 10.56 10.56 0 0 0 6.68 1.91h12.65a.74.74 0 0 0 .74-.74v-15zM18 33.18h-7.47a4.62 4.62 0 0 1-2.65-.93 2.94 2.94 0 0 1-1.25-2.46c0-1.35.91-4.05 5.46-4.05H18v7.44zm41.2-21.56c-7.65 0-11 5.13-12.07 9.47a14.58 14.58 0 0 0-.44 3.58 13.6 13.6 0 0 0 2.46 8 13.13 13.13 0 0 0 10.35 5.07c4.13.15 6.89-.55 9-1.75a1.17 1.17 0 0 0 .5-1.27v-3.33c0-.68-.41-1-1-.59a13.05 13.05 0 0 1-8.32 2A6.81 6.81 0 0 1 53 26.73h17a.7.7 0 0 0 .7-.69c.3-4.65-1.05-14.42-11.5-14.42zm-6.11 10.51a5.78 5.78 0 0 1 6.12-5.51 5.14 5.14 0 0 1 5.44 5.51H53.09z"/></g></symbol><symbol id="bi-pocztapolska" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-fakturownia" viewBox="0 0 55 64"><image width="55" height="64" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/en/integrations/poczta-polska/#webpage",
+      "url": "https://pawelsweb.pl/en/integrations/poczta-polska/",
+      "name": "Poczta Polska integration: automation and AI | Paweł Stelmakh",
+      "description": "We connect Poczta Polska (Polish Post) to your shop and systems via the Elektroniczny Nadawca WebAPI: parcels, Pocztex shipments and registered letters are prepared automatically, and statuses flow back to orders and cases.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/en/integrations/poczta-polska/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/en/integrations/poczta-polska/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/en/integrations/poczta-polska/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pawelsweb.pl/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integrations",
+          "item": "https://pawelsweb.pl/en/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Poczta Polska integration",
+          "item": "https://pawelsweb.pl/en/integrations/poczta-polska/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/en/integrations/poczta-polska/#service",
+      "name": "Poczta Polska integration",
+      "serviceType": "Poczta Polska integration",
+      "description": "We connect Poczta Polska (Polish Post) to your shop and systems via the Elektroniczny Nadawca WebAPI: parcels, Pocztex shipments and registered letters are prepared automatically, and statuses flow back to orders and cases.",
+      "url": "https://pawelsweb.pl/en/integrations/poczta-polska/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Poland"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "inLanguage": "en",
+      "category": "Delivery"
+    }
+  ]
+}
+</script>
 </body>
 </html>

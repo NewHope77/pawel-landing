@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція Zendesk: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Поєднуємо Zendesk з вашим магазином, CRM і телефонією: звернення одразу мають категорію й дані клієнта, а AI готує чернетки відповідей, які агент перевіряє й надсилає.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція Zendesk: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Поєднуємо Zendesk з вашим магазином, CRM і телефонією: звернення одразу мають категорію й дані клієнта, а AI готує чернетки відповідей, які агент перевіряє й надсилає.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-shopify" viewBox="0 0 256 292"><path d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-1.703-1.703-5.029-1.185-6.32-.805-.19.056-3.388 1.043-8.678 2.68-5.18-14.906-14.322-28.604-30.405-28.604-.444 0-.901.018-1.358.044C129.31 3.407 123.644.779 118.75.779c-37.465 0-55.364 46.835-60.976 70.635-14.558 4.511-24.9 7.718-26.221 8.133-8.126 2.549-8.383 2.805-9.45 10.462C21.3 95.806.038 260.235.038 260.235l165.678 31.042 89.77-19.42S223.973 58.8 223.775 57.34zM156.49 40.848l-14.019 4.339c.005-.988.01-1.96.01-3.023 0-9.264-1.286-16.723-3.349-22.636 8.287 1.04 13.806 10.469 17.358 21.32zm-27.638-19.483c2.304 5.773 3.802 14.058 3.802 25.238 0 .572-.005 1.095-.01 1.624-9.117 2.824-19.024 5.89-28.953 8.966 5.575-21.516 16.025-31.908 25.161-35.828zm-11.131-10.537c1.617 0 3.246.549 4.805 1.622-12.007 5.65-24.877 19.88-30.312 48.297l-22.886 7.088C75.694 46.16 90.81 10.828 117.72 10.828z" fill="#95BF46"/><path d="M221.237 54.983c-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-.637-.634-1.496-.959-2.394-1.099l-12.527 256.233 89.762-19.418S223.972 58.8 223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357" fill="#5E8E3E"/><path d="M135.242 104.585l-11.069 32.926s-9.698-5.176-21.586-5.176c-17.428 0-18.305 10.937-18.305 13.693 0 15.038 39.2 20.8 39.2 56.024 0 27.713-17.577 45.558-41.277 45.558-28.44 0-42.984-17.7-42.984-17.7l7.615-25.16s14.95 12.835 27.565 12.835c8.243 0 11.596-6.49 11.596-11.232 0-19.616-32.16-20.491-32.16-52.724 0-27.129 19.472-53.382 58.778-53.382 15.145 0 22.627 4.338 22.627 4.338" fill="#FFF"/></symbol><symbol id="bi-claude" viewBox="0 0 256 257"><path fill="#D97757" d="m50.228 170.321 50.357-28.257.843-2.463-.843-1.361h-2.462l-8.426-.518-28.775-.778-24.952-1.037-24.175-1.296-6.092-1.297L0 125.796l.583-3.759 5.12-3.434 7.324.648 16.202 1.101 24.304 1.685 17.629 1.037 26.118 2.722h4.148l.583-1.685-1.426-1.037-1.101-1.037-25.147-17.045-27.22-18.017-14.258-10.37-7.713-5.25-3.888-4.925-1.685-10.758 7-7.713 9.397.649 2.398.648 9.527 7.323 20.35 15.75L94.817 91.9l3.889 3.24 1.555-1.102.195-.777-1.75-2.917-14.453-26.118-15.425-26.572-6.87-11.018-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0 82.05 1.426l4.472 3.888 6.61 15.101 10.694 23.786 16.591 32.34 4.861 9.592 2.592 8.879.973 2.722h1.685v-1.556l1.36-18.211 2.528-22.36 2.463-28.776.843-8.1 4.018-9.722 7.971-5.25 6.222 2.981 5.12 7.324-.713 4.73-3.046 19.768-5.962 30.98-3.889 20.739h2.268l2.593-2.593 10.499-13.934 17.628-22.036 7.778-8.749 9.073-9.657 5.833-4.601h11.018l8.1 12.055-3.628 12.443-11.342 14.388-9.398 12.184-13.48 18.147-8.426 14.518.778 1.166 2.01-.194 30.46-6.481 16.462-2.982 19.637-3.37 8.88 4.148.971 4.213-3.5 8.62-20.998 5.184-24.628 4.926-36.682 8.685-.454.324.519.648 16.526 1.555 7.065.389h17.304l32.21 2.398 8.426 5.574 5.055 6.805-.843 5.184-12.962 6.611-17.498-4.148-40.83-9.721-14-3.5h-1.944v1.167l11.666 11.406 21.387 19.314 26.767 24.887 1.36 6.157-3.434 4.86-3.63-.518-23.526-17.693-9.073-7.972-20.545-17.304h-1.36v1.814l4.73 6.935 25.017 37.59 1.296 11.536-1.814 3.76-6.481 2.268-7.13-1.297-14.647-20.544-15.1-23.138-12.185-20.739-1.49.843-7.194 77.448-3.37 3.953-7.778 2.981-6.48-4.925-3.436-7.972 3.435-15.749 4.148-20.544 3.37-16.333 3.046-20.285 1.815-6.74-.13-.454-1.49.194-15.295 20.999-23.267 31.433-18.406 19.702-4.407 1.75-7.648-3.954.713-7.064 4.277-6.286 25.47-32.405 15.36-20.092 9.917-11.6-.065-1.686h-.583L44.07 198.125l-12.055 1.555-5.185-4.86.648-7.972 2.463-2.593 20.35-13.999-.064.065Z"/></symbol><symbol id="bi-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 11.6 8.4 16.5 10 11.6 11.6 10 16.5 8.4 11.6 3.5 10 8.4 8.4z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></symbol><symbol id="bi-aircall" viewBox="0 0 58 64"><image width="58" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-zendesk" viewBox="0 0 24 24"><path d="M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z"/></symbol><symbol id="bi-baselinker" viewBox="0 0 64 57"><image width="64" height="57" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/zendesk/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/zendesk/",
+      "name": "Інтеграція Zendesk: автоматизація та AI | Paweł Stelmakh",
+      "description": "Поєднуємо Zendesk з вашим магазином, CRM і телефонією: звернення одразу мають категорію й дані клієнта, а AI готує чернетки відповідей, які агент перевіряє й надсилає.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/zendesk/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/zendesk/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/zendesk/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція Zendesk",
+          "item": "https://pawelsweb.pl/ua/integrations/zendesk/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/zendesk/#service",
+      "name": "Інтеграція Zendesk",
+      "serviceType": "Інтеграція Zendesk",
+      "description": "Поєднуємо Zendesk з вашим магазином, CRM і телефонією: звернення одразу мають категорію й дані клієнта, а AI готує чернетки відповідей, які агент перевіряє й надсилає.",
+      "url": "https://pawelsweb.pl/ua/integrations/zendesk/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "CRM, продажі та команда"
+    }
+  ]
+}
+</script>
 </body>
 </html>

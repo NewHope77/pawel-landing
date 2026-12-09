@@ -253,9 +253,11 @@ for page, doc in PAGES:
     assert '<!--ONLY' not in doc and '<!--APPBODY' not in doc, page
     (SRCDIR / ((page.strip('/').replace('/', '-') or 'home') + '.html')).write_text(doc, encoding='utf-8')
 from i18n import localize, LANGS, ORDER, SITE
+import seo_post                              # JSON-LD per page, inLanguage, og:image (redesign/seo_post.py)
+SEO_CTX = {}
 for page, doc in PAGES:
     for lang in ('en', 'pl', 'ua'):
-        out_html = localize(doc, lang, page)
+        out_html = seo_post.post(localize(doc, lang, page), lang, page, SEO_CTX)
         dest = ROOT / LANGS[lang][0].strip('/') / page / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out_html, encoding='utf-8')
@@ -285,3 +287,8 @@ for page, _ in PAGES:
         urls.append(f'  <url>\n    <loc>{SITE}{LANGS[c][0]}{page}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>{alts}\n  </url>')
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                   + '\n'.join(urls + ['  ' + b for b in blog]) + '\n</urlset>\n', encoding='utf-8')
+
+# ---------- GEO: llms.txt + llms-full.txt from the built Polish pages (redesign/llms_build.py) ----------
+import llms_build
+n_short, n_full = llms_build.write(ROOT, works)
+print(f'llms.txt {n_short // 1024} KB, llms-full.txt {n_full // 1024} KB')

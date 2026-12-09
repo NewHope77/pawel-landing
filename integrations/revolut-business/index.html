@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Integracja Revolut Business: automatyzacje i AI | Paweł Stelmakh">
 <meta property="og:description" content="Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Integracja Revolut Business: automatyzacje i AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-slack" viewBox="0 0 2447.6 2452.5"><g clip-rule="evenodd" fill-rule="evenodd"><path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"/><path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"/><path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"/><path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"/></g></symbol><symbol id="bi-revolutbusiness" viewBox="0 0 24 24"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></symbol><symbol id="bi-fakturownia" viewBox="0 0 55 64"><image width="55" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-wfirma" viewBox="0 0 260 103"><path fill-rule="evenodd" clip-rule="evenodd" d="M51.2603 0C67.3044 0 76.4271 3.90123 87.6016 15.3053C91.0006 19.3979 83.6841 26.3647 81.7097 24.3937C71.7384 14.3054 65.3173 10.1894 51.2603 10.1894C28.5973 10.1894 10.1603 28.6776 10.1603 51.4036C10.1603 74.1297 28.5973 92.6179 51.2603 92.6179L52.46 92.6269C67.0776 92.6269 77.5187 87.4009 83.5033 77.087C86.635 71.6931 89.9585 55.221 91.5001 47.2786H79.1755L71.211 73.0495H60.7466L53.2636 50.744L45.9174 73.0495H35.2451L27.2195 47.4077H19.2064L21.1323 38.5214H24.4369L24.4351 38.5142H35.3837L41.1361 58.9435L47.927 38.5142H59.0835L65.806 59.013L71.0175 40.4391C71.337 39.3002 72.3719 38.5142 73.5518 38.5142H74.9404L93.6023 38.3463L94.7155 33.3919C95.6425 29.3445 97.3479 26.4143 99.8308 24.5995C102.312 22.7856 105.315 21.8778 108.841 21.8778C109.908 21.8778 111.033 22.0068 112.216 22.2622C113.4 22.5176 114.339 22.8325 115.034 23.2043L113.169 32.0608C113.169 32.0608 112.383 31.8118 111.525 31.5771C110.965 31.4246 110.168 31.2288 109.055 31.2288C107.616 31.2288 106.469 31.6241 105.611 32.4146C104.751 33.206 104.159 34.2989 103.836 35.6949L103.21 38.3463H112.177L110.229 47.2786H101.859L101.807 47.5448C99.0667 61.76 96.0169 75.7983 92.2938 82.2164C86.8231 91.6433 75.4767 102.825 52.4573 102.825L51.2603 102.806C22.9952 102.806 0 79.7474 0 51.4036C0 23.0599 22.9952 0 51.2603 0ZM239.182 37.195C240.853 37.195 242.267 37.3691 243.427 37.7184C244.587 38.0667 245.549 38.4855 246.315 38.9737C247.081 39.4628 247.672 39.9636 248.09 40.4744C248.507 40.987 248.808 41.4057 248.994 41.7306L249.69 38.0324H259.92L254.004 65.7354C253.772 66.6658 253.609 67.6197 253.518 68.5961C253.424 69.5735 253.379 70.5039 253.379 71.3865V71.8756C253.379 72.1084 253.401 72.3882 253.448 72.7131H243.845C243.798 72.4802 243.776 72.2483 243.776 72.0155V71.4569C243.776 70.4795 243.845 69.5274 243.984 68.5961C243.66 69.1087 243.242 69.643 242.732 70.2007C242.221 70.7593 241.618 71.271 240.923 71.7357C240.226 72.2023 239.402 72.5732 238.453 72.852C237.5 73.1318 236.445 73.2708 235.286 73.2708C233.199 73.2708 231.32 72.8755 229.649 72.0849C227.979 71.2944 226.553 70.2007 225.37 68.8055C224.187 67.4094 223.282 65.7589 222.656 63.8511C222.03 61.9434 221.716 59.8976 221.716 57.71C221.716 54.686 222.169 51.9182 223.074 49.4067C223.978 46.8944 225.219 44.7312 226.796 42.9164C228.372 41.1025 230.216 39.6956 232.329 38.6957C234.439 37.6949 236.724 37.195 239.182 37.195ZM128.394 38.3463L121.019 73.0269H110.441L117.817 38.3463H128.394ZM155.259 38.0676C156.046 38.0676 156.765 38.1371 157.415 38.2761C158.065 38.416 158.552 38.5559 158.876 38.6948L156.649 49.0223C155.954 48.7895 155.315 48.6279 154.736 48.5341C154.155 48.442 153.402 48.3942 152.475 48.3942C151.592 48.3942 150.711 48.5341 149.83 48.8129C148.948 49.0918 148.126 49.5701 147.36 50.2442C146.595 50.9183 145.91 51.8262 145.307 52.965C144.703 54.1057 144.217 55.5126 143.846 57.1866L140.437 73.0271H129.859L135.983 44.1374C136.261 42.7422 136.436 41.5673 136.505 40.6143C136.574 39.6613 136.609 38.9042 136.609 38.3465H146.907C146.907 38.4403 146.897 38.8943 146.873 39.7074C146.849 40.5214 146.769 41.3236 146.63 42.1142C147.742 40.5791 149.053 39.5215 150.561 38.9394C152.068 38.3582 153.633 38.0676 155.259 38.0676ZM205.638 37.4386C207.353 37.4386 208.908 37.7301 210.301 38.3113C211.693 38.8943 212.875 39.6956 213.849 40.719C214.824 41.7424 215.564 42.9633 216.076 44.3829C216.586 45.8015 216.841 47.3248 216.841 48.9528C216.841 49.5105 216.806 50.0691 216.737 50.6268C216.668 51.1863 216.586 51.7675 216.493 52.3721L212.109 73.0271H201.602L205.638 53.9767C205.731 53.5588 205.8 53.1401 205.846 52.7214C205.892 52.3018 205.917 51.9778 205.917 51.744C205.917 50.348 205.522 49.1865 204.734 48.2552C203.943 47.3248 202.761 46.8592 201.184 46.8592C199.514 46.8592 198.18 47.4178 197.183 48.5341C196.185 49.6504 195.501 51.0925 195.13 52.8604L190.816 73.0271H180.238L184.345 53.9072C184.436 53.4433 184.507 53.0237 184.553 52.651C184.598 52.2792 184.623 51.9778 184.623 51.744C184.623 50.348 184.229 49.1865 183.44 48.2552C182.65 47.3248 181.444 46.8592 179.821 46.8592C178.197 46.8592 176.875 47.4178 175.855 48.5341C174.833 49.6504 174.138 51.0925 173.768 52.8604L169.453 73.0271H158.876L164.93 44.1374C165.208 42.7422 165.383 41.5673 165.452 40.6143C165.522 39.6613 165.557 38.9042 165.557 38.3465H175.855V40.2299C175.855 40.7425 175.808 41.2072 175.716 41.6259C176.783 40.1838 178.162 39.1253 179.857 38.4503C181.549 37.777 183.207 37.4386 184.832 37.4386C187.151 37.4386 189.087 37.9043 190.642 38.8347C192.196 39.7651 193.391 40.9744 194.225 42.4634C195.107 41.3462 196.07 40.4636 197.113 39.8111C198.157 39.1605 199.189 38.6605 200.211 38.3113C201.23 37.962 202.216 37.7301 203.168 37.6137C204.118 37.4982 204.942 37.4386 205.638 37.4386ZM240.157 46.8249C238.858 46.8249 237.709 47.1281 236.712 47.7309C235.715 48.3364 234.879 49.1396 234.208 50.1386C233.534 51.1403 233.024 52.2566 232.677 53.4885C232.329 54.7221 232.155 55.9656 232.155 57.2218C232.155 59.4554 232.722 61.1646 233.859 62.3513C234.996 63.5371 236.445 64.13 238.209 64.13C239.182 64.13 240.133 63.9098 241.061 63.4667C241.988 63.0254 242.824 62.3621 243.566 61.4786C244.308 60.5951 244.911 59.4897 245.376 58.164C245.839 56.8374 246.071 55.2681 246.071 53.4533C246.071 51.2676 245.526 49.6152 244.436 48.4989C243.346 47.3835 241.919 46.8249 240.157 46.8249ZM125.889 21.5291C127.512 21.5291 128.835 22.0416 129.855 23.0641C130.876 24.0884 131.386 25.3671 131.386 26.9022C131.386 27.9264 131.201 28.8451 130.83 29.6591C130.458 30.4731 129.96 31.1707 129.334 31.7518C128.707 32.3348 127.977 32.7869 127.141 33.1127C126.306 33.4385 125.448 33.6009 124.567 33.6009C122.942 33.6009 121.62 33.0893 120.601 32.0659C119.58 31.0434 119.07 29.7629 119.07 28.2287C119.07 26.321 119.719 24.7282 121.018 23.4485C122.317 22.1698 123.941 21.5291 125.889 21.5291Z" fill="#1a0fa0"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/integrations/revolut-business/#webpage",
+      "url": "https://pawelsweb.pl/integrations/revolut-business/",
+      "name": "Integracja Revolut Business: automatyzacje i AI | Paweł Stelmakh",
+      "description": "Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.",
+      "inLanguage": "pl",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-pl.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/integrations/revolut-business/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/integrations/revolut-business/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/integrations/revolut-business/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://pawelsweb.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integracje",
+          "item": "https://pawelsweb.pl/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Integracja Revolut Business",
+          "item": "https://pawelsweb.pl/integrations/revolut-business/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/integrations/revolut-business/#service",
+      "name": "Integracja Revolut Business",
+      "serviceType": "Integracja Revolut Business",
+      "description": "Łączymy Revolut Business z fakturami, księgowością i płatnościami przez Business API i Merchant API: wpłaty rozliczają się same, a przelewy czekają na Twoje zatwierdzenie.",
+      "url": "https://pawelsweb.pl/integrations/revolut-business/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        {
+          "@type": "Place",
+          "name": "Unia Europejska"
+        },
+        {
+          "@type": "Country",
+          "name": "Stany Zjednoczone"
+        }
+      ],
+      "inLanguage": "pl",
+      "category": "Płatności"
+    }
+  ]
+}
+</script>
 </body>
 </html>

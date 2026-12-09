@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Integracja Dropbox: automatyzacje i AI | Paweł Stelmakh">
 <meta property="og:description" content="Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automatyzacje i strony internetowe">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Integracja Dropbox: automatyzacje i AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-pl.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-slack" viewBox="0 0 2447.6 2452.5"><g clip-rule="evenodd" fill-rule="evenodd"><path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"/><path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"/><path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"/><path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"/></g></symbol><symbol id="bi-docusign" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFn0lEQVR42u2aT4hdVx3HP99z7nszpAErFBe2DS2YTRsqsynd2MmmpWAkzSS3LYILQQjoQhe26sbn7OofSotQULBQqUa5BIci2lXbp4JijNOFmSGT0EihEWuUBk0zc+855+fivklexyQzvj8hM/cdOLvHeed8zvn97u/7+/3EkMM6HcfSkgjhRbz/AikBOMY1zBLSReBvwFmk3+LcGyqKk1d+Mjub0e1GgW22nIY9vObnkz355N2U5Tmc85jZsOtuOqR6uh7nEEqkPwPHcO4VFcW/+vd3o6VGc1NV1UIquVnDzEgpUVWRqopAG+8fotV6AbO3LM+/bFBfTp778QPwfvy3/r8v1yF5JA8YVZUoywDcjXPPc+TIm3b48P0qingjCI6dMYTkgIwYjbKMOPcppN/Z3NzjKopos7PZTgbQ7x+E5HumcTve/8Lm5j6nbjdcC8LOA3AVhCfGRIwJ71+2Q4cOqdsNG81h5wKoITjMICVw7seW5/dt9Ak7G8A6hJQS3u8mxlfsscemAKzntHc+gHVzqKpAuz3Drl1Pqygiee6aA+AqhIT0NTt48B6KIlmn45oDAIRZIst24/1XBcbSkpoEAMATggGftQMH7lBRxKYBECkl2u2P0m7PNcsHbNQScKRPDZrrDLLQ7Jtuvrs/vf/4U/fuVvUXiWkzMw2oCyTdDEFhSMLsfczuE5hANrAkMbCjn7yTf+49izQ9rBxOMeKkcb+ARJY5YjyUgewAtscgc1tIIHzIo7RX3eW16fiD3/xozyN7jksyBj29mTHtPR+/7bYawvhfAZg9qM9gLwFP2QD7NiIOzyXO6fdu35RpdeDLF+Alnt67l28+8AChLPHjMgmzSKvlqapfZ4LPD/5mfe+mHJdTBNLQe+ssL2NAZ7wQREog3ZWletca7B1FDA9EPFLqdwyDZjkkvrW8XMMYF4TaCYLZx7LhPoW6GmQNfOx+oLUvyDZAiGWJGy2EGoB0+y0XBxgQ+iB8Y3ER324TzYYGfI0xdcsGQusQnl1Z4euLi2RjgpDdygHbOoRvr6wA8OzMDLGqcKPKwJqVtzSAjRCSGd+ZmSGFMGxRo44G4d/bQgusQ/jumTMcPXEC5/3wTreONi9sGzEUzMic44fnzvGVxcUagtngYqiOBM9vKzUYU8JJvPj225y/dAnnPWkwCNYrr53ednI49cxhNaVRBEQntmU+wIZ1gM55QiiBP7lGJkPqVOgKFy4sNQ+AlPAe4HV1u6GJKTFHjIb08+blBM0iWSZCeIt9+/5goCaagIDva34+MTvrXYNuv84DVtUyly//1EB0u9E1yvnVvQPP6LXX1shzJzDXkNsPtNsZZfkTHT/+S8tzr6KIzXCCKUVarYyyPE2r9SXrdBxFkZrSHxBotTwpXSCEgyqKiz0ZbTsfgFlFlmWY/Z0QPq1XXz1tee439g3uNACGWQRgaqpFjCcJ4WEtLPyx3+7HAMDQlUTVzZl2JYlsqXfogCTabY9zgap6Aef2a2Fh5XqHhxHlBEVG5IM+rTY+Fbhej/BCSHjvRZatd6yuEsICMX5PCwsn+9plI+NIigpHIrGLO7mHL/Iux64JwQhbxGIYcbNaLB5HSlqDtJpS+oerqlOYvU6W/UpFcRbA8txTFGmzXmEdwGwUfasC1rh4zReQWN2Sijes99vrezYhGbb2xN43Hj360LFTf33nrkv3dl9e/VD3OrDZwUcK4Kof0Ohb0jf8Sa+Wv7oMnziD3gWH5Yc9770n9u9PWz34GOoC4nplC/v/3PgWIBv385/pFVDBz5yKJ2q76XYH0MYjb+Iebgp3g+l7XxtP5CNJYKfIbbjkQMPHBMAEwATABMAEwATABMAEwARAkwHYNty3pRGJTKf1bpnt1R/QzqAaCYAEzwHlNnkJBiTBS20438HcPBqqVeS/l7ydEuWoyzEAAAAASUVORK5CYII="/></symbol><symbol id="bi-dropbox" viewBox="0 0 128 128"><path fill="#0061FE" d="M0 0h128v128H0z"/><path fill="#F7F5F2" d="M43.7 32 23.404 44.75 43.701 57.5 64 44.75 84.3 57.5l20.298-12.75L84.299 32 64.002 44.75 43.7 32Zm0 51L23.404 70.25 43.701 57.5 64 70.25 43.702 83Zm20.302-12.75L84.299 57.5l20.298 12.75L84.299 83 64.002 70.25Zm0 29.75L43.7 87.25 64 74.5l20.3 12.75L64.002 100Z"/></symbol><symbol id="bi-onedrive" viewBox="0 0 1000 615"><defs><radialGradient id="bxonedrive-a" cx="-446.23" cy="850.24" r="6.99" fx="-446.23" fy="850.24" gradientTransform="matrix(28.87975 32.00675 53.69646 -48.39975 -32750.77 55564.7)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4894fe"/><stop offset=".7" stop-color="#0934b3"/></radialGradient><radialGradient id="bxonedrive-b" cx="-463.71" cy="855.09" r="6.99" fx="-463.71" fy="855.09" gradientTransform="matrix(-126.93754 135.45874 101.23704 94.7798 -144561.83 -18444.24)" gradientUnits="userSpaceOnUse"><stop offset=".17" stop-color="#23c0fe"/><stop offset=".53" stop-color="#1c91ff"/></radialGradient><radialGradient id="bxonedrive-c" cx="-478.67" cy="847.12" r="6.99" fx="-478.67" fy="847.12" gradientTransform="matrix(-30.17956 -23.43498 -52.80172 67.93278 30509.91 -68620.88)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".66" stop-color="#adc0ff" stop-opacity="0"/></radialGradient><radialGradient id="bxonedrive-d" cx="-484.89" cy="847.31" r="6.99" fx="-484.89" fy="847.31" gradientTransform="matrix(-33.90072 -26.53382 -39.69188 50.66325 17714.49 -55348.26)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#033acc"/><stop offset="1" stop-color="#368eff" stop-opacity="0"/></radialGradient><radialGradient id="bxonedrive-e" cx="-454.42" cy="853.18" r="6.99" fx="-454.42" fy="853.18" gradientTransform="matrix(38.74213 82.7056 94.03873 -44.01576 -62416.51 75114.97)" gradientUnits="userSpaceOnUse"><stop offset=".59" stop-color="#3464e3" stop-opacity="0"/><stop offset="1" stop-color="#033acc"/></radialGradient><radialGradient id="bxonedrive-f" cx="-465.3" cy="852.63" r="6.99" fx="-465.3" fy="852.63" gradientTransform="matrix(-101.35519 93.7574 146.5162 158.24743 -171232.53 -91444.13)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4bfde8"/><stop offset=".54" stop-color="#4bfde8" stop-opacity="0"/></radialGradient><radialGradient id="bxonedrive-h" cx="-445.42" cy="847.35" r="6.99" fx="-445.42" fy="847.35" gradientTransform="matrix(60.3777 22.14291 39.59688 -107.87213 -6264.92 101508.79)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".79" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="bxonedrive-i" cx="-468.67" cy="861.39" r="6.99" fx="-468.67" fy="861.39" gradientTransform="matrix(-67.45933 53.77501 53.21816 66.68832 -76468.45 -32083.78)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4bfde8"/><stop offset=".58" stop-color="#4bfde8" stop-opacity="0"/></radialGradient><linearGradient id="bxonedrive-g" x1="638.67" x2="638.67" y1="2.44" y2="421.76" gradientTransform="matrix(1 0 0 -1 0 617.01)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0086ff"/><stop offset=".49" stop-color="#0bf"/></linearGradient></defs><path d="M276.36 94.08C123.48 94.08 9.21 209.84.6 338.79c5.33 27.79 22.83 82.65 50.24 79.84 34.26-3.52 120.56 0 194.17-123.26 53.77-90.04 164.37-201.29 31.35-201.29Z" style="fill:url(#bxonedrive-a)"/><path d="M240.99 142.19c-51.39 75.26-120.56 183.1-143.91 217.03-27.75 40.34-101.25 23.2-95.16-34.62a237.4 237.4 0 0 0-1.38 14.19C-9.51 489.22 119.43 614.14 279.88 614.14c176.84 0 598.58-203.81 555.9-408.02C790.8 86.1 664.36 0 521.07 0S285.94 76.36 241 142.19Z" style="fill:url(#bxonedrive-b)"/><path d="M240.99 142.19c-51.39 75.26-120.56 183.1-143.91 217.03-27.75 40.34-101.25 23.2-95.16-34.62a237.4 237.4 0 0 0-1.38 14.19C-9.51 489.22 119.43 614.14 279.88 614.14c176.84 0 598.58-203.81 555.9-408.02C790.8 86.1 664.36 0 521.07 0S285.94 76.36 241 142.19Z" style="fill-opacity:.4;fill:url(#bxonedrive-c)"/><path d="M240.99 142.19c-51.39 75.26-120.56 183.1-143.91 217.03-27.75 40.34-101.25 23.2-95.16-34.62a237.4 237.4 0 0 0-1.38 14.19C-9.51 489.22 119.43 614.14 279.88 614.14c176.84 0 598.58-203.81 555.9-408.02C790.8 86.1 664.36 0 521.07 0S285.94 76.36 241 142.19Z" style="fill:url(#bxonedrive-d)"/><path d="M240.99 142.19c-51.39 75.26-120.56 183.1-143.91 217.03-27.75 40.34-101.25 23.2-95.16-34.62a237.4 237.4 0 0 0-1.38 14.19C-9.51 489.22 119.43 614.14 279.88 614.14c176.84 0 598.58-203.81 555.9-408.02C790.8 86.1 664.36 0 521.07 0S285.94 76.36 241 142.19Z" style="fill:url(#bxonedrive-e);fill-opacity:.6"/><path d="M240.99 142.19c-51.39 75.26-120.56 183.1-143.91 217.03-27.75 40.34-101.25 23.2-95.16-34.62a237.4 237.4 0 0 0-1.38 14.19C-9.51 489.22 119.43 614.14 279.88 614.14c176.84 0 598.58-203.81 555.9-408.02C790.8 86.1 664.36 0 521.07 0S285.94 76.36 241 142.19Z" style="fill-opacity:.9;fill:url(#bxonedrive-f)"/><path d="M277.34 614.23s422.24.77 493.86.77c129.97 0 228.8-98.16 228.8-212.69s-100.8-212.1-228.8-212.1-201.7 88.57-257.06 185.25c-64.87 113.29-147.62 237.41-236.8 238.77Z" style="fill:url(#bxonedrive-g)"/><path d="M277.34 614.23s422.24.77 493.86.77c129.97 0 228.8-98.16 228.8-212.69s-100.8-212.1-228.8-212.1-201.7 88.57-257.06 185.25c-64.87 113.29-147.62 237.41-236.8 238.77Z" style="fill:url(#bxonedrive-h);fill-opacity:.4"/><path d="M277.34 614.23s422.24.77 493.86.77c129.97 0 228.8-98.16 228.8-212.69s-100.8-212.1-228.8-212.1-201.7 88.57-257.06 185.25c-64.87 113.29-147.62 237.41-236.8 238.77Z" style="fill:url(#bxonedrive-i);fill-opacity:.9"/></symbol><symbol id="bi-googledocs" viewBox="0 0 24 24"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/integrations/dropbox/#webpage",
+      "url": "https://pawelsweb.pl/integrations/dropbox/",
+      "name": "Integracja Dropbox: automatyzacje i AI | Paweł Stelmakh",
+      "description": "Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.",
+      "inLanguage": "pl",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-pl.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/integrations/dropbox/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/integrations/dropbox/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/integrations/dropbox/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Strona główna",
+          "item": "https://pawelsweb.pl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integracje",
+          "item": "https://pawelsweb.pl/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Integracja Dropbox",
+          "item": "https://pawelsweb.pl/integrations/dropbox/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/integrations/dropbox/#service",
+      "name": "Integracja Dropbox",
+      "serviceType": "Integracja Dropbox",
+      "description": "Łączymy Dropbox z CRM, formularzami i komunikatorami: foldery projektów powstają same, pliki od klientów trafiają na swoje miejsce, a zespół wie, kiedy wpłynęło coś nowego.",
+      "url": "https://pawelsweb.pl/integrations/dropbox/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        {
+          "@type": "Place",
+          "name": "Unia Europejska"
+        },
+        {
+          "@type": "Country",
+          "name": "Stany Zjednoczone"
+        }
+      ],
+      "inLanguage": "pl",
+      "category": "Dokumenty i podpis"
+    }
+  ]
+}
+</script>
 </body>
 </html>

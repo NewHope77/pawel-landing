@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="OLX integration: automation and AI | Paweł Stelmakh">
 <meta property="og:description" content="We connect your OLX business account to your catalogue, warehouse and customer service through the OLX Partner API: listings update themselves, and messages from buyers never get lost.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OLX integration: automation and AI | Paweł Stelmakh">
 <meta name="twitter:description" content="We connect your OLX business account to your catalogue, warehouse and customer service through the OLX Partner API: listings update themselves, and messages from buyers never get lost.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-allegro" viewBox="0 0 145 50"><g fill="#ff5a00"><path d="M141.72 16.69a13.1 13.1 0 0 0-20.7 0 13.59 13.59 0 0 0-2.46 8 13.59 13.59 0 0 0 2.46 8 13.1 13.1 0 0 0 20.7 0 13.6 13.6 0 0 0 2.46-8 13.6 13.6 0 0 0-2.46-8zm-4.1 11c-.94 2.81-3.17 5-6.26 5.07s-5.32-2.26-6.25-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5 6.25-5.07s5.32 2.26 6.26 5.07a9.28 9.28 0 0 1 0 5.99zm-94.25 9.4a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .74-.74h4.3a.74.74 0 0 1 .74.74v35.35zm-10.1 0a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .73-.74h4.3a.74.74 0 0 1 .74.74v35.35zm84.32-24v3a.78.78 0 0 1-1 .85c-4.86-1-7.85 1.16-7.85 5.65v14.5a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V22.28a10 10 0 0 1 3.17-7.49 11.16 11.16 0 0 1 7.87-3.18 16.69 16.69 0 0 1 3 .28c.51.17.59.47.59 1.24zM99.18 24.68a13.41 13.41 0 0 0-2.46-8 13.1 13.1 0 0 0-20.7 0 14.07 14.07 0 0 0 0 16 12.73 12.73 0 0 0 10.35 5.07 13.2 13.2 0 0 0 7.37-2.22v3.16c0 4.29-3.75 5.07-6.15 5.22a28.26 28.26 0 0 1-4.94-.27c-.66-.1-1.12 0-1.12.71v3.8a.65.65 0 0 0 .68.62c5.57.48 9.32.38 12.14-1.23a9.18 9.18 0 0 0 4.11-5.23 17.49 17.49 0 0 0 .71-5.22V24.68zm-12.81 8.06c-3.09 0-5.32-2.26-6.26-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5.07 6.26-5.07 6.91 0 7.14 7.05 7.14 8.07s-.23 8.07-7.14 8.07zM23.55 22.09c0-3.41-.76-6-2.4-7.79s-4.94-2.68-8-2.68a17.34 17.34 0 0 0-8.75 2.33.55.55 0 0 0-.27.48l.23 3.76a.67.67 0 0 0 1.1.39C9.21 16.27 13.71 15.84 16 17a4 4 0 0 1 2 3.61v.55h-6.25c-2.69 0-10.93 1-10.93 8.57v.08a7.34 7.34 0 0 0 2.67 6.08 10.56 10.56 0 0 0 6.68 1.91h12.65a.74.74 0 0 0 .74-.74v-15zM18 33.18h-7.47a4.62 4.62 0 0 1-2.65-.93 2.94 2.94 0 0 1-1.25-2.46c0-1.35.91-4.05 5.46-4.05H18v7.44zm41.2-21.56c-7.65 0-11 5.13-12.07 9.47a14.58 14.58 0 0 0-.44 3.58 13.6 13.6 0 0 0 2.46 8 13.13 13.13 0 0 0 10.35 5.07c4.13.15 6.89-.55 9-1.75a1.17 1.17 0 0 0 .5-1.27v-3.33c0-.68-.41-1-1-.59a13.05 13.05 0 0 1-8.32 2A6.81 6.81 0 0 1 53 26.73h17a.7.7 0 0 0 .7-.69c.3-4.65-1.05-14.42-11.5-14.42zm-6.11 10.51a5.78 5.78 0 0 1 6.12-5.51 5.14 5.14 0 0 1 5.44 5.51H53.09z"/></g></symbol><symbol id="bi-baselinker" viewBox="0 0 64 57"><image width="64" height="57" href="data:image/png;base64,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"/></symbol><symbol id="bi-olx" viewBox="0 0 64 36"><image width="64" height="36" href="data:image/png;base64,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"/></symbol><symbol id="bi-inpost" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/en/integrations/olx/#webpage",
+      "url": "https://pawelsweb.pl/en/integrations/olx/",
+      "name": "OLX integration: automation and AI | Paweł Stelmakh",
+      "description": "We connect your OLX business account to your catalogue, warehouse and customer service through the OLX Partner API: listings update themselves, and messages from buyers never get lost.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/en/integrations/olx/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/en/integrations/olx/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/en/integrations/olx/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pawelsweb.pl/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integrations",
+          "item": "https://pawelsweb.pl/en/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OLX integration",
+          "item": "https://pawelsweb.pl/en/integrations/olx/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/en/integrations/olx/#service",
+      "name": "OLX integration",
+      "serviceType": "OLX integration",
+      "description": "We connect your OLX business account to your catalogue, warehouse and customer service through the OLX Partner API: listings update themselves, and messages from buyers never get lost.",
+      "url": "https://pawelsweb.pl/en/integrations/olx/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Poland"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "inLanguage": "en",
+      "category": "Shops, websites and marketplaces"
+    }
+  ]
+}
+</script>
 </body>
 </html>

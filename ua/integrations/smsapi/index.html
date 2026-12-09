@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція SMSAPI: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Підключаємо SMSAPI до ваших систем: підтвердження, нагадування й коди надсилаються самі з назвою компанії як відправником, а звіти про доставку й відповіді клієнтів повертаються в CRM.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція SMSAPI: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Підключаємо SMSAPI до ваших систем: підтвердження, нагадування й коди надсилаються самі з назвою компанії як відправником, а звіти про доставку й відповіді клієнтів повертаються в CRM.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-googlecalendar" viewBox="0 0 192 192"><path fill="#bbe2ff" d="M32 36.8C32 20.894 44.894 8 60.8 8h70.4C147.106 8 160 20.894 160 36.8v30.4c0 15.906-12.894 28.8-28.8 28.8H60.8C44.894 96 32 83.106 32 67.2z"/><path fill="#3c90ff" d="M19.867 49.392C17.818 33.82 29.94 20 45.645 20h100.71c15.706 0 27.827 13.82 25.778 29.392L166 96l6.133 46.608C174.182 158.18 162.061 172 146.355 172H45.645c-15.706 0-27.827-13.82-25.778-29.392L26 96z"/><mask id="bxgooglecalendar-gcal-a" width="154" height="152" x="19" y="20" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#3c90ff" d="M19.867 49.392C17.818 33.82 29.94 20 45.645 20h100.71c15.706 0 27.827 13.82 25.778 29.392L166 96l6.133 46.608C174.182 158.18 162.061 172 146.355 172H45.645c-15.706 0-27.827-13.82-25.778-29.392L26 96z"/></mask><g mask="url(#bxgooglecalendar-gcal-a)"><path fill="url(#bxgooglecalendar-gcal-b)" d="M0 0h166v76H0z" transform="matrix(1 0 0 -1 13 172)"/></g><mask id="bxgooglecalendar-gcal-c" width="154" height="152" x="19" y="20" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#3186ff" d="M19.867 49.392C17.818 33.82 29.94 20 45.645 20h100.71c15.706 0 27.827 13.82 25.778 29.392L166 96l6.133 46.608C174.182 158.18 162.061 172 146.355 172H45.645c-15.706 0-27.827-13.82-25.778-29.392L26 96z"/></mask><g mask="url(#bxgooglecalendar-gcal-c)"><path fill="url(#bxgooglecalendar-gcal-d)" d="M32 27.2C32 16.596 40.596 8 51.2 8h89.6c10.604 0 19.2 8.596 19.2 19.2V96H32z" filter="url(#bxgooglecalendar-gcal-e)"/></g><path fill="#fff" d="M75.353 133.336q-6.282 0-10.777-2.043t-7.61-5.465q-3.065-3.474-4.342-6.793T51.603 115a2.07 2.07 0 0 1 1.021-1.124l5.67-2.247q.714-.357 1.43-.102.714.204 1.685 2.349 1.022 2.145 2.86 4.546a14.3 14.3 0 0 0 4.495 3.728q2.606 1.328 6.435 1.328 6.18 0 9.807-3.575 3.677-3.575 3.677-9.091 0-5.976-3.882-9.194-3.881-3.269-10.266-3.269h-5.362a1.9 1.9 0 0 1-1.328-.51q-.51-.562-.511-1.277v-5.465q0-.767.51-1.277a1.82 1.82 0 0 1 1.329-.562h4.647q5.721 0 9.194-3.116t3.473-8.07q0-4.902-3.116-7.916t-8.58-3.014q-3.065 0-5.312 1.022a11.5 11.5 0 0 0-3.882 2.86 22.7 22.7 0 0 0-2.809 3.78q-1.174 1.941-1.89 2.145-.714.153-1.379-.255l-5.363-2.605q-.664-.358-.868-1.124t1.226-3.575q1.481-2.86 4.494-5.823a21 21 0 0 1 7.049-4.597q4.035-1.635 9.398-1.634 9.96 0 15.782 5.26 5.823 5.21 5.823 13.791 0 5.925-2.86 10.266-2.81 4.34-7.968 6.13v.204q6.231 1.838 9.806 6.741 3.627 4.853 3.626 11.594 0 9.654-6.742 15.834-6.74 6.18-17.57 6.18zm51.25-1.175q-.868 0-1.533-.664a2.25 2.25 0 0 1-.612-1.583V73.118l-11.492 8.274q-.614.46-1.431.307a1.96 1.96 0 0 1-1.225-.766l-3.32-4.7a1.98 1.98 0 0 1-.358-1.43q.153-.816.817-1.276l20.379-14.557q.256-.204.562-.306.307-.153.715-.153h4.291q.868 0 1.379.613.562.56.562 1.43v69.36q0 .92-.664 1.583a2 2 0 0 1-1.533.664z"/><defs><linearGradient id="bxgooglecalendar-gcal-b" x1="83" x2="83" y1="76" gradientUnits="userSpaceOnUse"><stop stop-color="#4fa0ff"/><stop offset="1" stop-color="#3186ff"/></linearGradient><linearGradient id="bxgooglecalendar-gcal-d" x1="89.06" x2="89.06" y1="21.75" y2="96.39" gradientUnits="userSpaceOnUse"><stop stop-color="#a9a8ff"/><stop offset=".8" stop-color="#3c90ff"/></linearGradient><filter id="bxgooglecalendar-gcal-e" width="152" height="112" x="20" y="-4" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="blur" stdDeviation="6"/></filter></defs></symbol><symbol id="bi-hubspot" viewBox="0 0 24 24"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></symbol><symbol id="bi-woocommerce" viewBox="0 0 64 36"><image width="64" height="36" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAYAAAA5DDySAAAJr0lEQVR42r2afYyU1RXGf+e+7zszuwsLUlBB2tQImqI1Eb9CkS8Va7RNU2XWpDaVSAWVWq3BFlEZBgXRNpoaK0IUW8UEd+pXrbVBVNagtqnU1sLaWIVqxQpU+djd+Xrvvad/zPK1yMwsu3iS+Wdn5+Sc+zz3nOec9xUABJZeolepo6XUxXmFPCoGQy3zMPAYipRYUeziqTlr5SVQqXwpWu2nrWkNWnLinr5Xv/rJq8woxVwad/K1chkdfBzOFHm0q8Ajc9bIuswkDbNtYmuFoxk1khX/5Dwd/p+/MdMrF7s8Z1qPRzGNQ9hhSqwolXhhzlp5SVVF3lym0erHWd6cYHpXCZyCCHWbd9CQAFVcGVaeMJmZG7PYLOJrJZ/7mV754XqyCRjZVQQvIHt8RuAM8YCR3HHNSlmYma8mm63t84Hv67n5LTyYMIwulMB1+wRQvzdWW/asLLzKDPOn1UwflGT67jzWg+9N8gAmhKLFFS0MaeCKri3MWijiX5mk4ef9fyajpiUnrnWu3tC5iYfjPCM7CliVvdQhCKHksNYSFraQvfN0PS2bFZ9Oa1DN5z3f1LGlrTyPY3RnidgLfv90xEAhxpUcpilk+oDzuc/kd3J+sYyXCuENvbUKYwJjkB0d+F2fMPcvz2rjlDbcvuvQHSgVFJddpid89CbZrVuwGuDEELIPKFQBIVRwatEBXyGjeugDbW9H3ntNjw4Nq8oFUrHHihB9Xj4iBIB0lvHeMjsc+hVaPn4HwgRGlcM2BTEBkt/B4BfvJgmS73kA7SAIeOERLdNMgAWCKm6DsoLfzQW52aRyOems+NyvvqzF5NrEjuvU2SnPaKvExhDVCFcQxFnUxEW2BAEo9CH9CnzOo1GC1LEnMrZyL/ch0JrWoBX8M7fqFN/BuJLFAmHNKyZIXKDwwbqD48ugJtuGW3qxHmc7uX53F86Y2j67ASMwiNn+b55IBXiUmL6ZoPhkAtN4FKMBho3ZR+uNOVQQ3fAyt5U6CcXUaBMH0tZwzMF/bwcB0Y4SCxMhg/w+LGrW7qQBQlabo0bwG2nChEJCFYvitMeHOtmh3R1EeiDbmtZgAeiib+iUpgQTyh6LVKV+Tctk1LSCX3q5jjGO7xVjvEh9NUw9aiL02FEsMz96Wt4ecSo3JFN82BgSJkKCVI+PEaQvwe5BXwy3qRJ6+uYPgCwIouXd3GmUlAq+HvQVXCrEOMOLVyyXp8x8r6blLvllR54zBn6Jy5qG83KxzOslz2tFy+tFy+tO6TCy9+r0ylq7W9eiyXpeKmRi2WKFvqG/h1GrbtIpoeWiUhmL1L77CmoUrCeOHdcoKmEW8d0iYjvQ2v05wJZM0HWRYXzR4qWX1N2YQ7OIX2R1PiGBF1xf4FeAHF6M6IMf6fxinpAAVxc0imtKERbgVzevkU3FSRqGAC05cYpKLo3J9WhDgNNP6qusPe3tzwiy4JZM1KkJw7iywwqH52tv15tEMLkNd9dEnVTcyjllVx/6gI8MQcHzwWnfZWFmjRom48P9GqOSw+3/i3RayeXEjZ1weAohVcKDqKKLgcgrTvp4+9dOxk9pE11sdaEPCbV+RrnQEBaK3DL1Ovm0Na1BS1ZcyBG0Wcslvut8vSiyjC1ZrEjf0FdUJCv+7kl6YSicU69PBZc0RDKAN+c9L49nMmpasuIOT/rWY91VQls18DELFIz2sfJ3lisz2oaMJtRwt1eM1tmdRMErVkKu7lkrjgwDLAGo3PcYl6YMZxZinPSx7zdEBCC69u96Rcrw9c4YZ+rwqR7b3EiYF5Zf/4ys30P9vUqzv3MXwAkORIudZJyrW51VnTO2dlLe/IqmygVuLpfx9WgTBQ0MxodsP3saSzKoSY85kAP9fgBGINnAzl9coFNThjFlj6uq0Oo7mvCeNyi2Pc71Sc/xscfXE7soLhQkX2LhpJmyuR1EeuwU+vUARBDrQYUhLibrHFqt6quiLq7ewUUAT/6xOQzbvY0bO/IoQV3XyUeGIDmUjXNflvtb0xrkEHcQYP3Mf1O0uF1bmOHKnFXyyKHGXVUIA2TIsUi1JisKElL8+K/cXt7J0WrwonXQ36MmQBoG8ZOKdjoEY/uZAbgYs/19ThVDcChsFTQUNEixaeiJvBOZzx/HBcQqoIxUx1X2gB5TdVdpm1IEZWHFjEdkTWtag1zuYPSPTBtUxPnqtFbFpyIkaiBjy7ydiADF1xi1pU45pgISNbJz/AwWZdCqOR4RHSDVS5tPBJiC558/flZWqmWo9/0KgEslCErKvRMul00np5GWQ6B/5IRQDTkXGYSQxVToHfVn8pHBFGM27Pw9i/dsir9wBlTT45HBFGLeGLyDVd18tf3l3CskU5jkYG7LInX5Db/I7L2DZDPS1Mwds1ol7ldiKa4hIih6npzzHM8d11Ib/S+WAVrZxITN/PnqJ1hz3YWa7E/vgYBCRxwzV0RcT8XXpwOQPm6MuxGSIIk0DiMjIuVR/Yu+T0UEDcfw0Lw2eW/m6RpJladIvb4Cvo+Fag89fcgff3A/qzdt0HD4wMrdL+6mXWFKn+qKQNHyXmoQt2ZQk11ff12pzoBu+TR4BP/zvrqsrUFPjT3FVCPzRETb2/Yxatu/eA5/+MOSerSpiSBsZN6s5ZI/OY1Q/8a9+gGk03vn+4eSScS73l8F9bgBKcKhJ/HwtU/KW5lJGu6vyU+dyrbUYGL8YU2JLmEIC/DCjS/wbGtag3Sud56kOnVVFixALhzLsLd+zfrO7Qx33Zq/zgDjpCGyhtfOmsj529uJW3KVNVn3yi3I/VbcnRM0lxCm9WK/B4o1SpAYyH+t48SbXpQuRUV6gX5NBoiIntyOjPuObDVNLEwmMAhOq8tWtDLrxClDFDXz6eizuXJKVoobx6AH0VNVRp3F7Q3NoA7T/SCm1mLYBhAOGYmMmshVP10jXa2tGvQ2+bq6QEtO3CsZDa9eKcu7Yq4bEBElAoz3KIrtDtir4lCselwgSHNEpBHrhp7EuZcskXczmYOf7+dy4tJpzLSf84+uLn44YAAmGRJoRSFaFAt49vm2ApIyhMmBbB5+Gt/69jz5wxPTNGhpqd3zD38dAex5S2PJOTotDJhrIk4PPHgPzoMxlWWIhJAvs80IywZ3cPus9RJnUFPthYk93z86S6dufZdbjDA+gFAVnKtMmYGASUDJ8lmQ4HflgdwwNye70lUmvX49gP0DBTWrZtOy9R3G5B1NyQbGOMvHNs+WIceT//IoHrgoK7th35sbtXzvn8iKGTp112YmlCxRopFT1NNR2Mn7I07BnnQGS8dfK9t647ua/R/Vr749xzS5pgAAAABJRU5ErkJggg=="/></symbol><symbol id="bi-viber" viewBox="0 0 24 24"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></symbol><symbol id="bi-smsapi" viewBox="0 0 64 27"><image width="64" height="27" href="data:image/png;base64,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"/></symbol><symbol id="bi-baselinker" viewBox="0 0 64 57"><image width="64" height="57" href="data:image/png;base64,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"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/smsapi/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/smsapi/",
+      "name": "Інтеграція SMSAPI: автоматизація та AI | Paweł Stelmakh",
+      "description": "Підключаємо SMSAPI до ваших систем: підтвердження, нагадування й коди надсилаються самі з назвою компанії як відправником, а звіти про доставку й відповіді клієнтів повертаються в CRM.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/smsapi/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/smsapi/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/smsapi/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція SMSAPI",
+          "item": "https://pawelsweb.pl/ua/integrations/smsapi/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/smsapi/#service",
+      "name": "Інтеграція SMSAPI",
+      "serviceType": "Інтеграція SMSAPI",
+      "description": "Підключаємо SMSAPI до ваших систем: підтвердження, нагадування й коди надсилаються самі з назвою компанії як відправником, а звіти про доставку й відповіді клієнтів повертаються в CRM.",
+      "url": "https://pawelsweb.pl/ua/integrations/smsapi/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "Комунікація та телефонія"
+    }
+  ]
+}
+</script>
 </body>
 </html>

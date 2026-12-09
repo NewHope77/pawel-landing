@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція Aircall: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Поєднуємо Aircall з CRM, хелпдеском і месенджерами: дзвінки, записи й нотатки зберігаються в картці клієнта, а пропущені дзвінки самі перетворюються на завдання.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція Aircall: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Поєднуємо Aircall з CRM, хелпдеском і месенджерами: дзвінки, записи й нотатки зберігаються в картці клієнта, а пропущені дзвінки самі перетворюються на завдання.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-slack" viewBox="0 0 2447.6 2452.5"><g clip-rule="evenodd" fill-rule="evenodd"><path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"/><path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"/><path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"/><path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"/></g></symbol><symbol id="bi-hubspot" viewBox="0 0 24 24"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></symbol><symbol id="bi-pipedrive" viewBox="0 0 52 64"><image width="52" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-aircall" viewBox="0 0 58 64"><image width="58" height="64" href="data:image/png;base64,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"/></symbol><symbol id="bi-zendesk" viewBox="0 0 24 24"><path d="M12.914 2.904V16.29L24 2.905H12.914zM0 2.906C0 5.966 2.483 8.45 5.543 8.45s5.542-2.484 5.543-5.544H0zm11.086 4.807L0 21.096h11.086V7.713zm7.37 7.84c-3.063 0-5.542 2.48-5.542 5.543H24c0-3.06-2.48-5.543-5.543-5.543z"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/aircall/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/aircall/",
+      "name": "Інтеграція Aircall: автоматизація та AI | Paweł Stelmakh",
+      "description": "Поєднуємо Aircall з CRM, хелпдеском і месенджерами: дзвінки, записи й нотатки зберігаються в картці клієнта, а пропущені дзвінки самі перетворюються на завдання.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/aircall/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/aircall/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/aircall/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція Aircall",
+          "item": "https://pawelsweb.pl/ua/integrations/aircall/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/aircall/#service",
+      "name": "Інтеграція Aircall",
+      "serviceType": "Інтеграція Aircall",
+      "description": "Поєднуємо Aircall з CRM, хелпдеском і месенджерами: дзвінки, записи й нотатки зберігаються в картці клієнта, а пропущені дзвінки самі перетворюються на завдання.",
+      "url": "https://pawelsweb.pl/ua/integrations/aircall/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "Комунікація та телефонія"
+    }
+  ]
+}
+</script>
 </body>
 </html>

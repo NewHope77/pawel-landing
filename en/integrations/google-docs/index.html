@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="uk_UA">
 <meta property="og:title" content="Google Docs integration: automation and AI | Paweł Stelmakh">
 <meta property="og:description" content="We turn Google Docs into a document generator: quotes, contracts and handover reports are created from templates with data from your CRM or a form, and the finished files go to the client and the archive.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, automation and websites">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Google Docs integration: automation and AI | Paweł Stelmakh">
 <meta name="twitter:description" content="We turn Google Docs into a document generator: quotes, contracts and handover reports are created from templates with data from your CRM or a form, and the finished files go to the client and the archive.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-en.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-gmail" viewBox="0 0 192 192"><path fill="url(#bxgmail-gmail-a)" d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"/><path fill="#fc413d" d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"/><path fill="url(#bxgmail-gmail-b)" d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"/><defs><linearGradient id="bxgmail-gmail-a" x1="165" x2="165" y1="44" y2="166" gradientUnits="userSpaceOnUse"><stop stop-color="#60d673"/><stop offset=".17" stop-color="#42c868"/><stop offset=".39" stop-color="#0ebc5f"/><stop offset=".62" stop-color="#00a9bb"/><stop offset=".86" stop-color="#3c90ff"/><stop offset="1" stop-color="#3186ff"/></linearGradient><linearGradient id="bxgmail-gmail-b" x1="8" x2="184" y1="46.13" y2="46.13" gradientUnits="userSpaceOnUse"><stop offset=".08" stop-color="#ff63a0"/><stop offset=".3" stop-color="#fc413d"/><stop offset=".5" stop-color="#fc413d"/><stop offset=".65" stop-color="#fc413d"/><stop offset=".72" stop-color="#fc5c30"/><stop offset=".86" stop-color="#feb10c"/><stop offset=".91" stop-color="#fec700"/><stop offset=".96" stop-color="#ffdb0f"/></linearGradient></defs></symbol><symbol id="bi-googlesheets" viewBox="0 0 192 192"><path fill="#009954" d="M8 74.6c0-8.943 0-13.415 1.404-16.962a20 20 0 0 1 11.234-11.233C24.185 45 28.656 45 37.6 45h60.8c8.943 0 13.415 0 16.962 1.404a20 20 0 0 1 11.234 11.234C128 61.185 128 65.656 128 74.6v42.8c0 8.943 0 13.415-1.404 16.962a20 20 0 0 1-11.234 11.234C111.815 147 107.343 147 98.4 147H37.6c-8.943 0-13.415 0-16.963-1.404a20 20 0 0 1-11.233-11.234C8 130.815 8 126.343 8 117.4z"/><mask id="bxgooglesheets-gsheets-a" width="160" height="128" x="24" y="32" maskUnits="userSpaceOnUse" style="mask-type:alpha"><rect width="160" height="128" x="24" y="32" fill="#0ebc5f" rx="20"/></mask><g mask="url(#bxgooglesheets-gsheets-a)"><path fill="#0ebc5f" d="M24 32h160v128H24z"/><g filter="url(#bxgooglesheets-gsheets-b)"><rect width="144" height="102" fill="url(#bxgooglesheets-gsheets-c)" rx="25.6" transform="matrix(1 0 0 -1 8 147)"/></g></g><path stroke="#fff" stroke-linecap="round" stroke-width="12" d="M80 121h84m-20 19V76"/><defs><linearGradient id="bxgooglesheets-gsheets-c" x1="122.24" x2="20.76" y1="43.31" y2="43.31" gradientUnits="userSpaceOnUse"><stop stop-color="#0ebc5f"/><stop offset=".95" stop-color="#78c9ff"/></linearGradient><filter id="bxgooglesheets-gsheets-b" width="168" height="126" x="-4" y="33" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="blur" stdDeviation="6"/></filter></defs></symbol><symbol id="bi-googledrive" viewBox="0 0 192 192"><mask id="bxgoogledrive-gdrive-a" width="168" height="154" x="12" y="18" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#b43333" d="M63.09 37c14.626-25.333 51.193-25.334 65.819 0l45.033 78c14.626 25.334-3.657 57.001-32.91 57.001H50.967c-29.253 0-47.536-31.667-32.91-57.001z"/></mask><g mask="url(#bxgoogledrive-gdrive-a)"><path fill="url(#bxgoogledrive-gdrive-b)" d="M206.905 172.02h-91.888l-19.015-32.934 45.944-79.578z"/><path fill="url(#bxgoogledrive-gdrive-c)" d="M-14.919 172.006 50.04 59.494v.002L31.032 92.422h38.02L115 172.004l-129.918.001z"/><path fill="url(#bxgoogledrive-gdrive-d)" d="M96.007-20.085 141.954 59.5l-19.011 32.928H31.048z"/></g><defs><linearGradient id="bxgoogledrive-gdrive-b" x1="193.6" x2="103.09" y1="165.6" y2="111.21" gradientUnits="userSpaceOnUse"><stop offset=".09" stop-color="#ffe921"/><stop offset="1" stop-color="#fec700"/></linearGradient><linearGradient id="bxgoogledrive-gdrive-c" x1="114.4" x2="15.53" y1="181.61" y2="121.8" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#a9a8ff"/><stop offset=".33" stop-color="#6d97ff"/><stop offset=".48" stop-color="#3186ff"/></linearGradient><linearGradient id="bxgoogledrive-gdrive-d" x1="128.88" x2="28.7" y1="37.88" y2="84.64" gradientUnits="userSpaceOnUse"><stop offset=".55" stop-color="#0ebc5f"/><stop offset=".85" stop-color="#78c9ff"/></linearGradient></defs></symbol><symbol id="bi-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z" stroke="#E5252A"/><path d="M14 3.5v4h4" stroke="#E5252A"/><path d="M8.6 16.5v-4h1.4a1.2 1.2 0 0 1 0 2.4H8.6M12.4 12.5v4h.9a1.6 1.6 0 0 0 1.6-1.6v-.8a1.6 1.6 0 0 0-1.6-1.6zM16.4 16.5v-4h1.4M16.4 14.4h1.2" stroke="#E5252A" stroke-width="1.2"/></g></symbol><symbol id="bi-docusign" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFn0lEQVR42u2aT4hdVx3HP99z7nszpAErFBe2DS2YTRsqsynd2MmmpWAkzSS3LYILQQjoQhe26sbn7OofSotQULBQqUa5BIci2lXbp4JijNOFmSGT0EihEWuUBk0zc+855+fivklexyQzvj8hM/cdOLvHeed8zvn97u/7+/3EkMM6HcfSkgjhRbz/AikBOMY1zBLSReBvwFmk3+LcGyqKk1d+Mjub0e1GgW22nIY9vObnkz355N2U5Tmc85jZsOtuOqR6uh7nEEqkPwPHcO4VFcW/+vd3o6VGc1NV1UIquVnDzEgpUVWRqopAG+8fotV6AbO3LM+/bFBfTp778QPwfvy3/r8v1yF5JA8YVZUoywDcjXPPc+TIm3b48P0qingjCI6dMYTkgIwYjbKMOPcppN/Z3NzjKopos7PZTgbQ7x+E5HumcTve/8Lm5j6nbjdcC8LOA3AVhCfGRIwJ71+2Q4cOqdsNG81h5wKoITjMICVw7seW5/dt9Ak7G8A6hJQS3u8mxlfsscemAKzntHc+gHVzqKpAuz3Drl1Pqygiee6aA+AqhIT0NTt48B6KIlmn45oDAIRZIst24/1XBcbSkpoEAMATggGftQMH7lBRxKYBECkl2u2P0m7PNcsHbNQScKRPDZrrDLLQ7Jtuvrs/vf/4U/fuVvUXiWkzMw2oCyTdDEFhSMLsfczuE5hANrAkMbCjn7yTf+49izQ9rBxOMeKkcb+ARJY5YjyUgewAtscgc1tIIHzIo7RX3eW16fiD3/xozyN7jksyBj29mTHtPR+/7bYawvhfAZg9qM9gLwFP2QD7NiIOzyXO6fdu35RpdeDLF+Alnt67l28+8AChLPHjMgmzSKvlqapfZ4LPD/5mfe+mHJdTBNLQe+ssL2NAZ7wQREog3ZWletca7B1FDA9EPFLqdwyDZjkkvrW8XMMYF4TaCYLZx7LhPoW6GmQNfOx+oLUvyDZAiGWJGy2EGoB0+y0XBxgQ+iB8Y3ER324TzYYGfI0xdcsGQusQnl1Z4euLi2RjgpDdygHbOoRvr6wA8OzMDLGqcKPKwJqVtzSAjRCSGd+ZmSGFMGxRo44G4d/bQgusQ/jumTMcPXEC5/3wTreONi9sGzEUzMic44fnzvGVxcUagtngYqiOBM9vKzUYU8JJvPj225y/dAnnPWkwCNYrr53ednI49cxhNaVRBEQntmU+wIZ1gM55QiiBP7lGJkPqVOgKFy4sNQ+AlPAe4HV1u6GJKTFHjIb08+blBM0iWSZCeIt9+/5goCaagIDva34+MTvrXYNuv84DVtUyly//1EB0u9E1yvnVvQPP6LXX1shzJzDXkNsPtNsZZfkTHT/+S8tzr6KIzXCCKUVarYyyPE2r9SXrdBxFkZrSHxBotTwpXSCEgyqKiz0ZbTsfgFlFlmWY/Z0QPq1XXz1tee439g3uNACGWQRgaqpFjCcJ4WEtLPyx3+7HAMDQlUTVzZl2JYlsqXfogCTabY9zgap6Aef2a2Fh5XqHhxHlBEVG5IM+rTY+Fbhej/BCSHjvRZatd6yuEsICMX5PCwsn+9plI+NIigpHIrGLO7mHL/Iux64JwQhbxGIYcbNaLB5HSlqDtJpS+oerqlOYvU6W/UpFcRbA8txTFGmzXmEdwGwUfasC1rh4zReQWN2Sijes99vrezYhGbb2xN43Hj360LFTf33nrkv3dl9e/VD3OrDZwUcK4Kof0Ohb0jf8Sa+Wv7oMnziD3gWH5Yc9770n9u9PWz34GOoC4nplC/v/3PgWIBv385/pFVDBz5yKJ2q76XYH0MYjb+Iebgp3g+l7XxtP5CNJYKfIbbjkQMPHBMAEwATABMAEwATABMAEwARAkwHYNty3pRGJTKf1bpnt1R/QzqAaCYAEzwHlNnkJBiTBS20438HcPBqqVeS/l7ydEuWoyzEAAAAASUVORK5CYII="/></symbol><symbol id="bi-googledocs" viewBox="0 0 24 24"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/en/integrations/google-docs/#webpage",
+      "url": "https://pawelsweb.pl/en/integrations/google-docs/",
+      "name": "Google Docs integration: automation and AI | Paweł Stelmakh",
+      "description": "We turn Google Docs into a document generator: quotes, contracts and handover reports are created from templates with data from your CRM or a form, and the finished files go to the client and the archive.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-en.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/en/integrations/google-docs/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/en/integrations/google-docs/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/en/integrations/google-docs/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pawelsweb.pl/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Integrations",
+          "item": "https://pawelsweb.pl/en/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Google Docs integration",
+          "item": "https://pawelsweb.pl/en/integrations/google-docs/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/en/integrations/google-docs/#service",
+      "name": "Google Docs integration",
+      "serviceType": "Google Docs integration",
+      "description": "We turn Google Docs into a document generator: quotes, contracts and handover reports are created from templates with data from your CRM or a form, and the finished files go to the client and the archive.",
+      "url": "https://pawelsweb.pl/en/integrations/google-docs/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Poland"
+        },
+        {
+          "@type": "Place",
+          "name": "European Union"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "inLanguage": "en",
+      "category": "Documents and signatures"
+    }
+  ]
+}
+</script>
 </body>
 </html>

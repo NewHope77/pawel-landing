@@ -32,7 +32,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Інтеграція Amazon: автоматизація та AI | Paweł Stelmakh">
 <meta property="og:description" content="Поєднуємо акаунт продавця Amazon зі складом, рахунками, відправленням і звітами через Selling Partner API, щоб продажі на Amazon ішли тим самим процесом, що й магазин та Allegro.">
-<meta property="og:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta property="og:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paweł Stelmakh — AI, автоматизація та сайти">
@@ -41,7 +41,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Інтеграція Amazon: автоматизація та AI | Paweł Stelmakh">
 <meta name="twitter:description" content="Поєднуємо акаунт продавця Amazon зі складом, рахунками, відправленням і звітами через Selling Partner API, щоб продажі на Amazon ішли тим самим процесом, що й магазин та Allegro.">
-<meta name="twitter:image" content="https://pawelsweb.pl/shots/og-image.jpg">
+<meta name="twitter:image" content="https://pawelsweb.pl/shots/og/apps-ua.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -434,6 +434,9 @@ section{position:relative;padding:clamp(108px,13vw,200px) 0}
 /* reveal */
 .js [data-anim]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js .is-in [data-anim],.js [data-anim].is-in{opacity:1;transform:none}
+/* hero: CSS-only entrance, it does not wait for the page script at the end of the document (LCP on phones) */
+.js .hero [data-anim],.js .pf-hero [data-anim]{animation:heroIn .9s var(--ease) var(--d,0s) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) calc(var(--i,0) * .08s),transform .9s var(--ease) calc(var(--i,0) * .08s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .is-off,.is-off *{animation-play-state:paused!important}
@@ -2360,7 +2363,7 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "inLanguage": "pl",
+  "inLanguage": "uk",
   "mainEntity": [
     {
       "@type": "Question",
@@ -2398,5 +2401,90 @@ document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.cl
 }
 </script>
 <svg class="ap-sprite" aria-hidden="true" focusable="false"><defs><symbol id="bi-telegram" viewBox="0 0 256 256"><defs><linearGradient id="bxtelegram-a" x1="50%" x2="50%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2AABEE"/><stop offset="100%" stop-color="#229ED9"/></linearGradient></defs><path fill="url(#bxtelegram-a)" d="M128 0C94.06 0 61.48 13.494 37.5 37.49A128.038 128.038 0 0 0 0 128c0 33.934 13.5 66.514 37.5 90.51C61.48 242.506 94.06 256 128 256s66.52-13.494 90.5-37.49c24-23.996 37.5-56.576 37.5-90.51 0-33.934-13.5-66.514-37.5-90.51C194.52 13.494 161.94 0 128 0Z"/><path fill="#FFF" d="M57.94 126.648c37.32-16.256 62.2-26.974 74.64-32.152 35.56-14.786 42.94-17.354 47.76-17.441 1.06-.017 3.42.245 4.96 1.49 1.28 1.05 1.64 2.47 1.82 3.467.16.996.38 3.266.2 5.038-1.92 20.24-10.26 69.356-14.5 92.026-1.78 9.592-5.32 12.808-8.74 13.122-7.44.684-13.08-4.912-20.28-9.63-11.26-7.386-17.62-11.982-28.56-19.188-12.64-8.328-4.44-12.906 2.76-20.386 1.88-1.958 34.64-31.748 35.26-34.45.08-.338.16-1.598-.6-2.262-.74-.666-1.84-.438-2.64-.258-1.14.256-19.12 12.152-54 35.686-5.1 3.508-9.72 5.218-13.88 5.128-4.56-.098-13.36-2.584-19.9-4.708-8-2.606-14.38-3.984-13.82-8.41.28-2.304 3.46-4.662 9.52-7.072Z"/></symbol><symbol id="bi-allegro" viewBox="0 0 145 50"><g fill="#ff5a00"><path d="M141.72 16.69a13.1 13.1 0 0 0-20.7 0 13.59 13.59 0 0 0-2.46 8 13.59 13.59 0 0 0 2.46 8 13.1 13.1 0 0 0 20.7 0 13.6 13.6 0 0 0 2.46-8 13.6 13.6 0 0 0-2.46-8zm-4.1 11c-.94 2.81-3.17 5-6.26 5.07s-5.32-2.26-6.25-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5 6.25-5.07s5.32 2.26 6.26 5.07a9.28 9.28 0 0 1 0 5.99zm-94.25 9.4a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .74-.74h4.3a.74.74 0 0 1 .74.74v35.35zm-10.1 0a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V1.74a.74.74 0 0 1 .73-.74h4.3a.74.74 0 0 1 .74.74v35.35zm84.32-24v3a.78.78 0 0 1-1 .85c-4.86-1-7.85 1.16-7.85 5.65v14.5a.74.74 0 0 1-.74.74h-4.3a.74.74 0 0 1-.74-.74V22.28a10 10 0 0 1 3.17-7.49 11.16 11.16 0 0 1 7.87-3.18 16.69 16.69 0 0 1 3 .28c.51.17.59.47.59 1.24zM99.18 24.68a13.41 13.41 0 0 0-2.46-8 13.1 13.1 0 0 0-20.7 0 14.07 14.07 0 0 0 0 16 12.73 12.73 0 0 0 10.35 5.07 13.2 13.2 0 0 0 7.37-2.22v3.16c0 4.29-3.75 5.07-6.15 5.22a28.26 28.26 0 0 1-4.94-.27c-.66-.1-1.12 0-1.12.71v3.8a.65.65 0 0 0 .68.62c5.57.48 9.32.38 12.14-1.23a9.18 9.18 0 0 0 4.11-5.23 17.49 17.49 0 0 0 .71-5.22V24.68zm-12.81 8.06c-3.09 0-5.32-2.26-6.26-5.07a9.27 9.27 0 0 1 0-6c.94-2.81 3.17-5.07 6.26-5.07 6.91 0 7.14 7.05 7.14 8.07s-.23 8.07-7.14 8.07zM23.55 22.09c0-3.41-.76-6-2.4-7.79s-4.94-2.68-8-2.68a17.34 17.34 0 0 0-8.75 2.33.55.55 0 0 0-.27.48l.23 3.76a.67.67 0 0 0 1.1.39C9.21 16.27 13.71 15.84 16 17a4 4 0 0 1 2 3.61v.55h-6.25c-2.69 0-10.93 1-10.93 8.57v.08a7.34 7.34 0 0 0 2.67 6.08 10.56 10.56 0 0 0 6.68 1.91h12.65a.74.74 0 0 0 .74-.74v-15zM18 33.18h-7.47a4.62 4.62 0 0 1-2.65-.93 2.94 2.94 0 0 1-1.25-2.46c0-1.35.91-4.05 5.46-4.05H18v7.44zm41.2-21.56c-7.65 0-11 5.13-12.07 9.47a14.58 14.58 0 0 0-.44 3.58 13.6 13.6 0 0 0 2.46 8 13.13 13.13 0 0 0 10.35 5.07c4.13.15 6.89-.55 9-1.75a1.17 1.17 0 0 0 .5-1.27v-3.33c0-.68-.41-1-1-.59a13.05 13.05 0 0 1-8.32 2A6.81 6.81 0 0 1 53 26.73h17a.7.7 0 0 0 .7-.69c.3-4.65-1.05-14.42-11.5-14.42zm-6.11 10.51a5.78 5.78 0 0 1 6.12-5.51 5.14 5.14 0 0 1 5.44 5.51H53.09z"/></g></symbol><symbol id="bi-baselinker" viewBox="0 0 64 57"><image width="64" height="57" href="data:image/png;base64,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"/></symbol><symbol id="bi-amazon" viewBox="0 0 603 182"><path d="m 374.00642,142.18404 c -34.99948,25.79739 -85.72909,39.56123 -129.40634,39.56123 -61.24255,0 -116.37656,-22.65135 -158.08757,-60.32496 -3.2771,-2.96252 -0.34083,-6.9999 3.59171,-4.69283 45.01431,26.19064 100.67269,41.94697 158.16623,41.94697 38.774689,0 81.4295,-8.02237 120.6499,-24.67006 5.92501,-2.51683 10.87999,3.88009 5.08607,8.17965" id="bxamazon-path8" style="fill:#ff9900"/><path d="m 388.55678,125.53635 c -4.45688,-5.71527 -29.57261,-2.70033 -40.84585,-1.36327 -3.43442,0.41947 -3.95874,-2.56925 -0.86517,-4.71905 20.00346,-14.07844 52.82696,-10.01483 56.65462,-5.2958 3.82764,4.74526 -0.99624,37.64741 -19.79373,53.35128 -2.88385,2.41195 -5.63662,1.12734 -4.35198,-2.07113 4.2209,-10.53917 13.68519,-34.16054 9.20211,-39.90203" id="bxamazon-path10" style="fill:#ff9900"/><path d="M 348.49744,20.06598 V 6.38079 c 0,-2.07113 1.57301,-3.46062 3.46062,-3.46062 h 61.26875 c 1.96628,0 3.53929,1.41571 3.53929,3.46062 v 11.71893 c -0.0262,1.96626 -1.67788,4.53551 -4.61418,8.59912 l -31.74859,45.32893 c 11.79759,-0.28837 24.25059,1.46814 34.94706,7.49802 2.41195,1.36327 3.06737,3.35575 3.25089,5.32203 V 99.4506 c 0,1.99248 -2.20222,4.32576 -4.5093,3.1198 -18.84992,-9.88376 -43.887,-10.95865 -64.72939,0.10487 -2.12356,1.15354 -4.35199,-1.15354 -4.35199,-3.14602 V 85.66054 c 0,-2.22843 0.0262,-6.02989 2.25463,-9.41186 l 36.78224,-52.74829 h -32.01076 c -1.96626,0 -3.53927,-1.38948 -3.53927,-3.43441" id="bxamazon-path12"/><path d="m 124.99883,105.45424 h -18.64017 c -1.78273,-0.13107 -3.19845,-1.46813 -3.32954,-3.17224 V 6.61676 c 0,-1.91383 1.59923,-3.43442 3.59171,-3.43442 h 17.38176 c 1.80898,0.0786 3.25089,1.46814 3.38199,3.19845 v 12.50545 h 0.34082 c 4.53551,-12.08598 13.05597,-17.7226 24.53896,-17.7226 11.66649,0 18.95477,5.63662 24.19814,17.7226 4.5093,-12.08598 14.76008,-17.7226 25.74495,-17.7226 7.81262,0 16.35931,3.22467 21.57646,10.46052 5.89879,8.04857 4.69281,19.74128 4.69281,29.99208 l -0.0262,60.37739 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061 h -18.61397 c -1.86138,-0.13107 -3.35574,-1.62543 -3.35574,-3.46061 V 51.29025 c 0,-4.03739 0.36702,-14.10466 -0.52434,-17.93233 -1.38949,-6.42311 -5.55797,-8.23209 -10.95865,-8.23209 -4.5093,0 -9.22833,3.01494 -11.14216,7.83885 -1.91383,4.8239 -1.73031,12.89867 -1.73031,18.32557 v 50.70338 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061 h -18.61395 c -1.88761,-0.13107 -3.35576,-1.62543 -3.35576,-3.46061 L 152.946,51.29025 c 0,-10.67025 1.75651,-26.37415 -11.48298,-26.37415 -13.39682,0 -12.87248,15.31063 -12.87248,26.37415 v 50.70338 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061" id="bxamazon-path14"/><path d="m 469.51439,1.16364 c 27.65877,0 42.62858,23.75246 42.62858,53.95427 0,29.17934 -16.54284,52.32881 -42.62858,52.32881 -27.16066,0 -41.94697,-23.75246 -41.94697,-53.35127 0,-29.78234 14.96983,-52.93181 41.94697,-52.93181 m 0.15729,19.53156 c -13.73761,0 -14.60278,18.71881 -14.60278,30.38532 0,11.69271 -0.18352,36.65114 14.44549,36.65114 14.44548,0 15.12712,-20.13452 15.12712,-32.40403 0,-8.07477 -0.34082,-17.72257 -2.779,-25.3779 -2.09735,-6.65906 -6.26581,-9.25453 -12.19083,-9.25453" id="bxamazon-path16"/><path d="M 548.00762,105.45424 H 529.4461 c -1.86141,-0.13107 -3.35577,-1.62543 -3.35577,-3.46061 l -0.0262,-95.69149 c 0.1573,-1.75653 1.7041,-3.1198 3.59171,-3.1198 h 17.27691 c 1.62543,0.0786 2.96249,1.17976 3.32954,2.67412 v 14.62899 h 0.3408 c 5.21717,-13.0822 12.53165,-19.32181 25.40412,-19.32181 8.36317,0 16.51662,3.01494 21.75999,11.27324 4.87633,7.65532 4.87633,20.5278 4.87633,29.78233 v 60.22011 c -0.20973,1.67786 -1.75653,3.01492 -3.59169,3.01492 h -18.69262 c -1.70411,-0.13107 -3.11982,-1.38948 -3.30332,-3.01492 V 50.47753 c 0,-10.46052 1.20597,-25.77117 -11.66651,-25.77117 -4.5355,0 -8.70399,3.04117 -10.77512,7.65532 -2.62167,5.84637 -2.96249,11.66651 -2.96249,18.11585 v 51.5161 c -0.0262,1.91383 -1.65166,3.46061 -3.64414,3.46061" id="bxamazon-path18"/><use href="#bxamazon-path30" transform="translate(244.36719)" id="bxamazon-use28"/><path d="M 55.288261,59.75829 V 55.7209 c -13.475471,0 -27.711211,2.88385 -27.711211,18.77125 0,8.04857 4.16847,13.50169 11.32567,13.50169 5.24337,0 9.93618,-3.22467 12.8987,-8.46805 3.670341,-6.44935 3.486841,-12.50544 3.486841,-19.7675 m 18.79747,45.43378 c -1.23219,1.10111 -3.01495,1.17976 -4.40444,0.4457 -6.18716,-5.1385 -7.28828,-7.52423 -10.69647,-12.42678 -10.224571,10.4343 -17.460401,13.55409 -30.726141,13.55409 -15.67768,0 -27.89471,-9.67401 -27.89471,-29.04824 0,-15.12713 8.20587,-25.43035 19.87236,-30.46398 10.1197,-4.45688 24.25058,-5.24337 35.051931,-6.47556 v -2.41195 c 0,-4.43066 0.34082,-9.67403 -2.25465,-13.50167 -2.280881,-3.43442 -6.632861,-4.85013 -10.460531,-4.85013 -7.10475,0 -13.44924,3.64414 -14.99603,11.19459 -0.31461,1.67789 -1.5468,3.32955 -3.22467,3.4082 L 6.26276,32.67628 C 4.74218,32.33548 3.0643,31.10327 3.48377,28.76999 7.65225,6.85271 27.44596,0.24605 45.16856,0.24605 c 9.071011,0 20.921021,2.41195 28.078221,9.28076 9.07104,8.46804 8.20587,19.7675 8.20587,32.06321 v 29.04826 c 0,8.73022 3.61794,12.55786 7.02613,17.27691 1.20597,1.67786 1.46814,3.69656 -0.05244,4.95497 -3.80144,3.17225 -10.56538,9.07104 -14.28819,12.37436 l -0.05242,-0.0525" id="bxamazon-path30"/></symbol><symbol id="bi-dhl" viewBox="0 0 90 36"><rect width="90" height="36" fill="none"/><path d="M30.7905 17.0457C30.4444 17.5153 29.8594 18.3393 29.4969 18.8255C29.3156 19.0727 28.9942 19.5094 30.0736 19.5094H35.7673C35.7673 19.5094 36.6819 18.2569 37.4565 17.2187C38.5029 15.8015 37.5471 12.8434 33.8063 12.8434H19.0735L16.5192 16.3123H30.4444C31.1448 16.3123 31.1366 16.5842 30.7905 17.0457ZM26.6047 20.3663C25.5253 20.3663 25.8466 19.9214 26.0279 19.6742C26.3822 19.1963 26.9755 18.3805 27.3298 17.9026C27.6759 17.4329 27.6841 17.1693 26.9755 17.1693H20.6061L15.4728 24.1484H27.989C32.1253 24.1484 34.4242 21.3386 35.1329 20.3663C35.1329 20.3663 27.7418 20.3663 26.5965 20.3663H26.6047ZM34.7456 24.1484H42.0872L44.8723 20.3663H37.5306L34.7456 24.1484ZM53.6971 12.8351L50.8791 16.6584H47.5997L50.4177 12.8351H43.076L38.1651 19.5094H56.1278L61.0387 12.8351H53.6971ZM45.3749 24.1484H52.7166L55.5016 20.3663H48.16L45.3749 24.1484ZM5 21.8659V22.6734H15.2256L15.8188 21.8659H5ZM16.9147 20.3745H5V21.1738H16.3297L16.923 20.3745H16.9147ZM5 24.1566H14.1297L14.7147 23.3573H5V24.1566ZM74.2224 22.6652H85V21.8577H74.8156L74.2224 22.6652ZM73.1265 24.1566H85V23.3573H73.7197L73.1347 24.1566H73.1265ZM75.9115 20.3745L75.3183 21.182H85V20.3745H75.9115ZM66.2957 19.5176L71.2066 12.8434H63.4283L58.5174 19.5176H66.2957ZM57.8911 20.3745C57.8911 20.3745 57.3555 21.1079 57.0919 21.4622C56.169 22.7064 56.9848 24.1566 59.9923 24.1566H71.7834L74.5684 20.3745H57.8911Z" fill="#E52723"/></symbol></defs></svg>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pawelsweb.pl/ua/integrations/amazon/#webpage",
+      "url": "https://pawelsweb.pl/ua/integrations/amazon/",
+      "name": "Інтеграція Amazon: автоматизація та AI | Paweł Stelmakh",
+      "description": "Поєднуємо акаунт продавця Amazon зі складом, рахунками, відправленням і звітами через Selling Partner API, щоб продажі на Amazon ішли тим самим процесом, що й магазин та Allegro.",
+      "inLanguage": "uk",
+      "isPartOf": {
+        "@id": "https://pawelsweb.pl/#website"
+      },
+      "about": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "dateModified": "2026-12-09",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pawelsweb.pl/shots/og/apps-ua.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://pawelsweb.pl/ua/integrations/amazon/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://pawelsweb.pl/ua/integrations/amazon/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://pawelsweb.pl/ua/integrations/amazon/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://pawelsweb.pl/ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Інтеграції",
+          "item": "https://pawelsweb.pl/ua/integrations/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Інтеграція Amazon",
+          "item": "https://pawelsweb.pl/ua/integrations/amazon/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://pawelsweb.pl/ua/integrations/amazon/#service",
+      "name": "Інтеграція Amazon",
+      "serviceType": "Інтеграція Amazon",
+      "description": "Поєднуємо акаунт продавця Amazon зі складом, рахунками, відправленням і звітами через Selling Partner API, щоб продажі на Amazon ішли тим самим процесом, що й магазин та Allegro.",
+      "url": "https://pawelsweb.pl/ua/integrations/amazon/",
+      "provider": {
+        "@id": "https://pawelsweb.pl/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Польща"
+        },
+        {
+          "@type": "Place",
+          "name": "Європейський Союз"
+        },
+        {
+          "@type": "Country",
+          "name": "США"
+        }
+      ],
+      "inLanguage": "uk",
+      "category": "Магазини, сайти та маркетплейси"
+    }
+  ]
+}
+</script>
 </body>
 </html>
